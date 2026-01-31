@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowRight, Mail, Mic } from "lucide-react";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import TechStackLogos, { TechStackKey } from "@/components/TechStackLogos";
 import workflowInboxManager from "@/assets/workflow-inbox-manager.png";
 import workflowVoiceAgent from "@/assets/workflow-voice-agent.png";
 
@@ -20,6 +21,7 @@ interface Project {
   solution: string[];
   result: string;
   workflowImage: string;
+  techStack: TechStackKey[];
 }
 
 const projects: Project[] = [
@@ -32,6 +34,7 @@ const projects: Project[] = [
     outcomes: ["efficiency"],
     icon: Mail,
     workflowImage: workflowInboxManager,
+    techStack: ["n8n", "openai", "airtable"],
     challenge: "A high-volume executive was losing 10+ hours a week to \"inbox friction\"—sorting junk, identifying high-priority leads, and drafting repetitive responses. Traditional filters were too rigid to handle the nuance of business inquiries.",
     solution: [
       "Stage 1: Noise Reduction — Automated cleaning that strips out newsletters and \"low-value\" notifications before they reach the human eye.",
@@ -49,6 +52,7 @@ const projects: Project[] = [
     outcomes: ["growth"],
     icon: Mic,
     workflowImage: workflowVoiceAgent,
+    techStack: ["make", "vapi", "openai", "airtable"],
     challenge: "A service-based agency was losing \"speed-to-lead\" momentum. Potential clients would fill out forms, but the delay between the form submission and a human callback resulted in cold leads. They needed a system that could qualify leads instantly and deliver a \"ready-to-close\" briefing to the sales team.",
     solution: [
       "Instant Outbound Trigger — The moment a lead submits a form, a Make.com scenario triggers a Vapi outbound call within seconds, catching the lead while their intent is at its highest.",
@@ -147,7 +151,8 @@ const ProjectsSection = () => {
                   </div>
                 </div>
                 <h3 className="text-xl font-semibold mb-2">{project.title}</h3>
-                <p className="text-muted-foreground">{project.impact}</p>
+                <p className="text-muted-foreground mb-3">{project.impact}</p>
+                <TechStackLogos techs={project.techStack} />
               </CardHeader>
 
               {expandedProject === project.id && (

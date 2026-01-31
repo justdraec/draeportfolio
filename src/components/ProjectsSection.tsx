@@ -1,10 +1,12 @@
 import { useState } from "react";
-import { ArrowRight, Mail, MessageSquare, Mic } from "lucide-react";
+import { ArrowRight, Mail, Mic } from "lucide-react";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import workflowInboxManager from "@/assets/workflow-inbox-manager.png";
+import workflowVoiceAgent from "@/assets/workflow-voice-agent.png";
 
-type FilterType = "all" | "n8n" | "make" | "voiceflow";
-type OutcomeType = "all" | "efficiency" | "growth" | "ui-ux";
+type FilterType = "all" | "n8n" | "make";
+type OutcomeType = "all" | "efficiency" | "growth";
 
 interface Project {
   id: string;
@@ -15,46 +17,46 @@ interface Project {
   outcomes: OutcomeType[];
   icon: React.ElementType;
   challenge: string;
-  solution: string;
+  solution: string[];
   result: string;
+  workflowImage: string;
 }
 
 const projects: Project[] = [
   {
     id: "smart-inbox",
     tag: "Agentic AI",
-    title: "Smart Inbox Manager",
-    impact: "Reduced email processing time by 80%",
+    title: "The Agentic Inbox Manager",
+    impact: "Reduced Time-to-First-Response by 60%",
     tools: ["n8n"],
     outcomes: ["efficiency"],
     icon: Mail,
-    challenge: "A growing startup was drowning in customer emails, missing critical inquiries and spending 4+ hours daily on manual triage.",
-    solution: "Built an n8n workflow integrated with OpenAI's RAG system to automatically categorize, prioritize, and draft responses for incoming emails.",
-    result: "80% reduction in email processing time, 0 missed urgent inquiries, and team capacity freed for strategic work.",
+    workflowImage: workflowInboxManager,
+    challenge: "A high-volume executive was losing 10+ hours a week to \"inbox friction\"—sorting junk, identifying high-priority leads, and drafting repetitive responses. Traditional filters were too rigid to handle the nuance of business inquiries.",
+    solution: [
+      "Stage 1: Noise Reduction — Automated cleaning that strips out newsletters and \"low-value\" notifications before they reach the human eye.",
+      "Stage 2: Semantic Classification — The AI analyzes intent (e.g., \"New Lead,\" \"Current Client Query,\" \"Urgent Problem\") and tags the email accordingly in Outlook.",
+      "Stage 3: Contextual Drafting — For every valid inquiry, the agent generates a high-quality draft reply based on the executive's past communication style."
+    ],
+    result: "Reduced \"Time-to-First-Response\" by 60% and reclaimed 8 hours of deep-work time per week for the client.",
   },
   {
     id: "voice-agent",
     tag: "Lead Gen",
-    title: "AI Voice Lead Qualification",
-    impact: "Generated 50+ qualified leads per month",
+    title: "AI Voice Lead Qualification & CRM Sync",
+    impact: "Eliminated the \"follow-up gap\" entirely",
     tools: ["make"],
     outcomes: ["growth"],
     icon: Mic,
-    challenge: "Sales team was spending 60% of time on initial prospect calls that rarely converted.",
-    solution: "Created a Make.com + Vapi.ai voice agent that handles initial qualification calls, gathering key information and scheduling meetings with qualified prospects.",
-    result: "50+ qualified leads/month, 60% reduction in sales team's time on cold calls, 3x increase in meeting-to-close ratio.",
-  },
-  {
-    id: "chatbot-flow",
-    tag: "Customer Support",
-    title: "Intelligent Support Chatbot",
-    impact: "Resolved 70% of tickets without human intervention",
-    tools: ["voiceflow"],
-    outcomes: ["efficiency", "ui-ux"],
-    icon: MessageSquare,
-    challenge: "Support team was overwhelmed with repetitive questions, leading to slow response times and customer frustration.",
-    solution: "Designed a Voiceflow chatbot with natural language understanding, integrated with the knowledge base and ticketing system.",
-    result: "70% of tickets resolved automatically, average response time dropped from 4 hours to 30 seconds.",
+    workflowImage: workflowVoiceAgent,
+    challenge: "A service-based agency was losing \"speed-to-lead\" momentum. Potential clients would fill out forms, but the delay between the form submission and a human callback resulted in cold leads. They needed a system that could qualify leads instantly and deliver a \"ready-to-close\" briefing to the sales team.",
+    solution: [
+      "Instant Outbound Trigger — The moment a lead submits a form, a Make.com scenario triggers a Vapi outbound call within seconds, catching the lead while their intent is at its highest.",
+      "Automated Qualification & Recording — The AI agent screens the lead based on custom business criteria. The entire call is recorded and transcribed in real-time.",
+      "Post-Call Intelligence — Using an OpenAI module within Make.com, the system analyzes the transcript to generate a concise Call Summary, highlighting the lead's pain points, budget, and urgency.",
+      "CRM & Sales Notification — Qualified leads are automatically pushed into the CRM with the call recording and summary attached. The sales team receives instant Slack/Email alerts with everything they need to close."
+    ],
+    result: "Eliminated the \"follow-up gap\" entirely. The sales team now only spends time on 100% qualified leads, armed with a full context summary for every conversation.",
   },
 ];
 
@@ -62,14 +64,12 @@ const toolFilters: { value: FilterType; label: string }[] = [
   { value: "all", label: "All Tools" },
   { value: "n8n", label: "n8n" },
   { value: "make", label: "Make" },
-  { value: "voiceflow", label: "Voiceflow" },
 ];
 
 const outcomeFilters: { value: OutcomeType; label: string }[] = [
   { value: "all", label: "All Outcomes" },
   { value: "efficiency", label: "Efficiency" },
   { value: "growth", label: "Growth" },
-  { value: "ui-ux", label: "UI/UX" },
 ];
 
 const ProjectsSection = () => {
@@ -152,17 +152,32 @@ const ProjectsSection = () => {
 
               {expandedProject === project.id && (
                 <CardContent className="pt-0 border-t border-border mt-2">
-                  <div className="grid md:grid-cols-3 gap-6 pt-6">
+                  {/* Workflow Image */}
+                  <div className="mt-6 mb-6 rounded-lg overflow-hidden border border-border">
+                    <img 
+                      src={project.workflowImage} 
+                      alt={`${project.title} workflow`}
+                      className="w-full h-auto"
+                    />
+                  </div>
+                  
+                  <div className="grid md:grid-cols-3 gap-6">
                     <div>
-                      <h4 className="font-semibold text-sm text-primary mb-2">Challenge</h4>
+                      <h4 className="font-semibold text-sm text-primary mb-2">The Challenge</h4>
                       <p className="text-sm text-muted-foreground">{project.challenge}</p>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-sm text-primary mb-2">Solution</h4>
-                      <p className="text-sm text-muted-foreground">{project.solution}</p>
+                      <h4 className="font-semibold text-sm text-primary mb-2">The Solution</h4>
+                      <ul className="space-y-2">
+                        {project.solution.map((step, index) => (
+                          <li key={index} className="text-sm text-muted-foreground">
+                            {step}
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-sm text-primary mb-2">Impact</h4>
+                      <h4 className="font-semibold text-sm text-primary mb-2">The Impact</h4>
                       <p className="text-sm text-muted-foreground">{project.result}</p>
                     </div>
                   </div>

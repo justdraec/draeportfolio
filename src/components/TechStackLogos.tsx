@@ -8,6 +8,11 @@ import retellLogo from "@/assets/logos/retell.png";
 import vapiLogo from "@/assets/logos/vapi.svg";
 import n8nLogo from "@/assets/logos/n8n.png";
 import makeLogo from "@/assets/logos/make.png";
+import outlookLogo from "@/assets/logos/outlook.png";
+import googlesheetsLogo from "@/assets/logos/googlesheets.webp";
+import googledocsLogo from "@/assets/logos/googledocs.png";
+import langflowLogo from "@/assets/logos/langflow.svg";
+import voiceflowLogo from "@/assets/logos/voiceflow.webp";
 
 export type TechStackKey = 
   | "airtable"
@@ -19,7 +24,12 @@ export type TechStackKey =
   | "retell"
   | "vapi"
   | "n8n"
-  | "make";
+  | "make"
+  | "outlook"
+  | "googlesheets"
+  | "googledocs"
+  | "langflow"
+  | "voiceflow";
 
 const techLogos: Record<TechStackKey, { src: string; alt: string }> = {
   airtable: { src: airtableLogo, alt: "Airtable" },
@@ -32,6 +42,11 @@ const techLogos: Record<TechStackKey, { src: string; alt: string }> = {
   vapi: { src: vapiLogo, alt: "Vapi" },
   n8n: { src: n8nLogo, alt: "n8n" },
   make: { src: makeLogo, alt: "Make.com" },
+  outlook: { src: outlookLogo, alt: "Outlook" },
+  googlesheets: { src: googlesheetsLogo, alt: "Google Sheets" },
+  googledocs: { src: googledocsLogo, alt: "Google Docs" },
+  langflow: { src: langflowLogo, alt: "Langflow" },
+  voiceflow: { src: voiceflowLogo, alt: "Voiceflow" },
 };
 
 interface TechStackLogosProps {

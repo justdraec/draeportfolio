@@ -34,7 +34,7 @@ const projects: Project[] = [
     outcomes: ["efficiency"],
     icon: Mail,
     workflowImage: workflowInboxManager,
-    techStack: ["n8n", "openai", "airtable"],
+    techStack: ["n8n", "openai", "outlook"],
     challenge: "A high-volume executive was losing 10+ hours a week to \"inbox friction\"—sorting junk, identifying high-priority leads, and drafting repetitive responses. Traditional filters were too rigid to handle the nuance of business inquiries.",
     solution: [
       "Stage 1: Noise Reduction — Automated cleaning that strips out newsletters and \"low-value\" notifications before they reach the human eye.",
@@ -52,7 +52,7 @@ const projects: Project[] = [
     outcomes: ["growth"],
     icon: Mic,
     workflowImage: workflowVoiceAgent,
-    techStack: ["make", "vapi", "openai", "airtable"],
+    techStack: ["make", "vapi", "openai", "googlesheets"],
     challenge: "A service-based agency was losing \"speed-to-lead\" momentum. Potential clients would fill out forms, but the delay between the form submission and a human callback resulted in cold leads. They needed a system that could qualify leads instantly and deliver a \"ready-to-close\" briefing to the sales team.",
     solution: [
       "Instant Outbound Trigger — The moment a lead submits a form, a Make.com scenario triggers a Vapi outbound call within seconds, catching the lead while their intent is at its highest.",

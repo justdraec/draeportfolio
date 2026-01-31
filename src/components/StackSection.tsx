@@ -1,41 +1,49 @@
 import { Bot, Brain, Database, Mic2, Workflow, FileText } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import TechStackLogos, { TechStackKey } from "@/components/TechStackLogos";
 
-const categories = [
+interface Category {
+  title: string;
+  icon: React.ElementType;
+  techs: TechStackKey[];
+  description: string;
+}
+
+const categories: Category[] = [
   {
     title: "Logic",
     icon: Workflow,
-    tools: ["n8n", "Make.com", "Zapier"],
+    techs: ["n8n", "make"],
     description: "Orchestration and workflow automation",
   },
   {
     title: "Intelligence",
     icon: Brain,
-    tools: ["GPT-4o", "Claude", "Gemini", "OpenAI API"],
+    techs: ["openai", "claude", "gemini"],
     description: "AI reasoning and decision-making",
   },
   {
     title: "Interface",
     icon: Bot,
-    tools: ["Voiceflow", "Langflow", "Botpress"],
+    techs: ["voiceflow", "langflow"],
     description: "Conversational AI and chatbots",
   },
   {
     title: "Voice",
     icon: Mic2,
-    tools: ["Vapi.ai", "Retell AI", "ElevenLabs"],
+    techs: ["vapi", "retell", "elevenlabs"],
     description: "Voice synthesis and agents",
   },
   {
     title: "Database",
     icon: Database,
-    tools: ["Pinecone", "Supabase", "Airtable"],
+    techs: ["pinecone", "airtable", "googlesheets"],
     description: "Vector stores and data management",
   },
   {
     title: "Documentation",
     icon: FileText,
-    tools: ["Notion", "Coda", "Google Docs API"],
+    techs: ["googledocs", "outlook"],
     description: "Knowledge base and docs automation",
   },
 ];
@@ -54,7 +62,7 @@ const StackSection = () => {
 
         {/* Capability Matrix */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto mb-16">
-          {categories.map((category, index) => (
+          {categories.map((category) => (
             <Card 
               key={category.title} 
               className="hover-lift border-2 border-transparent hover:border-primary/30 transition-all duration-300"
@@ -71,16 +79,7 @@ const StackSection = () => {
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-4">{category.description}</p>
-                <div className="flex flex-wrap gap-2">
-                  {category.tools.map((tool) => (
-                    <span
-                      key={tool}
-                      className="text-xs px-3 py-1 rounded-full bg-secondary text-secondary-foreground font-medium"
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
+                <TechStackLogos techs={category.techs} size="md" />
               </CardContent>
             </Card>
           ))}

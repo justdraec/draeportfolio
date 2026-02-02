@@ -43,8 +43,8 @@ const categories: Category[] = [
   {
     title: "Documentation",
     icon: FileText,
-    techs: ["googledocs", "outlook"],
-    description: "Knowledge base and docs automation",
+    techs: ["googledocs", "outlook", "apify"],
+    description: "Knowledge base and data extraction",
   },
 ];
 

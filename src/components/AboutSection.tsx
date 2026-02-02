@@ -1,9 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
 const AboutSection = () => {
-  return (
-    <section id="about" className="py-24 bg-secondary/30">
+  return <section id="about" className="py-24 bg-secondary/30">
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mx-auto">
           {/* Section Header */}
@@ -17,20 +15,13 @@ const AboutSection = () => {
           {/* Story */}
           <div className="prose prose-lg max-w-none text-center">
             <div className="space-y-6 text-muted-foreground">
-              <p className="text-lg leading-relaxed">
-                My journey into AI automation started in an unexpected place: the HR department. 
-                After years of managing administrative workflows, I saw firsthand how much time 
-                was lost to repetitive tasks—tasks that were begging to be automated.
-              </p>
+              <p className="text-lg leading-relaxed">My journey into automation didn't start in a classroom; it started with curiosity.
 
-              <p className="text-lg leading-relaxed">
-                That frustration became my mission. I dove deep into no-code automation platforms, 
-                taught myself to think in workflows, and discovered the power of AI agents to handle 
-                complex, multi-step processes that once required entire teams.
-              </p>
+While working as a Social Media Manager, I found myself constantly looking for ways to make my daily tasks more efficient. I wanted to learn a skill that went beyond content, and that’s when I came across the concept of AI Agents. Initially, I just wanted to automate my own social media posting workflows. However, as I dug deeper, I realized that AI could do much more than just schedule posts—it could handle complex business logic.</p>
 
-              <p className="text-lg leading-relaxed">
-                What sets me apart is my background in <span className="text-foreground font-medium">
+              <p className="text-lg leading-relaxed">I decided to go "under the hood" and build a foundation in orchestration. I spent months learning Make.com and n8n, moving from simple triggers to building multi-stage workflows and RAG agents.</p>
+
+              <p className="text-lg leading-relaxed">I believe in building systems that actually solve problems. My background in administrative work and social media gives me a practical perspective: I don't just build for the sake of the tech; I build to remove the "friction" in a workday. This approach led me to my first major milestone: developing a Smart Inbox Manager RAG agent for a client to help them regain control over their communication.<span className="text-foreground font-medium">
                 understanding organizational friction</span>. I know where bottlenecks hide, 
                 how teams actually work (not how they say they work), and most importantly—how to 
                 translate messy business logic into clean, autonomous systems.
@@ -48,19 +39,15 @@ const AboutSection = () => {
 
           {/* CTA */}
           <div className="text-center mt-12">
-            <Button
-              size="lg"
-              onClick={() => document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" })}
-              className="bg-gradient-primary hover:opacity-90 transition-opacity shadow-glow"
-            >
+            <Button size="lg" onClick={() => document.querySelector("#contact")?.scrollIntoView({
+            behavior: "smooth"
+          })} className="bg-gradient-primary hover:opacity-90 transition-opacity shadow-glow">
               Let's Automate Your Business
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default AboutSection;

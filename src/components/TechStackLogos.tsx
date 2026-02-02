@@ -13,6 +13,7 @@ import googlesheetsLogo from "@/assets/logos/googlesheets.webp";
 import googledocsLogo from "@/assets/logos/googledocs.png";
 import langflowLogo from "@/assets/logos/langflow.svg";
 import voiceflowLogo from "@/assets/logos/voiceflow.webp";
+import apifyLogo from "@/assets/logos/apify.png";
 
 export type TechStackKey = 
   | "airtable"
@@ -29,7 +30,8 @@ export type TechStackKey =
   | "googlesheets"
   | "googledocs"
   | "langflow"
-  | "voiceflow";
+  | "voiceflow"
+  | "apify";
 
 const techLogos: Record<TechStackKey, { src: string; alt: string }> = {
   airtable: { src: airtableLogo, alt: "Airtable" },
@@ -47,6 +49,7 @@ const techLogos: Record<TechStackKey, { src: string; alt: string }> = {
   googledocs: { src: googledocsLogo, alt: "Google Docs" },
   langflow: { src: langflowLogo, alt: "Langflow" },
   voiceflow: { src: voiceflowLogo, alt: "Voiceflow" },
+  apify: { src: apifyLogo, alt: "Apify" },
 };
 
 interface TechStackLogosProps {

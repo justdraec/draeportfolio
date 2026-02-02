@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { ArrowRight, Mail, Mic } from "lucide-react";
+import { ArrowRight, Mail, Mic, Search } from "lucide-react";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import TechStackLogos, { TechStackKey } from "@/components/TechStackLogos";
 import workflowInboxManager from "@/assets/workflow-inbox-manager.png";
 import workflowVoiceAgent from "@/assets/workflow-voice-agent.png";
+import workflowMarketScraper from "@/assets/workflow-market-scraper.png";
 
 type FilterType = "all" | "n8n" | "make";
 type OutcomeType = "all" | "efficiency" | "growth";
@@ -52,7 +53,7 @@ const projects: Project[] = [
     outcomes: ["growth"],
     icon: Mic,
     workflowImage: workflowVoiceAgent,
-    techStack: ["make", "vapi", "openai", "googlesheets"],
+    techStack: ["make", "vapi", "openai", "googlesheets", "apify"],
     challenge: "A service-based agency was losing \"speed-to-lead\" momentum. Potential clients would fill out forms, but the delay between the form submission and a human callback resulted in cold leads. They needed a system that could qualify leads instantly and deliver a \"ready-to-close\" briefing to the sales team.",
     solution: [
       "Instant Outbound Trigger — The moment a lead submits a form, a Make.com scenario triggers a Vapi outbound call within seconds, catching the lead while their intent is at its highest.",
@@ -61,6 +62,25 @@ const projects: Project[] = [
       "CRM & Sales Notification — Qualified leads are automatically pushed into the CRM with the call recording and summary attached. The sales team receives instant Slack/Email alerts with everything they need to close."
     ],
     result: "Eliminated the \"follow-up gap\" entirely. The sales team now only spends time on 100% qualified leads, armed with a full context summary for every conversation.",
+  },
+  {
+    id: "market-scraper",
+    tag: "Lead Gen",
+    title: "Automated Market Opportunity Scraper",
+    impact: "Transformed manual research into a 24/7 lead machine",
+    tools: ["make"],
+    outcomes: ["growth"],
+    icon: Search,
+    workflowImage: workflowMarketScraper,
+    techStack: ["make", "apify", "openai", "googlesheets"],
+    challenge: "Identifying high-potential leads for AI automation services is often a \"needle in a haystack\" problem. Manually checking hundreds of websites to see if a business is already using AI is incredibly slow and inefficient.",
+    solution: [
+      "Large-Scale Extraction — Using Apify integrations, the workflow scrapes business data for House Remodelers across the United States.",
+      "Automated Website Auditing — For every business identified, the system visits their website. I integrated OpenAI (GPT-4o) to perform a semantic audit of the site's source code and content.",
+      "The Qualification Logic — If the AI detects no existing AI integrations or automation features, the lead is marked as a high-priority opportunity. If the business already has AI features, they are filtered out.",
+      "Segmented Data Routing — The system uses Routers to automatically sort these leads into a Google Sheet, keeping \"Qualified\" and \"Non-Qualified\" prospects in separate tabs for targeted outreach."
+    ],
+    result: "This engine transformed a manual research process into a 24/7 lead machine. Instead of guessing who needs help, I have a pre-vetted list of businesses that are factually behind on the AI curve and ready for an automation proposal.",
   },
 ];
 

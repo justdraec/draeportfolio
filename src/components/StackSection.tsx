@@ -14,7 +14,7 @@ const StackSection = () => {
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <p className="text-[hsl(25,90%,55%)] font-medium mb-3 text-sm tracking-wide uppercase">Tools & Integrations</p>
+          <p className="text-[hsl(270,40%,65%)] font-medium mb-3 text-sm tracking-wide uppercase">Tools & Integrations</p>
           <h2 className="text-3xl md:text-5xl font-bold mb-4 text-[hsl(0,0%,88%)]">The Stack</h2>
           <p className="text-[hsl(0,0%,50%)] text-lg max-w-2xl mx-auto">
             A carefully curated toolkit for building intelligent, scalable automation systems.

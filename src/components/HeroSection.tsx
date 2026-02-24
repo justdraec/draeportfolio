@@ -33,7 +33,7 @@ const HeroSection = () => {
     <section className="relative pt-32 pb-20 overflow-hidden min-h-[90vh] flex items-center">
       {/* Aurora animated background with parallax */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute inset-0 bg-[hsl(0,0%,3%)]" />
+        <div className="absolute inset-0 bg-[hsl(270,20%,6%)]" />
         {/* Aurora blobs - parallax container */}
         <div ref={auroraRef} className="absolute inset-0 will-change-transform">
           <div className="aurora-blob aurora-blob-1" />
@@ -48,10 +48,10 @@ const HeroSection = () => {
       </div>
 
       <div className="container px-6 mx-auto text-center relative z-10">
-        <div className="inline-flex items-center px-4 py-2 mb-8 text-sm font-medium rounded-full bg-[hsl(0,0%,100%,0.06)] text-[hsl(0,0%,70%)] border border-[hsl(0,0%,100%,0.08)] animate-fade-up">
+        <div className="inline-flex items-center px-4 py-2 mb-8 text-sm font-medium rounded-full bg-[hsl(270,30%,20%,0.5)] text-[hsl(270,30%,75%)] border border-[hsl(270,30%,30%,0.4)] animate-fade-up">
           <span className="relative flex h-2 w-2 mr-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[hsl(15,80%,55%,0.7)] opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[hsl(15,80%,55%)]"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[hsl(270,60%,60%,0.7)] opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[hsl(270,60%,60%)]"></span>
           </span>
           Available for New Projects
         </div>
@@ -61,29 +61,29 @@ const HeroSection = () => {
           <span className="hero-text-gradient">Intelligent Automation</span>
         </h1>
         
-        <p className="max-w-2xl mx-auto mb-10 text-lg text-[hsl(0,0%,60%)] animate-fade-up animation-delay-200">
+        <p className="max-w-2xl mx-auto mb-10 text-lg text-muted-foreground animate-fade-up animation-delay-200">
           I design and build agentic AI systems and automated workflows that help 
           businesses save time, scale lead generation, and eliminate friction.
         </p>
         
         <div className="flex flex-col items-center justify-center gap-4 mb-16 sm:flex-row animate-fade-up animation-delay-300">
-          <Button size="lg" className="gradient-border-card green-glow-hover bg-[hsl(0,0%,95%)] text-[hsl(0,0%,5%)] hover:bg-[hsl(0,0%,85%)] transition-all duration-300 font-semibold" onClick={scrollToProjects}>
+          <Button size="lg" className="gradient-border-card green-glow-hover bg-[hsl(270,50%,55%)] text-white hover:bg-[hsl(270,50%,48%)] transition-all duration-300 font-semibold" onClick={scrollToProjects}>
             View My Work
             <ArrowRight className="ml-2 w-5 h-5" />
           </Button>
-          <Button variant="outline" size="lg" className="gradient-border-card green-glow-hover border-[hsl(0,0%,100%,0.12)] text-[hsl(0,0%,80%)] hover:bg-[hsl(0,0%,100%,0.06)] bg-transparent" onClick={() => document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" })}>
+          <Button variant="outline" size="lg" className="gradient-border-card green-glow-hover border-[hsl(270,30%,30%,0.5)] text-[hsl(0,0%,80%)] hover:bg-[hsl(270,20%,15%)] bg-transparent" onClick={() => document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" })}>
             Discuss Your Project
           </Button>
         </div>
         
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 animate-fade-up animation-delay-400">
           {stats.map((stat, index) => (
-            <div key={index} className="gradient-border-card green-glow-hover flex flex-col items-center p-6 rounded-2xl bg-[hsl(0,0%,100%,0.04)] border border-[hsl(0,0%,100%,0.08)] hover:border-transparent transition-all duration-300 backdrop-blur-sm">
-              <div className="flex items-center justify-center w-12 h-12 mb-4 rounded-xl bg-[hsl(0,0%,100%,0.06)] text-[hsl(0,0%,80%)]">
+            <div key={index} className="gradient-border-card green-glow-hover flex flex-col items-center p-6 rounded-2xl bg-card/50 border border-border hover:border-transparent transition-all duration-300 backdrop-blur-sm">
+              <div className="flex items-center justify-center w-12 h-12 mb-4 rounded-xl bg-accent text-[hsl(270,40%,70%)]">
                 <stat.icon className="w-6 h-6" />
               </div>
-              <div className="text-3xl font-bold mb-1 text-[hsl(0,0%,90%)]">{stat.value}</div>
-              <div className="text-sm text-[hsl(0,0%,50%)]">{stat.label}</div>
+              <div className="text-3xl font-bold mb-1 text-foreground">{stat.value}</div>
+              <div className="text-sm text-muted-foreground">{stat.label}</div>
             </div>
           ))}
         </div>

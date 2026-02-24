@@ -2,10 +2,12 @@ import { Phone, Mail, Linkedin } from "lucide-react";
 
 const ContactSection = () => {
   return (
-    <section id="contact" className="py-24">
-      <div className="container mx-auto px-6">
+    <section id="contact" className="py-24 relative overflow-hidden">
+      <div className="absolute inset-0 bg-[hsl(270,20%,8%)]" />
+      <div className="absolute bottom-1/3 left-1/3 w-[400px] h-[400px] rounded-full bg-[hsl(270,60%,20%,0.1)] blur-[100px]" />
+      <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Get in Touch</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">Get in Touch</h2>
           <p className="text-lg text-muted-foreground mb-10">
             Drae Cabatit
           </p>

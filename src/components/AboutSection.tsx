@@ -1,13 +1,16 @@
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 const AboutSection = () => {
-  return <section id="about" className="py-24 bg-card/50">
-      <div className="container mx-auto px-6">
+  return <section id="about" className="py-24 relative overflow-hidden">
+      {/* Purple gradient bg */}
+      <div className="absolute inset-0 bg-[hsl(270,20%,8%)]" />
+      <div className="absolute top-1/3 right-1/4 w-[500px] h-[500px] rounded-full bg-[hsl(270,60%,20%,0.1)] blur-[120px]" />
+      <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-4xl mx-auto">
           {/* Section Header */}
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">About Me</h2>
-            <p className="text-xl text-foreground/70 font-medium">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">About Me</h2>
+            <p className="text-xl text-[hsl(270,30%,70%)] font-medium">
               I Bridge the Gap Between Human Operations and Agentic Systems
             </p>
           </div>
@@ -41,7 +44,7 @@ While working as a Social Media Manager, I found myself constantly looking for w
           <div className="text-center mt-12">
             <Button size="lg" onClick={() => document.querySelector("#contact")?.scrollIntoView({
             behavior: "smooth"
-          })} className="bg-foreground text-background hover:bg-foreground/90 transition-all font-semibold">
+          })} className="bg-[hsl(270,50%,55%)] text-white hover:bg-[hsl(270,50%,48%)] transition-all font-semibold">
               Let's Automate Your Business
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>

@@ -7,7 +7,7 @@ import workflowInboxManager from "@/assets/workflow-inbox-manager.png";
 import workflowVoiceAgent from "@/assets/workflow-voice-agent.png";
 import workflowMarketScraper from "@/assets/workflow-market-scraper.png";
 import workflowOpportunitySurfacer from "@/assets/workflow-opportunity-surfacer.png";
-import makeBgVideo from "@/assets/make-bg.mp4";
+
 
 type FilterType = "all" | "n8n" | "make";
 
@@ -134,17 +134,10 @@ const ProjectsSection = () => {
         <div className="absolute inset-0 bg-[hsl(270,20%,8%,0.6)]" />
       </div>
 
-      {/* Make video background */}
-      <div className={`absolute inset-0 transition-opacity duration-700 ${toolFilter === "make" ? "opacity-30" : "opacity-0 pointer-events-none"}`}>
-        <video
-          src={makeBgVideo}
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-full object-cover blur-[6px]"
-        />
-        <div className="absolute inset-0 bg-[hsl(270,20%,8%,0.5)]" />
+      {/* Make animated gradient background */}
+      <div className={`absolute inset-0 transition-opacity duration-700 ${toolFilter === "make" ? "opacity-40" : "opacity-0 pointer-events-none"}`}>
+        <div className="absolute inset-0 animate-n8n-gradient bg-[length:400%_400%]" style={{ background: "linear-gradient(135deg, hsl(270,100%,30%), hsl(280,80%,22%), hsl(260,90%,20%), hsl(290,85%,25%), hsl(270,100%,30%))", backgroundSize: "400% 400%" }} />
+        <div className="absolute inset-0 bg-[hsl(270,20%,8%,0.6)]" />
       </div>
 
       <div className="container mx-auto px-6 relative z-10">

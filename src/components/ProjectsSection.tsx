@@ -128,6 +128,12 @@ const ProjectsSection = () => {
       <div className="absolute top-0 left-1/4 w-[600px] h-[600px] rounded-full bg-[hsl(270,60%,20%,0.15)] blur-[120px]" />
       <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] rounded-full bg-[hsl(320,50%,20%,0.1)] blur-[100px]" />
 
+      {/* n8n animated gradient background */}
+      <div className={`absolute inset-0 transition-opacity duration-700 ${toolFilter === "n8n" ? "opacity-40" : "opacity-0 pointer-events-none"}`}>
+        <div className="absolute inset-0 animate-n8n-gradient bg-[length:400%_400%]" style={{ background: "linear-gradient(135deg, hsl(15,90%,25%), hsl(30,80%,20%), hsl(0,70%,18%), hsl(20,85%,22%), hsl(15,90%,25%))", backgroundSize: "400% 400%" }} />
+        <div className="absolute inset-0 bg-[hsl(270,20%,8%,0.6)]" />
+      </div>
+
       {/* Make video background */}
       <div className={`absolute inset-0 transition-opacity duration-700 ${toolFilter === "make" ? "opacity-30" : "opacity-0 pointer-events-none"}`}>
         <video

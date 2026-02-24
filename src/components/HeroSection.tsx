@@ -42,13 +42,14 @@ const HeroSection = () => {
           <div className="aurora-blob aurora-blob-3" />
         </div>
         {/* n8n hero image overlay */}
-        <div className="absolute inset-0 flex items-center justify-center">
+        <div className="absolute inset-0">
           <img
             src={n8nHeadpic}
             alt=""
-            className="w-full h-full object-cover opacity-[0.12] mix-blend-lighten blur-md"
-            style={{ filter: "hue-rotate(20deg) saturate(0.6) blur(12px)" }}
+            className="w-full h-full object-cover opacity-[0.08] mix-blend-screen blur-lg"
+            style={{ filter: "hue-rotate(15deg) saturate(0.5) blur(16px)" }}
           />
+          <div className="absolute inset-0 bg-gradient-to-b from-[hsl(270,20%,6%,0.6)] via-transparent to-[hsl(270,20%,6%,0.8)]" />
         </div>
         {/* Noise overlay */}
         <div className="absolute inset-0 opacity-[0.03]" style={{

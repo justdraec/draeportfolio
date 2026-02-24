@@ -67,7 +67,7 @@ const projects: Project[] = [
   {
     id: "market-scraper",
     tag: "Lead Gen",
-    title: "Automated Market Opportunity Scraper",
+    title: "Business Website Scraper",
     impact: "Transformed manual research into a 24/7 lead machine",
     tools: ["make"],
     outcomes: ["growth"],

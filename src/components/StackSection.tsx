@@ -65,11 +65,11 @@ const StackSection = () => {
           {categories.map((category) => (
             <Card 
               key={category.title} 
-              className="hover-lift border-2 border-transparent hover:border-primary/30 transition-all duration-300"
+              className="hover-lift border border-border hover:border-foreground/20 transition-all duration-300"
             >
               <CardHeader className="pb-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                  <div className="w-10 h-10 rounded-lg bg-accent flex items-center justify-center text-foreground">
                     <category.icon className="w-5 h-5" />
                   </div>
                   <div>
@@ -86,7 +86,7 @@ const StackSection = () => {
         </div>
 
         {/* Why This Stack */}
-        <div className="max-w-3xl mx-auto text-center bg-secondary/50 rounded-2xl p-8 md:p-12">
+        <div className="max-w-3xl mx-auto text-center bg-card rounded-2xl p-8 md:p-12 border border-border">
           <h3 className="text-2xl font-bold mb-4">Why This Stack?</h3>
           <p className="text-muted-foreground leading-relaxed">
             Every tool in my stack is chosen for a reason: reliability, scalability, and the ability to 

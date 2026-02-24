@@ -159,7 +159,7 @@ const ProjectsSection = () => {
                 variant="outline"
                 size="sm"
                 onClick={() => setToolFilter(filter.value)}
-                className={getToolButtonClasses(filter, toolFilter === filter.value)}
+                className={`gradient-border-card ${getToolButtonClasses(filter, toolFilter === filter.value)}`}
               >
                 {filter.label}
               </Button>
@@ -173,10 +173,10 @@ const ProjectsSection = () => {
                 variant="outline"
                 size="sm"
                 onClick={() => setOutcomeFilter(filter.value)}
-                className={outcomeFilter === filter.value
+                className={`gradient-border-card ${outcomeFilter === filter.value
                   ? "bg-[hsl(0,0%,90%)] text-[hsl(0,0%,5%)] border-transparent"
                   : "border-[hsl(0,0%,100%,0.1)] text-[hsl(0,0%,55%)] hover:text-[hsl(0,0%,80%)] bg-transparent"
-                }
+                }`}
               >
                 {filter.label}
               </Button>
@@ -189,10 +189,10 @@ const ProjectsSection = () => {
           {filteredProjects.map((project) => (
             <Card
               key={project.id}
-              className={`hover-lift cursor-pointer transition-all duration-300 bg-[hsl(270,15%,12%,0.6)] backdrop-blur-sm ${
+              className={`gradient-border-card green-line-card green-glow-hover hover-lift cursor-pointer transition-all duration-300 bg-[hsl(270,15%,12%,0.6)] backdrop-blur-sm ${
                 expandedProject === project.id
                   ? "border-[hsl(270,50%,50%,0.4)] shadow-[0_0_40px_hsl(270,50%,40%,0.15)] col-span-full"
-                  : "border-[hsl(270,20%,25%,0.5)] hover:border-[hsl(270,40%,40%,0.4)]"
+                  : "border-[hsl(270,20%,25%,0.5)] hover:border-transparent"
               }`}
               onClick={() => setExpandedProject(expandedProject === project.id ? null : project.id)}
             >

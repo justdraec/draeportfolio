@@ -67,18 +67,18 @@ const HeroSection = () => {
         </p>
         
         <div className="flex flex-col items-center justify-center gap-4 mb-16 sm:flex-row animate-fade-up animation-delay-300">
-          <Button size="lg" className="bg-[hsl(0,0%,95%)] text-[hsl(0,0%,5%)] hover:bg-[hsl(0,0%,85%)] transition-all duration-300 font-semibold" onClick={scrollToProjects}>
+          <Button size="lg" className="gradient-border-card green-glow-hover bg-[hsl(0,0%,95%)] text-[hsl(0,0%,5%)] hover:bg-[hsl(0,0%,85%)] transition-all duration-300 font-semibold" onClick={scrollToProjects}>
             View My Work
             <ArrowRight className="ml-2 w-5 h-5" />
           </Button>
-          <Button variant="outline" size="lg" className="border-[hsl(0,0%,100%,0.12)] text-[hsl(0,0%,80%)] hover:bg-[hsl(0,0%,100%,0.06)] bg-transparent" onClick={() => document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" })}>
+          <Button variant="outline" size="lg" className="gradient-border-card green-glow-hover border-[hsl(0,0%,100%,0.12)] text-[hsl(0,0%,80%)] hover:bg-[hsl(0,0%,100%,0.06)] bg-transparent" onClick={() => document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" })}>
             Discuss Your Project
           </Button>
         </div>
         
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 animate-fade-up animation-delay-400">
           {stats.map((stat, index) => (
-            <div key={index} className="flex flex-col items-center p-6 rounded-2xl bg-[hsl(0,0%,100%,0.04)] border border-[hsl(0,0%,100%,0.08)] hover:border-[hsl(0,0%,100%,0.15)] transition-all duration-300 backdrop-blur-sm">
+            <div key={index} className="gradient-border-card green-glow-hover flex flex-col items-center p-6 rounded-2xl bg-[hsl(0,0%,100%,0.04)] border border-[hsl(0,0%,100%,0.08)] hover:border-transparent transition-all duration-300 backdrop-blur-sm">
               <div className="flex items-center justify-center w-12 h-12 mb-4 rounded-xl bg-[hsl(0,0%,100%,0.06)] text-[hsl(0,0%,80%)]">
                 <stat.icon className="w-6 h-6" />
               </div>

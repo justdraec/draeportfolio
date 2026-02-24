@@ -220,3 +220,106 @@
 .animation-delay-300 { animation-delay: 300ms; }
 .animation-delay-400 { animation-delay: 400ms; }
 .animation-delay-500 { animation-delay: 500ms; }
+
+/* Dot pattern background */
+.dot-pattern {
+  background-image: radial-gradient(circle, hsl(0 0% 25% / 0.4) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Animated gradient border on hover */
+.gradient-border-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.gradient-border-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--border-angle, 0deg),
+    transparent 40%,
+    hsl(0 80% 55%) 50%,
+    hsl(25 90% 55%) 55%,
+    hsl(350 70% 50%) 60%,
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  --border-angle: 0deg;
+}
+
+.gradient-border-card:hover::before {
+  opacity: 1;
+  animation: border-spin 2.5s linear infinite;
+}
+
+@keyframes border-spin {
+  to { --border-angle: 360deg; }
+}
+
+@property --border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* Green connected line animation */
+.green-line-card {
+  position: relative;
+}
+
+.green-line-card::after {
+  content: '';
+  position: absolute;
+  bottom: -24px;
+  left: 50%;
+  width: 2px;
+  height: 0;
+  background: linear-gradient(to bottom, hsl(145 70% 45%), transparent);
+  transition: height 0.4s ease;
+  transform: translateX(-50%);
+}
+
+.green-line-card:hover::after {
+  height: 24px;
+}
+
+/* Green glow on hover */
+.green-glow-hover {
+  transition: box-shadow 0.3s ease;
+}
+
+.green-glow-hover:hover {
+  box-shadow: 0 0 20px hsl(145 70% 45% / 0.15), 0 0 40px hsl(145 70% 45% / 0.05);
+}
+
+/* Green connector dot */
+.green-connector {
+  position: relative;
+}
+
+.green-connector::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -16px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: hsl(145 70% 45%);
+  transform: translateY(-50%) scale(0);
+  transition: transform 0.3s ease;
+  box-shadow: 0 0 8px hsl(145 70% 45% / 0.6);
+}
+
+.green-connector:hover::before {
+  transform: translateY(-50%) scale(1);
+}

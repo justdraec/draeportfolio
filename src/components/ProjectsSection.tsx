@@ -7,6 +7,7 @@ import workflowInboxManager from "@/assets/workflow-inbox-manager.png";
 import workflowVoiceAgent from "@/assets/workflow-voice-agent.png";
 import workflowMarketScraper from "@/assets/workflow-market-scraper.png";
 import workflowOpportunitySurfacer from "@/assets/workflow-opportunity-surfacer.png";
+import makeBgVideo from "@/assets/make-bg.mp4";
 
 type FilterType = "all" | "n8n" | "make";
 
@@ -126,6 +127,19 @@ const ProjectsSection = () => {
       <div className="absolute inset-0 bg-[hsl(270,20%,8%)]" />
       <div className="absolute top-0 left-1/4 w-[600px] h-[600px] rounded-full bg-[hsl(270,60%,20%,0.15)] blur-[120px]" />
       <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] rounded-full bg-[hsl(320,50%,20%,0.1)] blur-[100px]" />
+
+      {/* Make video background */}
+      <div className={`absolute inset-0 transition-opacity duration-700 ${toolFilter === "make" ? "opacity-30" : "opacity-0 pointer-events-none"}`}>
+        <video
+          src={makeBgVideo}
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full h-full object-cover blur-[6px]"
+        />
+        <div className="absolute inset-0 bg-[hsl(270,20%,8%,0.5)]" />
+      </div>
 
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}

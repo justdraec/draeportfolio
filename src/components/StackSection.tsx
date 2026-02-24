@@ -1,8 +1,8 @@
 import TechStackLogos, { TechStackKey } from "@/components/TechStackLogos";
 
 // Two rows of logos for the marquee, duplicated for seamless looping
-const row1: TechStackKey[] = ["n8n", "make", "openai", "claude", "gemini", "voiceflow", "langflow", "vapi", "retell", "elevenlabs", "pinecone", "airtable", "googlesheets", "googledocs", "outlook", "apify"];
-const row2: TechStackKey[] = ["apify", "outlook", "googledocs", "googlesheets", "airtable", "pinecone", "elevenlabs", "retell", "vapi", "langflow", "voiceflow", "gemini", "claude", "openai", "make", "n8n"];
+const row1: TechStackKey[] = ["n8n", "make", "openai", "claude", "gemini", "voiceflow", "vapi", "retell", "elevenlabs", "pinecone", "airtable", "googlesheets", "googledocs", "outlook", "apify"];
+const row2: TechStackKey[] = ["apify", "outlook", "googledocs", "googlesheets", "airtable", "pinecone", "elevenlabs", "retell", "vapi", "voiceflow", "gemini", "claude", "openai", "make", "n8n"];
 
 const StackSection = () => {
   return (

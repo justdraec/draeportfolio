@@ -1,19 +1,18 @@
-import airtableLogo from "@/assets/logos/airtable.png";
-import pineconeLogo from "@/assets/logos/pinecone.svg";
-import geminiLogo from "@/assets/logos/gemini.png";
+import airtableLogo from "@/assets/logos/airtable-icon.webp";
+import pineconeLogo from "@/assets/logos/pinecone-icon.png";
+import geminiLogo from "@/assets/logos/gemini-icon.png";
 import openaiLogo from "@/assets/logos/openai.svg";
 import claudeLogo from "@/assets/logos/claude.svg";
-import elevenlabsLogo from "@/assets/logos/elevenlabs.svg";
+import elevenlabsLogo from "@/assets/logos/elevenlabs-icon.svg";
 import retellLogo from "@/assets/logos/retell.png";
 import vapiLogo from "@/assets/logos/vapi.svg";
-import n8nLogo from "@/assets/logos/n8n.png";
+import n8nLogo from "@/assets/logos/n8n-icon.png";
 import makeLogo from "@/assets/logos/make.png";
 import outlookLogo from "@/assets/logos/outlook.png";
 import googlesheetsLogo from "@/assets/logos/googlesheets.webp";
 import googledocsLogo from "@/assets/logos/googledocs.png";
-import langflowLogo from "@/assets/logos/langflow.svg";
 import voiceflowLogo from "@/assets/logos/voiceflow.webp";
-import apifyLogo from "@/assets/logos/apify.png";
+import apifyLogo from "@/assets/logos/apify.webp";
 
 export type TechStackKey = 
   | "airtable"
@@ -29,7 +28,6 @@ export type TechStackKey =
   | "outlook"
   | "googlesheets"
   | "googledocs"
-  | "langflow"
   | "voiceflow"
   | "apify";
 
@@ -47,7 +45,6 @@ const techLogos: Record<TechStackKey, { src: string; alt: string }> = {
   outlook: { src: outlookLogo, alt: "Outlook" },
   googlesheets: { src: googlesheetsLogo, alt: "Google Sheets" },
   googledocs: { src: googledocsLogo, alt: "Google Docs" },
-  langflow: { src: langflowLogo, alt: "Langflow" },
   voiceflow: { src: voiceflowLogo, alt: "Voiceflow" },
   apify: { src: apifyLogo, alt: "Apify" },
 };

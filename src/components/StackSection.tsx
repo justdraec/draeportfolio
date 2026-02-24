@@ -56,10 +56,31 @@ const StackSection = () => {
   );
 };
 
+const logoNames: Record<TechStackKey, string> = {
+  n8n: "n8n",
+  make: "Make",
+  openai: "OpenAI",
+  claude: "Claude",
+  gemini: "Gemini",
+  voiceflow: "Voiceflow",
+  vapi: "Vapi",
+  retell: "Retell",
+  elevenlabs: "ElevenLabs",
+  pinecone: "Pinecone",
+  airtable: "Airtable",
+  googlesheets: "Sheets",
+  googledocs: "Docs",
+  outlook: "Outlook",
+  apify: "Apify",
+};
+
 const LogoTile = ({ tech }: { tech: TechStackKey }) => {
   return (
-    <div className="gradient-border-card flex-shrink-0 w-16 h-16 rounded-xl bg-[hsl(0,0%,92%)] flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200">
-      <TechStackLogos techs={[tech]} size="md" tileMode />
+    <div className="flex-shrink-0 w-24 flex flex-col items-center gap-2">
+      <div className="gradient-border-card w-20 h-20 rounded-2xl bg-[hsl(0,0%,95%)] flex items-center justify-center shadow-md hover:scale-105 transition-transform duration-200">
+        <TechStackLogos techs={[tech]} size="md" tileMode />
+      </div>
+      <span className="text-[hsl(0,0%,50%)] text-xs truncate w-full text-center">{logoNames[tech]}</span>
     </div>
   );
 };

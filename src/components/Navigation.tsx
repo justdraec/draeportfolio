@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 const navLinks = [
   { label: "Projects", href: "#projects" },
   { label: "Stack", href: "#stack" },
   { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
 ];
 
 const Navigation = () => {
@@ -37,7 +37,6 @@ const Navigation = () => {
       }`}
     >
       <nav className="container mx-auto px-6 py-4 flex items-center justify-between">
-        {/* Logo */}
         <a
           href="#"
           className="text-2xl font-bold tracking-tight hover:text-primary transition-colors"
@@ -49,7 +48,6 @@ const Navigation = () => {
           Drae.C
         </a>
 
-        {/* Desktop Navigation */}
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <button
@@ -60,29 +58,17 @@ const Navigation = () => {
               {link.label}
             </button>
           ))}
-          <Button
-            onClick={() => scrollToSection("#contact")}
-            className="bg-gradient-primary hover:opacity-90 transition-opacity shadow-glow"
-          >
-            Book a Call
-          </Button>
         </div>
 
-        {/* Mobile Menu Button */}
         <button
           className="md:hidden p-2"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-label="Toggle menu"
         >
-          {isMobileMenuOpen ? (
-            <X className="w-6 h-6" />
-          ) : (
-            <Menu className="w-6 h-6" />
-          )}
+          {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
       </nav>
 
-      {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <div className="md:hidden bg-background border-b border-border">
           <div className="container mx-auto px-6 py-4 flex flex-col gap-4">
@@ -95,12 +81,6 @@ const Navigation = () => {
                 {link.label}
               </button>
             ))}
-            <Button
-              onClick={() => scrollToSection("#contact")}
-              className="bg-gradient-primary hover:opacity-90 transition-opacity w-full"
-            >
-              Book a Call
-            </Button>
           </div>
         </div>
       )}

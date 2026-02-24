@@ -46,8 +46,8 @@ const HeroSection = () => {
           <img
             src={n8nHeadpic}
             alt=""
-            className="w-full h-full object-cover opacity-[0.15] mix-blend-lighten"
-            style={{ filter: "hue-rotate(20deg) saturate(0.7)" }}
+            className="w-full h-full object-cover opacity-[0.12] mix-blend-lighten blur-md"
+            style={{ filter: "hue-rotate(20deg) saturate(0.6) blur(12px)" }}
           />
         </div>
         {/* Noise overlay */}

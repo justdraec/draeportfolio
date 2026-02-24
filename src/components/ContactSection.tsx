@@ -1,4 +1,4 @@
-import { Phone, Mail } from "lucide-react";
+import { Phone, Mail, Linkedin } from "lucide-react";
 
 const ContactSection = () => {
   return (
@@ -24,6 +24,15 @@ const ContactSection = () => {
             >
               <Mail className="w-5 h-5" />
               <span>draecabatit@gmail.com</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/audrey-james-cabatit-252453240/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors"
+            >
+              <Linkedin className="w-5 h-5" />
+              <span>LinkedIn</span>
             </a>
           </div>
         </div>

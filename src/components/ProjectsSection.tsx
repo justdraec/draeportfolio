@@ -238,7 +238,7 @@ const ProjectsSection = () => {
             variant="outline"
             size="lg"
             onClick={() => document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" })}
-            className="border-[hsl(270,30%,35%,0.5)] text-[hsl(0,0%,80%)] hover:bg-[hsl(270,50%,55%)] hover:text-white hover:border-transparent bg-transparent transition-all"
+            className="gradient-border-card border-[hsl(270,30%,35%,0.5)] text-[hsl(0,0%,80%)] hover:text-white hover:border-transparent bg-transparent transition-all"
           >
             Discuss Your Project
             <ArrowRight className="ml-2 w-4 h-4" />

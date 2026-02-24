@@ -104,10 +104,10 @@ const projects: Project[] = [
   },
 ];
 
-const toolFilters: { value: FilterType; label: string }[] = [
+const toolFilters: { value: FilterType; label: string; color?: string }[] = [
   { value: "all", label: "All Tools" },
-  { value: "n8n", label: "n8n" },
-  { value: "make", label: "Make" },
+  { value: "n8n", label: "n8n", color: "n8n" },
+  { value: "make", label: "Make", color: "make" },
 ];
 
 const outcomeFilters: { value: OutcomeType; label: string }[] = [
@@ -115,6 +115,13 @@ const outcomeFilters: { value: OutcomeType; label: string }[] = [
   { value: "efficiency", label: "Efficiency" },
   { value: "growth", label: "Growth" },
 ];
+
+const getToolButtonClasses = (filter: typeof toolFilters[0], isActive: boolean) => {
+  if (!isActive) return "border-[hsl(0,0%,100%,0.1)] text-[hsl(0,0%,55%)] hover:text-[hsl(0,0%,80%)] bg-transparent";
+  if (filter.color === "n8n") return "bg-[hsl(15,90%,55%)] text-white border-transparent hover:bg-[hsl(15,90%,50%)]";
+  if (filter.color === "make") return "bg-[hsl(270,100%,45%)] text-white border-transparent hover:bg-[hsl(270,100%,40%)]";
+  return "bg-[hsl(0,0%,90%)] text-[hsl(0,0%,5%)] border-transparent";
+};
 
 const ProjectsSection = () => {
   const [toolFilter, setToolFilter] = useState<FilterType>("all");
@@ -128,12 +135,17 @@ const ProjectsSection = () => {
   });
 
   return (
-    <section id="projects" className="py-24 bg-card/50">
-      <div className="container mx-auto px-6">
+    <section id="projects" className="py-24 relative overflow-hidden">
+      {/* Purple gradient background */}
+      <div className="absolute inset-0 bg-[hsl(270,20%,8%)]" />
+      <div className="absolute top-0 left-1/4 w-[600px] h-[600px] rounded-full bg-[hsl(270,60%,20%,0.15)] blur-[120px]" />
+      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] rounded-full bg-[hsl(320,50%,20%,0.1)] blur-[100px]" />
+
+      <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">The Work</h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-[hsl(0,0%,90%)]">The Work</h2>
+          <p className="text-[hsl(0,0%,55%)] text-lg max-w-2xl mx-auto">
             Real projects, real impact. See how automation transforms businesses.
           </p>
         </div>
@@ -144,24 +156,27 @@ const ProjectsSection = () => {
             {toolFilters.map((filter) => (
               <Button
                 key={filter.value}
-                variant={toolFilter === filter.value ? "default" : "outline"}
+                variant="outline"
                 size="sm"
                 onClick={() => setToolFilter(filter.value)}
-                className={toolFilter === filter.value ? "bg-foreground text-background" : "border-border text-muted-foreground hover:text-foreground"}
+                className={getToolButtonClasses(filter, toolFilter === filter.value)}
               >
                 {filter.label}
               </Button>
             ))}
           </div>
-          <div className="w-px bg-border hidden sm:block" />
+          <div className="w-px bg-[hsl(0,0%,100%,0.1)] hidden sm:block" />
           <div className="flex gap-2 flex-wrap justify-center">
             {outcomeFilters.map((filter) => (
               <Button
                 key={filter.value}
-                variant={outcomeFilter === filter.value ? "default" : "outline"}
+                variant="outline"
                 size="sm"
                 onClick={() => setOutcomeFilter(filter.value)}
-                className={outcomeFilter === filter.value ? "bg-foreground text-background" : "border-border text-muted-foreground hover:text-foreground"}
+                className={outcomeFilter === filter.value
+                  ? "bg-[hsl(0,0%,90%)] text-[hsl(0,0%,5%)] border-transparent"
+                  : "border-[hsl(0,0%,100%,0.1)] text-[hsl(0,0%,55%)] hover:text-[hsl(0,0%,80%)] bg-transparent"
+                }
               >
                 {filter.label}
               </Button>
@@ -174,31 +189,30 @@ const ProjectsSection = () => {
           {filteredProjects.map((project) => (
             <Card
               key={project.id}
-              className={`hover-lift cursor-pointer border transition-all duration-300 ${
+              className={`hover-lift cursor-pointer transition-all duration-300 bg-[hsl(270,15%,12%,0.6)] backdrop-blur-sm ${
                 expandedProject === project.id
-                  ? "border-foreground/30 shadow-glow col-span-full"
-                  : "border-border hover:border-foreground/20"
+                  ? "border-[hsl(270,50%,50%,0.4)] shadow-[0_0_40px_hsl(270,50%,40%,0.15)] col-span-full"
+                  : "border-[hsl(270,20%,25%,0.5)] hover:border-[hsl(270,40%,40%,0.4)]"
               }`}
               onClick={() => setExpandedProject(expandedProject === project.id ? null : project.id)}
             >
               <CardHeader className="pb-4">
                 <div className="flex items-start justify-between mb-3">
-                  <span className="text-xs font-medium px-3 py-1 rounded-full bg-accent text-muted-foreground border border-border">
+                  <span className="text-xs font-medium px-3 py-1 rounded-full bg-[hsl(270,30%,20%,0.5)] text-[hsl(270,30%,70%)] border border-[hsl(270,30%,30%,0.4)]">
                     {project.tag}
                   </span>
-                  <div className="w-10 h-10 rounded-lg bg-accent flex items-center justify-center text-foreground">
+                  <div className="w-10 h-10 rounded-lg bg-[hsl(270,20%,18%)] flex items-center justify-center text-[hsl(270,30%,70%)]">
                     <project.icon className="w-5 h-5" />
                   </div>
                 </div>
-                <h3 className="text-xl font-semibold mb-2">{project.title}</h3>
-                <p className="text-muted-foreground mb-3">{project.impact}</p>
+                <h3 className="text-xl font-semibold mb-2 text-[hsl(0,0%,90%)]">{project.title}</h3>
+                <p className="text-[hsl(0,0%,55%)] mb-3">{project.impact}</p>
                 <TechStackLogos techs={project.techStack} />
               </CardHeader>
 
               {expandedProject === project.id && (
-                <CardContent className="pt-0 border-t border-border mt-2">
-                  {/* Workflow Image */}
-                  <div className="mt-6 mb-6 rounded-lg overflow-hidden border border-border">
+                <CardContent className="pt-0 border-t border-[hsl(270,20%,25%,0.5)] mt-2">
+                  <div className="mt-6 mb-6 rounded-lg overflow-hidden border border-[hsl(270,20%,25%,0.5)]">
                     <img 
                       src={project.workflowImage} 
                       alt={`${project.title} workflow`}
@@ -208,22 +222,22 @@ const ProjectsSection = () => {
                   
                   <div className="grid md:grid-cols-3 gap-6">
                     <div>
-                      <h4 className="font-semibold text-sm text-foreground mb-2">The Challenge</h4>
-                      <p className="text-sm text-muted-foreground">{project.challenge}</p>
+                      <h4 className="font-semibold text-sm text-[hsl(0,0%,85%)] mb-2">The Challenge</h4>
+                      <p className="text-sm text-[hsl(0,0%,50%)]">{project.challenge}</p>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-sm text-foreground mb-2">The Solution</h4>
+                      <h4 className="font-semibold text-sm text-[hsl(0,0%,85%)] mb-2">The Solution</h4>
                       <ul className="space-y-2">
                         {project.solution.map((step, index) => (
-                          <li key={index} className="text-sm text-muted-foreground">
+                          <li key={index} className="text-sm text-[hsl(0,0%,50%)]">
                             {step}
                           </li>
                         ))}
                       </ul>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-sm text-foreground mb-2">The Impact</h4>
-                      <p className="text-sm text-muted-foreground">{project.result}</p>
+                      <h4 className="font-semibold text-sm text-[hsl(0,0%,85%)] mb-2">The Impact</h4>
+                      <p className="text-sm text-[hsl(0,0%,50%)]">{project.result}</p>
                     </div>
                   </div>
                 </CardContent>
@@ -233,7 +247,7 @@ const ProjectsSection = () => {
         </div>
 
         {filteredProjects.length === 0 && (
-          <div className="text-center py-12 text-muted-foreground">
+          <div className="text-center py-12 text-[hsl(0,0%,50%)]">
             No projects match the selected filters.
           </div>
         )}
@@ -244,6 +258,7 @@ const ProjectsSection = () => {
             variant="outline"
             size="lg"
             onClick={() => document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" })}
+            className="border-[hsl(270,30%,35%,0.5)] text-[hsl(0,0%,80%)] hover:bg-[hsl(270,20%,15%)] bg-transparent"
           >
             Discuss Your Project
             <ArrowRight className="ml-2 w-4 h-4" />

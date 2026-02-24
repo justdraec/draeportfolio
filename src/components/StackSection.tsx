@@ -1,94 +1,50 @@
-import { Bot, Brain, Database, Mic2, Workflow, FileText } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import TechStackLogos, { TechStackKey } from "@/components/TechStackLogos";
 
-interface Category {
-  title: string;
-  icon: React.ElementType;
-  techs: TechStackKey[];
-  description: string;
-}
-
-const categories: Category[] = [
-  {
-    title: "Logic",
-    icon: Workflow,
-    techs: ["n8n", "make"],
-    description: "Orchestration and workflow automation",
-  },
-  {
-    title: "Intelligence",
-    icon: Brain,
-    techs: ["openai", "claude", "gemini"],
-    description: "AI reasoning and decision-making",
-  },
-  {
-    title: "Interface",
-    icon: Bot,
-    techs: ["voiceflow", "langflow"],
-    description: "Conversational AI and chatbots",
-  },
-  {
-    title: "Voice",
-    icon: Mic2,
-    techs: ["vapi", "retell", "elevenlabs"],
-    description: "Voice synthesis and agents",
-  },
-  {
-    title: "Database",
-    icon: Database,
-    techs: ["pinecone", "airtable", "googlesheets"],
-    description: "Vector stores and data management",
-  },
-  {
-    title: "Documentation",
-    icon: FileText,
-    techs: ["googledocs", "outlook", "apify"],
-    description: "Knowledge base and data extraction",
-  },
-];
+// Two rows of logos for the marquee, duplicated for seamless looping
+const row1: TechStackKey[] = ["n8n", "make", "openai", "claude", "gemini", "voiceflow", "langflow", "vapi", "retell", "elevenlabs", "pinecone", "airtable", "googlesheets", "googledocs", "outlook", "apify"];
+const row2: TechStackKey[] = ["apify", "outlook", "googledocs", "googlesheets", "airtable", "pinecone", "elevenlabs", "retell", "vapi", "langflow", "voiceflow", "gemini", "claude", "openai", "make", "n8n"];
 
 const StackSection = () => {
   return (
-    <section id="stack" className="py-24">
-      <div className="container mx-auto px-6">
+    <section id="stack" className="py-24 relative overflow-hidden">
+      {/* Dark purple gradient background */}
+      <div className="absolute inset-0 bg-[hsl(260,25%,7%)]" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] rounded-full bg-[hsl(265,60%,25%,0.12)] blur-[120px]" />
+
+      <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">The Stack</h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+          <p className="text-[hsl(25,90%,55%)] font-medium mb-3 text-sm tracking-wide uppercase">Tools & Integrations</p>
+          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-[hsl(0,0%,88%)]">The Stack</h2>
+          <p className="text-[hsl(0,0%,50%)] text-lg max-w-2xl mx-auto">
             A carefully curated toolkit for building intelligent, scalable automation systems.
           </p>
         </div>
 
-        {/* Capability Matrix */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto mb-16">
-          {categories.map((category) => (
-            <Card 
-              key={category.title} 
-              className="hover-lift border border-border hover:border-foreground/20 transition-all duration-300"
-            >
-              <CardHeader className="pb-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-accent flex items-center justify-center text-foreground">
-                    <category.icon className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <CardTitle className="text-lg">{category.title}</CardTitle>
-                  </div>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground mb-4">{category.description}</p>
-                <TechStackLogos techs={category.techs} size="md" />
-              </CardContent>
-            </Card>
-          ))}
+        {/* Marquee Carousel */}
+        <div className="space-y-6 mb-16">
+          {/* Row 1 - scrolls left */}
+          <div className="marquee-container">
+            <div className="marquee-track marquee-left">
+              {[...row1, ...row1].map((tech, i) => (
+                <LogoTile key={`r1-${i}`} tech={tech} />
+              ))}
+            </div>
+          </div>
+          {/* Row 2 - scrolls right */}
+          <div className="marquee-container">
+            <div className="marquee-track marquee-right">
+              {[...row2, ...row2].map((tech, i) => (
+                <LogoTile key={`r2-${i}`} tech={tech} />
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* Why This Stack */}
-        <div className="max-w-3xl mx-auto text-center bg-card rounded-2xl p-8 md:p-12 border border-border">
-          <h3 className="text-2xl font-bold mb-4">Why This Stack?</h3>
-          <p className="text-muted-foreground leading-relaxed">
+        <div className="max-w-3xl mx-auto text-center bg-[hsl(265,15%,12%,0.6)] rounded-2xl p-8 md:p-12 border border-[hsl(265,20%,25%,0.4)] backdrop-blur-sm">
+          <h3 className="text-2xl font-bold mb-4 text-[hsl(0,0%,88%)]">Why This Stack?</h3>
+          <p className="text-[hsl(0,0%,50%)] leading-relaxed">
             Every tool in my stack is chosen for a reason: reliability, scalability, and the ability to 
             integrate seamlessly with each other. I favor open platforms and APIs that give you full 
             ownership of your automation—no vendor lock-in, just powerful, flexible systems that grow 
@@ -97,6 +53,14 @@ const StackSection = () => {
         </div>
       </div>
     </section>
+  );
+};
+
+const LogoTile = ({ tech }: { tech: TechStackKey }) => {
+  return (
+    <div className="flex-shrink-0 w-16 h-16 rounded-xl bg-[hsl(0,0%,92%)] flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200">
+      <TechStackLogos techs={[tech]} size="md" tileMode />
+    </div>
   );
 };
 

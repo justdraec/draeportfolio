@@ -55,9 +55,24 @@ const techLogos: Record<TechStackKey, { src: string; alt: string }> = {
 interface TechStackLogosProps {
   techs: TechStackKey[];
   size?: "sm" | "md";
+  tileMode?: boolean;
 }
 
-const TechStackLogos = ({ techs, size = "sm" }: TechStackLogosProps) => {
+const TechStackLogos = ({ techs, size = "sm", tileMode = false }: TechStackLogosProps) => {
+  if (tileMode) {
+    // Single logo for tile mode (used in marquee)
+    const tech = techs[0];
+    const logo = techLogos[tech];
+    return (
+      <img
+        src={logo.src}
+        alt={logo.alt}
+        title={logo.alt}
+        className="h-8 w-8 object-contain"
+      />
+    );
+  }
+
   const sizeClasses = size === "sm" ? "h-5 w-auto max-w-[60px]" : "h-6 w-auto max-w-[80px]";
   
   return (

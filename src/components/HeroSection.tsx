@@ -1,6 +1,7 @@
 import { ArrowRight, Clock, Users, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useEffect, useRef } from "react";
+import n8nHeadpic from "@/assets/n8n-headpic.webp";
 
 const stats = [
   { icon: Clock, value: "500+", label: "Hours Saved" },
@@ -39,6 +40,15 @@ const HeroSection = () => {
           <div className="aurora-blob aurora-blob-1" />
           <div className="aurora-blob aurora-blob-2" />
           <div className="aurora-blob aurora-blob-3" />
+        </div>
+        {/* n8n hero image overlay */}
+        <div className="absolute inset-0 flex items-center justify-center">
+          <img
+            src={n8nHeadpic}
+            alt=""
+            className="w-full h-full object-cover opacity-[0.15] mix-blend-lighten"
+            style={{ filter: "hue-rotate(20deg) saturate(0.7)" }}
+          />
         </div>
         {/* Noise overlay */}
         <div className="absolute inset-0 opacity-[0.03]" style={{

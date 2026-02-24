@@ -6,6 +6,7 @@ import TechStackLogos, { TechStackKey } from "@/components/TechStackLogos";
 import workflowInboxManager from "@/assets/workflow-inbox-manager.png";
 import workflowVoiceAgent from "@/assets/workflow-voice-agent.png";
 import workflowMarketScraper from "@/assets/workflow-market-scraper.png";
+import workflowOpportunitySurfacer from "@/assets/workflow-opportunity-surfacer.png";
 
 type FilterType = "all" | "n8n" | "make";
 type OutcomeType = "all" | "efficiency" | "growth";
@@ -81,6 +82,25 @@ const projects: Project[] = [
       "Segmented Data Routing — The system uses Routers to automatically sort these leads into a Google Sheet, keeping \"Qualified\" and \"Non-Qualified\" prospects in separate tabs for targeted outreach."
     ],
     result: "This engine transformed a manual research process into a 24/7 lead machine. Instead of guessing who needs help, I have a pre-vetted list of businesses that are factually behind on the AI curve and ready for an automation proposal.",
+  },
+  {
+    id: "opportunity-surfacer",
+    tag: "Lead Gen",
+    title: "LinkedIn Opportunity Surfacer",
+    impact: "Saves hours of manual job post research daily",
+    tools: ["n8n"],
+    outcomes: ["growth"],
+    icon: Search,
+    workflowImage: workflowOpportunitySurfacer,
+    techStack: ["n8n", "apify", "openai", "googlesheets"],
+    challenge: "Finding high-quality job posts that match a client's preferred Job Title and Salary Range is a tedious, manual process. Scrolling through hundreds of LinkedIn listings wastes hours every day, and without proper qualification, most leads are irrelevant or low-value.",
+    solution: [
+      "Daily Automated Scraping — Using Apify's LinkedIn Job Scraper triggered on a daily schedule via n8n, the system extracts job posts matching the client's target criteria automatically.",
+      "High-Value Filtering & Normalization — Scraped data is normalized and filtered by job title relevance. Duplicates are removed by Job URL before storing raw results to the database.",
+      "AI-Powered Lead Qualification — Each job post is run through an OpenAI-powered Lead Qualifier Agent that evaluates alignment with the client's profession, salary range, and preferences with exact accuracy.",
+      "Qualified Lead Routing — Only leads that pass the AI qualification are stored as high-quality opportunities in Google Sheets and synced to the CRM, with automatic deduplication to prevent redundant outreach."
+    ],
+    result: "Transformed a manual, hours-long daily research process into a fully automated pipeline that delivers only high-quality, pre-qualified job opportunities aligned with each client's professional profile.",
   },
 ];
 

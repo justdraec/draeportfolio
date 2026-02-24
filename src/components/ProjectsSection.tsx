@@ -128,7 +128,7 @@ const ProjectsSection = () => {
   });
 
   return (
-    <section id="projects" className="py-24 bg-secondary/30">
+    <section id="projects" className="py-24 bg-card/50">
       <div className="container mx-auto px-6">
         {/* Section Header */}
         <div className="text-center mb-16">
@@ -147,7 +147,7 @@ const ProjectsSection = () => {
                 variant={toolFilter === filter.value ? "default" : "outline"}
                 size="sm"
                 onClick={() => setToolFilter(filter.value)}
-                className={toolFilter === filter.value ? "bg-gradient-primary" : ""}
+                className={toolFilter === filter.value ? "bg-foreground text-background" : "border-border text-muted-foreground hover:text-foreground"}
               >
                 {filter.label}
               </Button>
@@ -161,7 +161,7 @@ const ProjectsSection = () => {
                 variant={outcomeFilter === filter.value ? "default" : "outline"}
                 size="sm"
                 onClick={() => setOutcomeFilter(filter.value)}
-                className={outcomeFilter === filter.value ? "bg-gradient-primary" : ""}
+                className={outcomeFilter === filter.value ? "bg-foreground text-background" : "border-border text-muted-foreground hover:text-foreground"}
               >
                 {filter.label}
               </Button>
@@ -174,19 +174,19 @@ const ProjectsSection = () => {
           {filteredProjects.map((project) => (
             <Card
               key={project.id}
-              className={`hover-lift cursor-pointer border-2 transition-all duration-300 ${
+              className={`hover-lift cursor-pointer border transition-all duration-300 ${
                 expandedProject === project.id
-                  ? "border-primary shadow-glow col-span-full"
-                  : "border-transparent hover:border-primary/30"
+                  ? "border-foreground/30 shadow-glow col-span-full"
+                  : "border-border hover:border-foreground/20"
               }`}
               onClick={() => setExpandedProject(expandedProject === project.id ? null : project.id)}
             >
               <CardHeader className="pb-4">
                 <div className="flex items-start justify-between mb-3">
-                  <span className="text-xs font-medium px-3 py-1 rounded-full bg-primary/10 text-primary">
+                  <span className="text-xs font-medium px-3 py-1 rounded-full bg-accent text-muted-foreground border border-border">
                     {project.tag}
                   </span>
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                  <div className="w-10 h-10 rounded-lg bg-accent flex items-center justify-center text-foreground">
                     <project.icon className="w-5 h-5" />
                   </div>
                 </div>
@@ -208,11 +208,11 @@ const ProjectsSection = () => {
                   
                   <div className="grid md:grid-cols-3 gap-6">
                     <div>
-                      <h4 className="font-semibold text-sm text-primary mb-2">The Challenge</h4>
+                      <h4 className="font-semibold text-sm text-foreground mb-2">The Challenge</h4>
                       <p className="text-sm text-muted-foreground">{project.challenge}</p>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-sm text-primary mb-2">The Solution</h4>
+                      <h4 className="font-semibold text-sm text-foreground mb-2">The Solution</h4>
                       <ul className="space-y-2">
                         {project.solution.map((step, index) => (
                           <li key={index} className="text-sm text-muted-foreground">
@@ -222,7 +222,7 @@ const ProjectsSection = () => {
                       </ul>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-sm text-primary mb-2">The Impact</h4>
+                      <h4 className="font-semibold text-sm text-foreground mb-2">The Impact</h4>
                       <p className="text-sm text-muted-foreground">{project.result}</p>
                     </div>
                   </div>

@@ -1,93 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Drae.C Portfolio Design System - Clean & Minimal with Teal Accent */
+/* Dark Bold Portfolio Theme */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 220 20% 10%;
+    --background: 0 0% 5%;
+    --foreground: 0 0% 90%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 220 20% 10%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 90%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 20% 10%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 90%;
 
-    /* Teal/Cyan primary accent */
-    --primary: 175 70% 41%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 0 0% 85%;
+    --primary-foreground: 0 0% 5%;
 
-    --secondary: 210 20% 96%;
-    --secondary-foreground: 220 20% 10%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 80%;
 
-    --muted: 210 20% 96%;
-    --muted-foreground: 220 10% 50%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 55%;
 
-    --accent: 175 70% 41%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 0 0% 18%;
+    --accent-foreground: 0 0% 90%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 175 70% 41%;
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
+    --ring: 0 0% 60%;
 
     --radius: 0.5rem;
 
-    /* Custom teal gradient */
-    --gradient-primary: linear-gradient(135deg, hsl(175 70% 41%), hsl(185 75% 35%));
-    --shadow-glow: 0 0 40px hsl(175 70% 41% / 0.2);
+    --gradient-primary: linear-gradient(135deg, hsl(0 0% 85%), hsl(0 0% 65%));
+    --shadow-glow: 0 0 40px hsl(0 0% 100% / 0.05);
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 175 70% 41%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 210 20% 96%;
-    --sidebar-accent-foreground: 220 20% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 175 70% 41%;
-  }
-
-  .dark {
-    --background: 220 20% 6%;
-    --foreground: 0 0% 98%;
-
-    --card: 220 20% 8%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 220 20% 8%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 175 70% 50%;
-    --primary-foreground: 220 20% 6%;
-
-    --secondary: 220 15% 15%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 220 15% 15%;
-    --muted-foreground: 220 10% 60%;
-
-    --accent: 175 70% 50%;
-    --accent-foreground: 220 20% 6%;
-
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 220 15% 20%;
-    --input: 220 15% 20%;
-    --ring: 175 70% 50%;
-
-    --sidebar-background: 220 20% 8%;
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 175 70% 50%;
-    --sidebar-primary-foreground: 220 20% 6%;
-    --sidebar-accent: 220 15% 15%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 220 15% 20%;
-    --sidebar-ring: 175 70% 50%;
+    --sidebar-background: 0 0% 6%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 0 0% 85%;
+    --sidebar-primary-foreground: 0 0% 5%;
+    --sidebar-accent: 0 0% 12%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 0 0% 16%;
+    --sidebar-ring: 0 0% 60%;
   }
 }
 
@@ -109,15 +70,15 @@
 @layer utilities {
   .text-gradient {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(175 70% 41%), hsl(185 75% 35%));
+    background-image: linear-gradient(135deg, hsl(0 0% 100%), hsl(0 0% 60%));
   }
 
   .bg-gradient-primary {
-    background-image: linear-gradient(135deg, hsl(175 70% 41%), hsl(185 75% 35%));
+    background-image: linear-gradient(135deg, hsl(0 0% 30%), hsl(0 0% 20%));
   }
 
   .shadow-glow {
-    box-shadow: 0 0 40px hsl(175 70% 41% / 0.2);
+    box-shadow: 0 0 60px hsl(0 0% 100% / 0.04);
   }
 
   .hover-lift {
@@ -126,7 +87,7 @@
 
   .hover-lift:hover {
     @apply -translate-y-1;
-    box-shadow: 0 10px 40px hsl(175 70% 41% / 0.15);
+    box-shadow: 0 10px 40px hsl(0 0% 100% / 0.06);
   }
 }
 
@@ -153,10 +114,10 @@
 
 @keyframes pulse-glow {
   0%, 100% {
-    box-shadow: 0 0 20px hsl(175 70% 41% / 0.3);
+    box-shadow: 0 0 20px hsl(0 0% 100% / 0.05);
   }
   50% {
-    box-shadow: 0 0 40px hsl(175 70% 41% / 0.5);
+    box-shadow: 0 0 40px hsl(0 0% 100% / 0.1);
   }
 }
 

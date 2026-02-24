@@ -1,13 +1,13 @@
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 const AboutSection = () => {
-  return <section id="about" className="py-24 bg-secondary/30">
+  return <section id="about" className="py-24 bg-card/50">
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mx-auto">
           {/* Section Header */}
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">About Me</h2>
-            <p className="text-xl text-primary font-medium">
+            <p className="text-xl text-foreground/70 font-medium">
               I Bridge the Gap Between Human Operations and Agentic Systems
             </p>
           </div>
@@ -41,7 +41,7 @@ While working as a Social Media Manager, I found myself constantly looking for w
           <div className="text-center mt-12">
             <Button size="lg" onClick={() => document.querySelector("#contact")?.scrollIntoView({
             behavior: "smooth"
-          })} className="bg-gradient-primary hover:opacity-90 transition-opacity shadow-glow">
+          })} className="bg-foreground text-background hover:bg-foreground/90 transition-all font-semibold">
               Let's Automate Your Business
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>

@@ -58,7 +58,7 @@ const StackSection = () => {
 
 const LogoTile = ({ tech }: { tech: TechStackKey }) => {
   return (
-    <div className="flex-shrink-0 w-16 h-16 rounded-xl bg-[hsl(0,0%,92%)] flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200">
+    <div className="gradient-border-card flex-shrink-0 w-16 h-16 rounded-xl bg-[hsl(0,0%,92%)] flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200">
       <TechStackLogos techs={[tech]} size="md" tileMode />
     </div>
   );

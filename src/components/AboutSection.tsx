@@ -1,5 +1,3 @@
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 const AboutSection = () => {
   return <section id="about" className="py-24 relative overflow-hidden">
       {/* Purple gradient bg */}
@@ -40,15 +38,6 @@ While working as a Social Media Manager, I found myself constantly looking for w
             </div>
           </div>
 
-          {/* CTA */}
-          <div className="text-center mt-12">
-            <Button size="lg" onClick={() => document.querySelector("#contact")?.scrollIntoView({
-            behavior: "smooth"
-          })} className="bg-[hsl(270,50%,55%)] text-white hover:bg-[hsl(270,50%,48%)] transition-all font-semibold">
-              Let's Automate Your Business
-              <ArrowRight className="ml-2 w-5 h-5" />
-            </Button>
-          </div>
         </div>
       </div>
     </section>;

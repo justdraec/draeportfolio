@@ -9,7 +9,6 @@ import workflowMarketScraper from "@/assets/workflow-market-scraper.png";
 import workflowOpportunitySurfacer from "@/assets/workflow-opportunity-surfacer.png";
 
 type FilterType = "all" | "n8n" | "make";
-type OutcomeType = "all" | "efficiency" | "growth";
 
 interface Project {
   id: string;
@@ -17,7 +16,6 @@ interface Project {
   title: string;
   impact: string;
   tools: FilterType[];
-  outcomes: OutcomeType[];
   icon: React.ElementType;
   challenge: string;
   solution: string[];
@@ -33,7 +31,7 @@ const projects: Project[] = [
     title: "The Agentic Inbox Manager",
     impact: "Reduced Time-to-First-Response by 60%",
     tools: ["n8n"],
-    outcomes: ["efficiency"],
+    
     icon: Mail,
     workflowImage: workflowInboxManager,
     techStack: ["n8n", "openai", "outlook"],
@@ -51,7 +49,6 @@ const projects: Project[] = [
     title: "AI Voice Lead Qualification & CRM Sync",
     impact: "Eliminated the \"follow-up gap\" entirely",
     tools: ["make"],
-    outcomes: ["growth"],
     icon: Mic,
     workflowImage: workflowVoiceAgent,
     techStack: ["make", "vapi", "openai", "googlesheets", "apify"],
@@ -70,7 +67,6 @@ const projects: Project[] = [
     title: "Business Website Scraper",
     impact: "Transformed manual research into a 24/7 lead machine",
     tools: ["make"],
-    outcomes: ["growth"],
     icon: Search,
     workflowImage: workflowMarketScraper,
     techStack: ["make", "apify", "openai", "googlesheets"],
@@ -89,7 +85,7 @@ const projects: Project[] = [
     title: "LinkedIn Opportunity Surfacer",
     impact: "Saves hours of manual job post research daily",
     tools: ["n8n"],
-    outcomes: ["growth"],
+    
     icon: Search,
     workflowImage: workflowOpportunitySurfacer,
     techStack: ["n8n", "apify", "openai", "googlesheets"],
@@ -105,15 +101,8 @@ const projects: Project[] = [
 ];
 
 const toolFilters: { value: FilterType; label: string; color?: string }[] = [
-  { value: "all", label: "All Tools" },
   { value: "n8n", label: "n8n", color: "n8n" },
   { value: "make", label: "Make", color: "make" },
-];
-
-const outcomeFilters: { value: OutcomeType; label: string }[] = [
-  { value: "all", label: "All Outcomes" },
-  { value: "efficiency", label: "Efficiency" },
-  { value: "growth", label: "Growth" },
 ];
 
 const getToolButtonClasses = (filter: typeof toolFilters[0], isActive: boolean) => {
@@ -124,14 +113,11 @@ const getToolButtonClasses = (filter: typeof toolFilters[0], isActive: boolean) 
 };
 
 const ProjectsSection = () => {
-  const [toolFilter, setToolFilter] = useState<FilterType>("all");
-  const [outcomeFilter, setOutcomeFilter] = useState<OutcomeType>("all");
+  const [toolFilter, setToolFilter] = useState<FilterType>("n8n");
   const [expandedProject, setExpandedProject] = useState<string | null>(null);
 
   const filteredProjects = projects.filter((project) => {
-    const matchesTool = toolFilter === "all" || project.tools.includes(toolFilter);
-    const matchesOutcome = outcomeFilter === "all" || project.outcomes.includes(outcomeFilter);
-    return matchesTool && matchesOutcome;
+    return project.tools.includes(toolFilter);
   });
 
   return (
@@ -151,37 +137,18 @@ const ProjectsSection = () => {
         </div>
 
         {/* Filters */}
-        <div className="flex flex-wrap gap-4 justify-center mb-12">
-          <div className="flex gap-2 flex-wrap justify-center">
-            {toolFilters.map((filter) => (
-              <Button
-                key={filter.value}
-                variant="outline"
-                size="sm"
-                onClick={() => setToolFilter(filter.value)}
-                className={`gradient-border-card ${getToolButtonClasses(filter, toolFilter === filter.value)}`}
-              >
-                {filter.label}
-              </Button>
-            ))}
-          </div>
-          <div className="w-px bg-[hsl(0,0%,100%,0.1)] hidden sm:block" />
-          <div className="flex gap-2 flex-wrap justify-center">
-            {outcomeFilters.map((filter) => (
-              <Button
-                key={filter.value}
-                variant="outline"
-                size="sm"
-                onClick={() => setOutcomeFilter(filter.value)}
-                className={`gradient-border-card ${outcomeFilter === filter.value
-                  ? "bg-[hsl(0,0%,90%)] text-[hsl(0,0%,5%)] border-transparent"
-                  : "border-[hsl(0,0%,100%,0.1)] text-[hsl(0,0%,55%)] hover:text-[hsl(0,0%,80%)] bg-transparent"
-                }`}
-              >
-                {filter.label}
-              </Button>
-            ))}
-          </div>
+        <div className="flex gap-3 justify-center mb-12">
+          {toolFilters.map((filter) => (
+            <Button
+              key={filter.value}
+              variant="outline"
+              size="sm"
+              onClick={() => setToolFilter(filter.value)}
+              className={`gradient-border-card ${getToolButtonClasses(filter, toolFilter === filter.value)}`}
+            >
+              {filter.label}
+            </Button>
+          ))}
         </div>
 
         {/* Project Cards */}

@@ -186,7 +186,7 @@ const HowWeWorkSection = () => {
                 const active = segActive(segIdx);
                 return (
                   <g key={segIdx}>
-                    <path d={d} fill="none" stroke="hsl(150 20% 18%)" strokeWidth={IDLE_WIDTH} strokeLinecap="round" opacity={0.5} />
+                    <path d={d} fill="none" stroke={LINE_COLOR} strokeWidth={IDLE_WIDTH} strokeLinecap="round" opacity={0.15} strokeDasharray="6 4" />
                     <motion.path
                       d={d} fill="none" stroke={LINE_COLOR} strokeWidth={LINE_WIDTH + 6} strokeLinecap="round"
                       filter="url(#hww-glow-wide)"

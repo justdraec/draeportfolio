@@ -272,8 +272,8 @@ const ProcessNodesRow = () => {
     >
       {/* ── Desktop: two-layer layout ── */}
       <div className="hidden md:block">
-        {/* Layer 1: Icons + connectors — flex items-center keeps the line through icon centers */}
-        <div className="flex items-center justify-between mb-6">
+        {/* Layer 1: ONLY node icons + connectors — no cards here */}
+        <div className="flex items-center justify-center mb-8">
           {steps.map((step, index) => (
             <div key={index} className="contents">
               <motion.div
@@ -294,8 +294,8 @@ const ProcessNodesRow = () => {
           ))}
         </div>
 
-        {/* Layer 2: Text cards in a matching 3-col grid */}
-        <div className="grid grid-cols-3 gap-12">
+        {/* Layer 2: Text cards only — completely decoupled from connectors */}
+        <div className="grid grid-cols-3 gap-8 max-w-3xl mx-auto">
           {steps.map((step, index) => (
             <motion.div
               key={index}

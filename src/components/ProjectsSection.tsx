@@ -3,7 +3,7 @@ import { ArrowRight, Mail, Mic, Search } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import StarfieldBackground from "@/components/ui/starfield-background";
+import { Particles } from "@/components/ui/particles";
 import TechStackLogos, { TechStackKey } from "@/components/TechStackLogos";
 import workflowInboxManager from "@/assets/workflow-inbox-manager.png";
 import workflowVoiceAgent from "@/assets/workflow-voice-agent.png";
@@ -158,10 +158,18 @@ const ProjectsSection = () => {
 
   return (
     <section id="projects" className="py-24 relative overflow-hidden">
-      {/* Starfield canvas background */}
-      <div className="absolute inset-0 bg-[hsl(270,20%,6%)]">
-        <StarfieldBackground />
-      </div>
+      {/* Particles canvas background */}
+      <div className="absolute inset-0 bg-[hsl(270,20%,6%)]" />
+      <Particles
+        className="absolute inset-0"
+        quantity={120}
+        staticity={40}
+        ease={60}
+        size={0.5}
+        color="#a78bfa"
+        vx={0.02}
+        vy={0.01}
+      />
       {/* Vignette overlay for readability */}
       <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 70% 60% at 50% 50%, transparent 30%, hsl(270 20% 6% / 0.8) 100%)" }} />
 

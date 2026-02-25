@@ -3,6 +3,7 @@ import { ArrowRight, Mail, Mic, Search } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import StarfieldBackground from "@/components/ui/starfield-background";
 import TechStackLogos, { TechStackKey } from "@/components/TechStackLogos";
 import workflowInboxManager from "@/assets/workflow-inbox-manager.png";
 import workflowVoiceAgent from "@/assets/workflow-voice-agent.png";
@@ -157,10 +158,12 @@ const ProjectsSection = () => {
 
   return (
     <section id="projects" className="py-24 relative overflow-hidden">
-      {/* Purple gradient background */}
-      <div className="absolute inset-0 bg-[hsl(270,20%,8%)]" />
-      <div className="absolute top-0 left-1/4 w-[600px] h-[600px] rounded-full bg-[hsl(270,60%,20%,0.15)] blur-[120px]" />
-      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] rounded-full bg-[hsl(320,50%,20%,0.1)] blur-[100px]" />
+      {/* Starfield canvas background */}
+      <div className="absolute inset-0 bg-[hsl(270,20%,6%)]">
+        <StarfieldBackground />
+      </div>
+      {/* Vignette overlay for readability */}
+      <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 70% 60% at 50% 50%, transparent 30%, hsl(270 20% 6% / 0.8) 100%)" }} />
 
       {/* n8n animated gradient background */}
       <div className={`absolute inset-0 transition-opacity duration-700 ${toolFilter === "n8n" ? "opacity-40" : "opacity-0 pointer-events-none"}`}>

@@ -236,10 +236,10 @@ const ProjectsSection = () => {
                   className={isExpanded ? "col-span-full" : ""}
                 >
                   <Card
-                    className={`gradient-border-card green-line-card green-glow-hover hover-lift cursor-pointer transition-colors duration-300 bg-[hsl(270,15%,12%,0.6)] backdrop-blur-sm ${
+                    className={`group gradient-border-card green-line-card green-glow-hover cursor-pointer transform-gpu transition-all duration-200 ease-out bg-[hsl(270,15%,12%,0.6)] backdrop-blur-sm ${
                       isExpanded
                         ? "border-[hsl(270,50%,50%,0.4)] shadow-[0_0_40px_hsl(270,50%,40%,0.15)]"
-                        : "border-[hsl(270,20%,25%,0.5)] hover:border-transparent"
+                        : "border-[hsl(270,20%,25%,0.5)] hover:border-transparent hover:-translate-y-1.5 hover:scale-[1.03] hover:shadow-[0_18px_45px_hsl(0,0%,0%,0.65)] focus-visible:-translate-y-1.5 focus-visible:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(150,70%,45%)]"
                     }`}
                     onClick={() => setExpandedProject(isExpanded ? null : project.id)}
                   >
@@ -252,8 +252,8 @@ const ProjectsSection = () => {
                           <project.icon className="w-5 h-5" />
                         </div>
                       </div>
-                      <h3 className="text-xl font-semibold mb-2 text-[hsl(0,0%,90%)]">{project.title}</h3>
-                      <p className="text-[hsl(0,0%,55%)] mb-3">{project.impact}</p>
+                      <h3 className="text-xl font-semibold mb-2 text-[hsl(0,0%,90%)] group-hover:text-[hsl(0,0%,98%)] transition-colors duration-200">{project.title}</h3>
+                      <p className="text-[hsl(0,0%,55%)] mb-3 group-hover:text-[hsl(0,0%,65%)] transition-colors duration-200">{project.impact}</p>
                       <TechStackLogos techs={project.techStack} />
                     </CardHeader>
 

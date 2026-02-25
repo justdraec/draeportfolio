@@ -168,14 +168,14 @@ const IconNode = ({
 /* ── Text Card ── */
 const TextCard = ({ step, isActive }: { step: Step; isActive: boolean }) => (
   <div
-    className={`gradient-border-card relative p-6 rounded-xl bg-card/60 border backdrop-blur-sm text-center transition-all duration-300 w-full ${
+    className={`group/card gradient-border-card relative p-6 rounded-xl bg-card/60 border backdrop-blur-sm text-center transform-gpu transition-all duration-200 ease-out w-full hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_14px_35px_hsl(0,0%,0%,0.55)] focus-visible:-translate-y-1 focus-visible:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(150,70%,45%)] ${
       isActive
         ? "border-[hsla(150,100%,40%,0.25)] shadow-[0_0_24px_hsla(150,100%,40%,0.08)]"
         : "border-border"
     }`}
   >
-    <h3 className="text-lg font-semibold mb-2 text-foreground">{step.title}</h3>
-    <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
+    <h3 className="text-lg font-semibold mb-2 text-foreground group-hover/card:text-[hsl(0,0%,98%)] transition-colors duration-200">{step.title}</h3>
+    <p className="text-sm text-muted-foreground leading-relaxed group-hover/card:text-[hsl(0,0%,65%)] transition-colors duration-200">{step.description}</p>
   </div>
 );
 

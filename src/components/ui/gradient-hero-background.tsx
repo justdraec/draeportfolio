@@ -1,11 +1,11 @@
 import { memo } from "react";
 
 const blobs = [
-  { color: "hsl(180 60% 35%)", size: "40%", x: "10%", y: "5%",   anim: "blob-drift-1" },
-  { color: "hsl(270 55% 40%)", size: "45%", x: "55%", y: "-10%", anim: "blob-drift-2" },
-  { color: "hsl(220 60% 38%)", size: "38%", x: "30%", y: "40%",  anim: "blob-drift-3" },
-  { color: "hsl(320 50% 38%)", size: "35%", x: "65%", y: "50%",  anim: "blob-drift-4" },
-  { color: "hsl(200 55% 35%)", size: "42%", x: "-5%", y: "55%",  anim: "blob-drift-5" },
+  { color: "hsl(160 70% 40%)", size: "40%", x: "10%", y: "5%",   anim: "blob-drift-1" },
+  { color: "hsl(270 65% 50%)", size: "45%", x: "55%", y: "-10%", anim: "blob-drift-2" },
+  { color: "hsl(210 70% 45%)", size: "38%", x: "30%", y: "40%",  anim: "blob-drift-3" },
+  { color: "hsl(25 80% 45%)",  size: "35%", x: "65%", y: "50%",  anim: "blob-drift-4" },
+  { color: "hsl(330 60% 48%)", size: "42%", x: "-5%", y: "55%",  anim: "blob-drift-5" },
 ];
 
 const GradientHeroBackground = memo(() => (

@@ -1,5 +1,5 @@
-import { useState, useRef, useEffect } from "react";
-import { motion, useInView } from "framer-motion";
+import { useState, useRef, useEffect, useCallback } from "react";
+import { motion, useInView, useAnimationControls } from "framer-motion";
 import { MessageSquare, Wrench, CheckCircle } from "lucide-react";
 
 const steps = [
@@ -26,144 +26,143 @@ const steps = [
   },
 ];
 
-/* ── Tunables ─────────────────────────────────────────────
- * LINE_COLOR        — stroke color of the connector
- * LINE_WIDTH        — stroke width (px)
- * GLOW_BLUR         — glow radius when active
- * GLOW_COLOR        — glow color
- * ANIM_DURATION     — seconds for stroke to draw in
- * PORT_RADIUS       — radius of the circular "port" dots
- * ──────────────────────────────────────────────────────── */
+/* ── Tunables ─────────────────────────────────────────────────
+ * LINE_COLOR    — neon green connector color
+ * LINE_WIDTH    — thickness of the active connector (px)
+ * IDLE_WIDTH    — thickness of the faint base line
+ * GLOW_STD      — Gaussian blur radius for glow filter
+ * PORT_R        — radius of connector port circles
+ * PACKET_R      — radius of the traveling "data packet" circle
+ * PACKET_DUR    — seconds for the packet to travel one segment
+ * DRAW_DUR      — seconds for the line to draw in on scroll
+ * ─────────────────────────────────────────────────────────── */
 const LINE_COLOR = "#00ff9a";
-const LINE_WIDTH = 2.5;
-const GLOW_BLUR = 8;
-const GLOW_COLOR = "rgba(0,255,154,0.55)";
-const ANIM_DURATION = 0.45; // seconds
-const PORT_RADIUS = 5;
+const LINE_WIDTH = 3.5;
+const IDLE_WIDTH = 1.5;
+const GLOW_STD = 6;
+const PORT_R = 6;
+const PACKET_R = 5;
+const PACKET_DUR = 1.0;
+const DRAW_DUR = 0.5;
+
+/* ── Helpers ────────────────────────────────────────────── */
+
+interface PortCoord {
+  outX: number; outY: number; // right/bottom edge of card
+  inX: number; inY: number;   // left/top edge of card
+}
 
 const HowWeWorkSection = () => {
   const [activeStep, setActiveStep] = useState<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const [ports, setPorts] = useState<{ x: number; y: number }[]>([]);
-  const sectionInViewRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(sectionInViewRef, { once: true, amount: 0.3 });
-  const [hasAnimatedIn, setHasAnimatedIn] = useState(false);
-
-  // When section scrolls into view, auto-draw all connectors after a short delay
-  useEffect(() => {
-    if (inView && !hasAnimatedIn) {
-      const timer = setTimeout(() => setHasAnimatedIn(true), 400);
-      return () => clearTimeout(timer);
-    }
-  }, [inView, hasAnimatedIn]);
+  const [portCoords, setPortCoords] = useState<PortCoord[]>([]);
   const [svgSize, setSvgSize] = useState({ w: 0, h: 0 });
   const [isMd, setIsMd] = useState(false);
 
-  // Measure card positions to compute port coordinates
+  // Scroll-into-view trigger
+  const inViewRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(inViewRef, { once: true, amount: 0.3 });
+  const [hasDrawnIn, setHasDrawnIn] = useState(false);
+
   useEffect(() => {
-    const measure = () => {
-      const container = containerRef.current;
-      if (!container) return;
-      const rect = container.getBoundingClientRect();
-      const md = window.matchMedia("(min-width: 768px)").matches;
-      setIsMd(md);
-      setSvgSize({ w: rect.width, h: rect.height });
+    if (inView && !hasDrawnIn) {
+      const t = setTimeout(() => setHasDrawnIn(true), 500);
+      return () => clearTimeout(t);
+    }
+  }, [inView, hasDrawnIn]);
 
-      const newPorts = cardRefs.current.map((card) => {
-        if (!card) return { x: 0, y: 0 };
-        const cr = card.getBoundingClientRect();
-        if (md) {
-          // Horizontal: port on right edge, vertically centered
-          return {
-            x: cr.right - rect.left,
-            y: cr.top - rect.top + cr.height / 2,
-          };
-        }
-        // Vertical: port on bottom edge, horizontally centered
+  // Measure card edges to compute port positions
+  const measure = useCallback(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const cr = container.getBoundingClientRect();
+    const md = window.matchMedia("(min-width: 768px)").matches;
+    setIsMd(md);
+    setSvgSize({ w: cr.width, h: cr.height });
+
+    const coords: PortCoord[] = cardRefs.current.map((card) => {
+      if (!card) return { outX: 0, outY: 0, inX: 0, inY: 0 };
+      const r = card.getBoundingClientRect();
+      if (md) {
+        const cy = r.top - cr.top + r.height / 2;
         return {
-          x: cr.left - rect.left + cr.width / 2,
-          y: cr.bottom - rect.top,
+          outX: r.right - cr.left,
+          outY: cy,
+          inX: r.left - cr.left,
+          inY: cy,
         };
-      });
-      setPorts(newPorts);
-    };
+      }
+      const cx = r.left - cr.left + r.width / 2;
+      return {
+        outX: cx,
+        outY: r.bottom - cr.top,
+        inX: cx,
+        inY: r.top - cr.top,
+      };
+    });
+    setPortCoords(coords);
+  }, []);
 
+  useEffect(() => {
     measure();
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
-  }, []);
+  }, [measure]);
 
-  // Build the SVG path between ports (smooth bezier curves)
-  const buildPath = (segmentIndex: number): string => {
-    if (ports.length < 3) return "";
-    // segmentIndex 0 = port0→port1, segmentIndex 1 = port1→port2
-    const from = ports[segmentIndex];
-    const to = ports[segmentIndex + 1];
+  // Build bezier path for a segment (from card[i] output → card[i+1] input)
+  const segmentPath = (i: number): string => {
+    if (portCoords.length < 3) return "";
+    const from = portCoords[i];
+    const to = portCoords[i + 1];
     if (!from || !to) return "";
 
     if (isMd) {
-      // Horizontal connector with a gentle bezier
-      // Start from right edge of "from" card, end at left edge of "to" card
-      const toCard = cardRefs.current[segmentIndex + 1];
-      const container = containerRef.current;
-      if (!toCard || !container) return "";
-      const containerRect = container.getBoundingClientRect();
-      const toRect = toCard.getBoundingClientRect();
-      const endX = toRect.left - containerRect.left;
-      const endY = to.y;
-      const startX = from.x;
-      const startY = from.y;
-      const cpOffset = (endX - startX) * 0.4;
-      return `M ${startX} ${startY} C ${startX + cpOffset} ${startY}, ${endX - cpOffset} ${endY}, ${endX} ${endY}`;
+      const dx = to.inX - from.outX;
+      const cp = dx * 0.45;
+      return `M${from.outX},${from.outY} C${from.outX + cp},${from.outY} ${to.inX - cp},${to.inY} ${to.inX},${to.inY}`;
     }
-
-    // Vertical connector
-    const fromCard = cardRefs.current[segmentIndex];
-    const toCard = cardRefs.current[segmentIndex + 1];
-    const container = containerRef.current;
-    if (!fromCard || !toCard || !container) return "";
-    const containerRect = container.getBoundingClientRect();
-    const toRect = toCard.getBoundingClientRect();
-    const startX = from.x;
-    const startY = from.y;
-    const endX = to.x;
-    const endY = toRect.top - containerRect.top;
-    const cpOffset = (endY - startY) * 0.4;
-    return `M ${startX} ${startY} C ${startX} ${startY + cpOffset}, ${endX} ${endY - cpOffset}, ${endX} ${endY}`;
+    const dy = to.inY - from.outY;
+    const cp = dy * 0.45;
+    return `M${from.outX},${from.outY} C${from.outX},${from.outY + cp} ${to.inX},${to.inY - cp} ${to.inX},${to.inY}`;
   };
 
-  // Which segments are active based on hovered step (cumulative)
-  const isSegmentActive = (segIdx: number) => {
-    if (activeStep === null) return false;
-    // Step 0 hover → segment 0 active
-    // Step 1 hover → segments 0,1 active
-    // Step 2 hover → segments 0,1 active (all)
-    return segIdx <= (activeStep > 0 ? activeStep - 1 : 0) && activeStep > 0
-      ? true
-      : activeStep === 0 && segIdx === 0;
+  // Full connected path (both segments joined)
+  const fullPath = (): string => {
+    if (portCoords.length < 3) return "";
+    const p0 = segmentPath(0);
+    const p1 = segmentPath(1);
+    if (!p0 || !p1) return "";
+    // Remove the "M" from second segment to make a continuous path
+    return p0 + " " + p1.replace(/^M[\d.]+,[\d.]+\s*/, "");
   };
 
-  // Segments are active if hovered OR if the section has animated into view
-  const getActiveSegments = (): boolean[] => {
-    // If user is hovering, use hover logic
+  // Which segments to highlight
+  const segActive = (i: number): boolean => {
     if (activeStep !== null) {
-      if (activeStep === 0) return [false, false];
-      if (activeStep === 1) return [true, false];
-      return [true, true];
+      if (activeStep === 0) return i === 0;
+      if (activeStep === 1) return i <= 1;
+      return true;
     }
-    // Otherwise, if scrolled into view, light up everything
-    if (hasAnimatedIn) return [true, true];
-    return [false, false];
+    return hasDrawnIn;
   };
 
-  // Ports are lit if hovered OR if scrolled into view
-  const isPortLit = (i: number) => {
-    if (activeStep !== null) return i <= activeStep && (activeStep > 0 || i === 0);
-    return hasAnimatedIn;
+  const isPortLit = (i: number): boolean => {
+    if (activeStep !== null) {
+      if (activeStep === 0) return i <= 1;
+      if (activeStep === 1) return true;
+      return true;
+    }
+    return hasDrawnIn;
   };
 
-  const activeSegments = getActiveSegments();
+  // Should we show the traveling packet?
+  const showPacket = activeStep !== null || hasDrawnIn;
+  // Which path does the packet follow?
+  const packetPath = (): string => {
+    if (activeStep === 0) return segmentPath(0);
+    return fullPath();
+  };
 
   return (
     <section id="process" className="py-24 relative overflow-hidden">
@@ -186,14 +185,17 @@ const HowWeWorkSection = () => {
           </p>
         </motion.div>
 
-        {/* Cards + SVG connector container */}
+        {/* Cards + SVG connector */}
         <div
-          ref={(el) => { containerRef.current = el; sectionInViewRef.current = el; }}
+          ref={(el) => {
+            containerRef.current = el;
+            inViewRef.current = el;
+          }}
           className="relative max-w-5xl mx-auto"
           onMouseLeave={() => setActiveStep(null)}
         >
           {/* SVG connector layer */}
-          {ports.length === 3 && svgSize.w > 0 && (
+          {portCoords.length === 3 && svgSize.w > 0 && (
             <svg
               className="absolute inset-0 pointer-events-none z-0"
               width={svgSize.w}
@@ -201,39 +203,80 @@ const HowWeWorkSection = () => {
               style={{ overflow: "visible" }}
             >
               <defs>
-                <filter id="glow-green">
-                  <feGaussianBlur stdDeviation={GLOW_BLUR} result="blur" />
+                {/* Glow filter */}
+                <filter id="n8n-glow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation={GLOW_STD} result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                {/* Wider soft glow for the base glow layer */}
+                <filter id="n8n-glow-wide" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation={14} result="blur" />
                   <feMerge>
                     <feMergeNode in="blur" />
                     <feMergeNode in="SourceGraphic" />
                   </feMerge>
                 </filter>
+                {/* Arrow marker */}
+                <marker
+                  id="arrow-green"
+                  viewBox="0 0 10 8"
+                  refX="10"
+                  refY="4"
+                  markerWidth="8"
+                  markerHeight="6"
+                  orient="auto"
+                >
+                  <path d="M0,0 L10,4 L0,8 Z" fill={LINE_COLOR} />
+                </marker>
               </defs>
 
-              {/* Two segments */}
+              {/* ── Segment lines ── */}
               {[0, 1].map((segIdx) => {
-                const d = buildPath(segIdx);
+                const d = segmentPath(segIdx);
                 if (!d) return null;
-                const active = activeSegments[segIdx];
+                const active = segActive(segIdx);
                 return (
                   <g key={segIdx}>
-                    {/* Faint base line (always visible) */}
+                    {/* Faint idle base line */}
                     <path
                       d={d}
                       fill="none"
-                      stroke="hsl(270,20%,20%)"
-                      strokeWidth={1.5}
+                      stroke="hsl(150,20%,18%)"
+                      strokeWidth={IDLE_WIDTH}
                       strokeLinecap="round"
-                      style={{ opacity: 0.3 }}
+                      opacity={0.5}
                     />
-                    {/* Active animated line */}
+                    {/* Soft wide glow behind */}
+                    <motion.path
+                      d={d}
+                      fill="none"
+                      stroke={LINE_COLOR}
+                      strokeWidth={LINE_WIDTH + 6}
+                      strokeLinecap="round"
+                      filter="url(#n8n-glow-wide)"
+                      initial={{ pathLength: 0, opacity: 0 }}
+                      animate={
+                        active
+                          ? { pathLength: 1, opacity: 0.3 }
+                          : { pathLength: 0, opacity: 0 }
+                      }
+                      transition={{
+                        pathLength: { duration: DRAW_DUR, ease: "easeOut", delay: segIdx * 0.15 },
+                        opacity: { duration: 0.2 },
+                      }}
+                    />
+                    {/* Main bright line */}
                     <motion.path
                       d={d}
                       fill="none"
                       stroke={LINE_COLOR}
                       strokeWidth={LINE_WIDTH}
                       strokeLinecap="round"
-                      filter="url(#glow-green)"
+                      filter="url(#n8n-glow)"
                       initial={{ pathLength: 0, opacity: 0 }}
                       animate={
                         active
@@ -241,7 +284,7 @@ const HowWeWorkSection = () => {
                           : { pathLength: 0, opacity: 0 }
                       }
                       transition={{
-                        pathLength: { duration: ANIM_DURATION, ease: "easeOut", delay: segIdx * 0.12 },
+                        pathLength: { duration: DRAW_DUR, ease: "easeOut", delay: segIdx * 0.15 },
                         opacity: { duration: 0.15 },
                       }}
                     />
@@ -249,48 +292,54 @@ const HowWeWorkSection = () => {
                 );
               })}
 
-              {/* Port dots on each card edge */}
-              {ports.map((port, i) => {
+              {/* ── Port circles ── */}
+              {portCoords.map((port, i) => {
                 const lit = isPortLit(i);
-                // Adjust port position: for the middle/end ports, use the left/top edge
-                let px = port.x;
-                let py = port.y;
-                if (isMd && i > 0) {
-                  const card = cardRefs.current[i];
-                  const container = containerRef.current;
-                  if (card && container) {
-                    const cr = card.getBoundingClientRect();
-                    const containerRect = container.getBoundingClientRect();
-                    px = cr.left - containerRect.left;
-                  }
-                }
-                if (!isMd && i > 0) {
-                  const card = cardRefs.current[i];
-                  const container = containerRef.current;
-                  if (card && container) {
-                    const cr = card.getBoundingClientRect();
-                    const containerRect = container.getBoundingClientRect();
-                    py = cr.top - containerRect.top;
-                  }
-                }
+                // Output port for card i, input port for card i (show both edges)
+                const showOut = i < 2; // cards 0 and 1 have output ports
+                const showIn = i > 0;  // cards 1 and 2 have input ports
                 return (
-                  <motion.circle
-                    key={i}
-                    cx={px}
-                    cy={py}
-                    r={PORT_RADIUS}
-                    fill={lit ? LINE_COLOR : "hsl(270,20%,20%)"}
-                    stroke={lit ? LINE_COLOR : "hsl(270,20%,25%)"}
-                    strokeWidth={1.5}
-                    filter={lit ? "url(#glow-green)" : undefined}
-                    animate={{
-                      fill: lit ? LINE_COLOR : "hsl(270,20%,20%)",
-                      opacity: lit ? 1 : 0.4,
-                    }}
-                    transition={{ duration: 0.2 }}
-                  />
+                  <g key={`port-${i}`}>
+                    {showOut && (
+                      <motion.circle
+                        cx={port.outX}
+                        cy={port.outY}
+                        r={PORT_R}
+                        fill={lit ? LINE_COLOR : "hsl(150,10%,14%)"}
+                        stroke={lit ? LINE_COLOR : "hsl(150,10%,22%)"}
+                        strokeWidth={2}
+                        filter={lit ? "url(#n8n-glow)" : undefined}
+                        animate={{ opacity: lit ? 1 : 0.35 }}
+                        transition={{ duration: 0.25 }}
+                      />
+                    )}
+                    {showIn && (
+                      <motion.circle
+                        cx={port.inX}
+                        cy={port.inY}
+                        r={PORT_R}
+                        fill={lit ? LINE_COLOR : "hsl(150,10%,14%)"}
+                        stroke={lit ? LINE_COLOR : "hsl(150,10%,22%)"}
+                        strokeWidth={2}
+                        filter={lit ? "url(#n8n-glow)" : undefined}
+                        animate={{ opacity: lit ? 1 : 0.35 }}
+                        transition={{ duration: 0.25 }}
+                      />
+                    )}
+                  </g>
                 );
               })}
+
+              {/* ── Traveling data packet ── */}
+              {showPacket && (
+                <DataPacket
+                  path={packetPath()}
+                  color={LINE_COLOR}
+                  radius={PACKET_R}
+                  duration={activeStep === 0 ? PACKET_DUR : PACKET_DUR * 1.8}
+                  active={showPacket}
+                />
+              )}
             </svg>
           )}
 
@@ -314,7 +363,7 @@ const HowWeWorkSection = () => {
                 onFocus={() => setActiveStep(index)}
                 className={`gradient-border-card green-glow-hover relative p-8 rounded-2xl bg-card/50 border transition-all duration-300 backdrop-blur-sm text-center cursor-default ${
                   activeStep === index
-                    ? "border-[hsl(150,100%,40%,0.3)] shadow-[0_0_24px_hsl(150,100%,40%,0.1)]"
+                    ? "border-[hsl(150,100%,40%,0.35)] shadow-[0_0_30px_hsl(150,100%,40%,0.12)]"
                     : "border-border hover:border-transparent"
                 }`}
               >
@@ -349,6 +398,93 @@ const HowWeWorkSection = () => {
         </motion.div>
       </div>
     </section>
+  );
+};
+
+/* ── Traveling "data packet" component ───────────────────
+ * A small glowing circle that moves along the SVG path
+ * in a continuous loop, like data flowing through n8n nodes.
+ * ─────────────────────────────────────────────────────── */
+const DataPacket = ({
+  path,
+  color,
+  radius,
+  duration,
+  active,
+}: {
+  path: string;
+  color: string;
+  radius: number;
+  duration: number;
+  active: boolean;
+}) => {
+  const controls = useAnimationControls();
+  const pathRef = useRef<SVGPathElement>(null);
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const rafRef = useRef<number>(0);
+  const progressRef = useRef(0);
+  const startTimeRef = useRef(0);
+
+  useEffect(() => {
+    if (!active || !path) {
+      cancelAnimationFrame(rafRef.current);
+      return;
+    }
+
+    // Create a temporary path element to measure
+    const svgNS = "http://www.w3.org/2000/svg";
+    const tempPath = document.createElementNS(svgNS, "path");
+    tempPath.setAttribute("d", path);
+
+    const totalLength = tempPath.getTotalLength();
+    if (totalLength === 0) return;
+
+    startTimeRef.current = performance.now();
+
+    const animate = (now: number) => {
+      const elapsed = (now - startTimeRef.current) / 1000;
+      const t = (elapsed % duration) / duration; // 0→1 repeating
+      // Ease in-out for smooth feel
+      const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      const point = tempPath.getPointAtLength(eased * totalLength);
+      setPos({ x: point.x, y: point.y });
+      rafRef.current = requestAnimationFrame(animate);
+    };
+
+    rafRef.current = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, [active, path, duration]);
+
+  if (!active || !path) return null;
+
+  return (
+    <g>
+      {/* Outer glow */}
+      <circle
+        cx={pos.x}
+        cy={pos.y}
+        r={radius + 4}
+        fill={color}
+        opacity={0.2}
+        filter="url(#n8n-glow-wide)"
+      />
+      {/* Main packet */}
+      <circle
+        cx={pos.x}
+        cy={pos.y}
+        r={radius}
+        fill={color}
+        filter="url(#n8n-glow)"
+      />
+      {/* Bright core */}
+      <circle
+        cx={pos.x}
+        cy={pos.y}
+        r={radius * 0.4}
+        fill="white"
+        opacity={0.9}
+      />
+    </g>
   );
 };
 

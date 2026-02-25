@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ArrowRight, Mail, Mic, Search } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import TechStackLogos, { TechStackKey } from "@/components/TechStackLogos";
@@ -7,7 +8,6 @@ import workflowInboxManager from "@/assets/workflow-inbox-manager.png";
 import workflowVoiceAgent from "@/assets/workflow-voice-agent.png";
 import workflowMarketScraper from "@/assets/workflow-market-scraper.png";
 import workflowOpportunitySurfacer from "@/assets/workflow-opportunity-surfacer.png";
-
 
 type FilterType = "all" | "n8n" | "make";
 
@@ -112,6 +112,28 @@ const getToolButtonClasses = (filter: typeof toolFilters[0], isActive: boolean) 
   return "bg-[hsl(0,0%,20%)] text-[hsl(0,0%,90%)] border-transparent";
 };
 
+const ease = [0.25, 0.1, 0.25, 1] as const;
+
+const expandContentVariants = {
+  hidden: { opacity: 0, y: 12 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.35, ease, staggerChildren: 0.06 },
+  },
+  exit: {
+    opacity: 0,
+    y: 8,
+    transition: { duration: 0.2, ease },
+  },
+};
+
+const childVariants = {
+  hidden: { opacity: 0, y: 10 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease } },
+  exit: { opacity: 0, y: 6, transition: { duration: 0.15 } },
+};
+
 const ProjectsSection = () => {
   const [toolFilter, setToolFilter] = useState<FilterType>("all");
   const [expandedProject, setExpandedProject] = useState<string | null>(null);
@@ -166,64 +188,85 @@ const ProjectsSection = () => {
 
         {/* Project Cards */}
         <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-          {filteredProjects.map((project) => (
-            <Card
-              key={project.id}
-              className={`gradient-border-card green-line-card green-glow-hover hover-lift cursor-pointer transition-all duration-300 bg-[hsl(270,15%,12%,0.6)] backdrop-blur-sm ${
-                expandedProject === project.id
-                  ? "border-[hsl(270,50%,50%,0.4)] shadow-[0_0_40px_hsl(270,50%,40%,0.15)] col-span-full"
-                  : "border-[hsl(270,20%,25%,0.5)] hover:border-transparent"
-              }`}
-              onClick={() => setExpandedProject(expandedProject === project.id ? null : project.id)}
-            >
-              <CardHeader className="pb-4">
-                <div className="flex items-start justify-between mb-3">
-                  <span className="text-xs font-medium px-3 py-1 rounded-full bg-[hsl(270,30%,20%,0.5)] text-[hsl(270,30%,70%)] border border-[hsl(270,30%,30%,0.4)]">
-                    {project.tag}
-                  </span>
-                  <div className="w-10 h-10 rounded-lg bg-[hsl(270,20%,18%)] flex items-center justify-center text-[hsl(270,30%,70%)]">
-                    <project.icon className="w-5 h-5" />
-                  </div>
-                </div>
-                <h3 className="text-xl font-semibold mb-2 text-[hsl(0,0%,90%)]">{project.title}</h3>
-                <p className="text-[hsl(0,0%,55%)] mb-3">{project.impact}</p>
-                <TechStackLogos techs={project.techStack} />
-              </CardHeader>
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project) => {
+              const isExpanded = expandedProject === project.id;
+              return (
+                <motion.div
+                  key={project.id}
+                  layout
+                  transition={{ layout: { duration: 0.35, ease: [0.25, 0.1, 0.25, 1] } }}
+                  className={isExpanded ? "col-span-full" : ""}
+                >
+                  <Card
+                    className={`gradient-border-card green-line-card green-glow-hover hover-lift cursor-pointer transition-colors duration-300 bg-[hsl(270,15%,12%,0.6)] backdrop-blur-sm ${
+                      isExpanded
+                        ? "border-[hsl(270,50%,50%,0.4)] shadow-[0_0_40px_hsl(270,50%,40%,0.15)]"
+                        : "border-[hsl(270,20%,25%,0.5)] hover:border-transparent"
+                    }`}
+                    onClick={() => setExpandedProject(isExpanded ? null : project.id)}
+                  >
+                    <CardHeader className="pb-4">
+                      <div className="flex items-start justify-between mb-3">
+                        <span className="text-xs font-medium px-3 py-1 rounded-full bg-[hsl(270,30%,20%,0.5)] text-[hsl(270,30%,70%)] border border-[hsl(270,30%,30%,0.4)]">
+                          {project.tag}
+                        </span>
+                        <div className="w-10 h-10 rounded-lg bg-[hsl(270,20%,18%)] flex items-center justify-center text-[hsl(270,30%,70%)]">
+                          <project.icon className="w-5 h-5" />
+                        </div>
+                      </div>
+                      <h3 className="text-xl font-semibold mb-2 text-[hsl(0,0%,90%)]">{project.title}</h3>
+                      <p className="text-[hsl(0,0%,55%)] mb-3">{project.impact}</p>
+                      <TechStackLogos techs={project.techStack} />
+                    </CardHeader>
 
-              {expandedProject === project.id && (
-                <CardContent className="pt-0 border-t border-[hsl(270,20%,25%,0.5)] mt-2">
-                  <div className="mt-6 mb-6 rounded-lg overflow-hidden border border-[hsl(270,20%,25%,0.5)]">
-                    <img 
-                      src={project.workflowImage} 
-                      alt={`${project.title} workflow`}
-                      className="w-full h-auto"
-                    />
-                  </div>
-                  
-                  <div className="grid md:grid-cols-3 gap-6">
-                    <div>
-                      <h4 className="font-semibold text-sm text-[hsl(0,0%,85%)] mb-2">The Challenge</h4>
-                      <p className="text-sm text-[hsl(0,0%,50%)]">{project.challenge}</p>
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-sm text-[hsl(0,0%,85%)] mb-2">The Solution</h4>
-                      <ul className="space-y-2">
-                        {project.solution.map((step, index) => (
-                          <li key={index} className="text-sm text-[hsl(0,0%,50%)]">
-                            {step}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-sm text-[hsl(0,0%,85%)] mb-2">The Impact</h4>
-                      <p className="text-sm text-[hsl(0,0%,50%)]">{project.result}</p>
-                    </div>
-                  </div>
-                </CardContent>
-              )}
-            </Card>
-          ))}
+                    <AnimatePresence initial={false}>
+                      {isExpanded && (
+                        <motion.div
+                          key="content"
+                          initial="hidden"
+                          animate="visible"
+                          exit="exit"
+                          variants={expandContentVariants}
+                        >
+                          <CardContent className="pt-0 border-t border-[hsl(270,20%,25%,0.5)] mt-2">
+                            <motion.div variants={childVariants} className="mt-6 mb-6 rounded-lg overflow-hidden border border-[hsl(270,20%,25%,0.5)]">
+                              <img 
+                                src={project.workflowImage} 
+                                alt={`${project.title} workflow`}
+                                className="w-full h-auto"
+                              />
+                            </motion.div>
+                            
+                            <div className="grid md:grid-cols-3 gap-6">
+                              <motion.div variants={childVariants}>
+                                <h4 className="font-semibold text-sm text-[hsl(0,0%,85%)] mb-2">The Challenge</h4>
+                                <p className="text-sm text-[hsl(0,0%,50%)]">{project.challenge}</p>
+                              </motion.div>
+                              <motion.div variants={childVariants}>
+                                <h4 className="font-semibold text-sm text-[hsl(0,0%,85%)] mb-2">The Solution</h4>
+                                <ul className="space-y-2">
+                                  {project.solution.map((step, index) => (
+                                    <li key={index} className="text-sm text-[hsl(0,0%,50%)]">
+                                      {step}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </motion.div>
+                              <motion.div variants={childVariants}>
+                                <h4 className="font-semibold text-sm text-[hsl(0,0%,85%)] mb-2">The Impact</h4>
+                                <p className="text-sm text-[hsl(0,0%,50%)]">{project.result}</p>
+                              </motion.div>
+                            </div>
+                          </CardContent>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </Card>
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
         </div>
 
         {filteredProjects.length === 0 && (

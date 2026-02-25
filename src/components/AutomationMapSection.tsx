@@ -107,18 +107,21 @@ const AutomationMapSection = () => {
                 hidden: { opacity: 0, y: 20 },
                 visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" } },
               }}
-              className="gradient-border-card green-glow-hover p-8 rounded-2xl bg-[hsl(270,15%,12%,0.6)] border border-[hsl(270,20%,25%,0.5)] hover:border-transparent transition-all duration-300 backdrop-blur-sm"
+              className="group relative gradient-border-card green-glow-hover p-8 rounded-2xl bg-[hsl(270,15%,12%,0.6)] border border-[hsl(270,20%,25%,0.5)] hover:border-transparent hover:bg-[hsl(270,15%,14%,0.8)] transition-all duration-300 backdrop-blur-sm cursor-default"
             >
-              <div className="flex items-center gap-4 mb-5">
-                <div className="w-12 h-12 rounded-xl bg-accent flex items-center justify-center text-[hsl(270,40%,70%)]">
+              {/* Hover glow overlay */}
+              <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-[hsl(270,40%,50%,0.04)]" />
+
+              <div className="relative flex items-center gap-4 mb-5">
+                <div className="w-12 h-12 rounded-xl bg-accent flex items-center justify-center text-[hsl(270,40%,70%)] group-hover:text-[hsl(270,50%,80%)] group-hover:bg-[hsl(270,30%,22%)] transition-colors duration-300">
                   <cat.icon className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-semibold text-[hsl(0,0%,90%)]">{cat.title}</h3>
+                <h3 className="text-xl font-semibold text-[hsl(0,0%,90%)] group-hover:text-[hsl(0,0%,98%)] transition-colors duration-300">{cat.title}</h3>
               </div>
-              <ul className="space-y-3">
+              <ul className="relative space-y-3">
                 {cat.examples.map((example, i) => (
-                  <li key={i} className="text-sm text-[hsl(0,0%,50%)] flex items-start gap-2">
-                    <span className="text-[hsl(270,40%,55%)] mt-1 shrink-0">→</span>
+                  <li key={i} className="text-sm text-[hsl(0,0%,50%)] group-hover:text-[hsl(0,0%,60%)] flex items-start gap-2 transition-colors duration-300">
+                    <span className="text-[hsl(270,40%,55%)] group-hover:text-[hsl(270,50%,65%)] mt-1 shrink-0 transition-colors duration-300">→</span>
                     {example}
                   </li>
                 ))}

@@ -281,46 +281,34 @@ const ProcessNodesRow = () => {
       className="relative max-w-4xl mx-auto"
       onMouseLeave={() => setActiveStep(null)}
     >
-      {/* ── Desktop: two-layer layout ── */}
-      <div className="hidden md:block">
-        {/* Layer 1: ONLY node icons + connectors — no cards here */}
-        <div className="flex items-center justify-center mb-8">
-          {steps.map((step, index) => (
-            <div key={index} className="contents">
-              <motion.div
-                className="shrink-0 cursor-default"
-                onMouseEnter={() => setActiveStep(index)}
-                onFocus={() => setActiveStep(index)}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, ease: "easeOut", delay: index * 0.12 }}
-              >
-                <IconNode step={step} isActive={activeStep === index} />
-              </motion.div>
-              {index < steps.length - 1 && (
-                <Connector active={segActive(index)} segIndex={index} />
-              )}
-            </div>
-          ))}
-        </div>
-
-        {/* Layer 2: Text cards only — completely decoupled from connectors */}
-        <div className="grid grid-cols-3 gap-8 max-w-3xl mx-auto">
-          {steps.map((step, index) => (
+      {/* ── Desktop: columns with connectors through icon centers ── */}
+      <div className="hidden md:flex items-start">
+        {steps.map((step, index) => (
+          <div key={index} className="contents">
+            {/* Step column: icon centered on top, card below */}
             <motion.div
-              key={index}
+              className="flex flex-col items-center shrink-0 cursor-default"
+              style={{ width: "30%" }}
               onMouseEnter={() => setActiveStep(index)}
               onFocus={() => setActiveStep(index)}
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.4, ease: "easeOut", delay: 0.15 + index * 0.12 }}
+              transition={{ duration: 0.45, ease: "easeOut", delay: index * 0.12 }}
             >
-              <TextCard step={step} isActive={activeStep === index} />
+              <IconNode step={step} isActive={activeStep === index} />
+              <div className="mt-6 w-full">
+                <TextCard step={step} isActive={activeStep === index} />
+              </div>
             </motion.div>
-          ))}
-        </div>
+            {/* Connector between columns — vertically centered with icon (NODE_SIZE/2 + STEP label height) */}
+            {index < steps.length - 1 && (
+              <div className="flex-1 flex items-start" style={{ paddingTop: `${28 + NODE_SIZE / 2}px` }}>
+                <Connector active={segActive(index)} segIndex={index} />
+              </div>
+            )}
+          </div>
+        ))}
       </div>
 
       {/* ── Mobile: vertical stack ── */}

@@ -3,7 +3,7 @@ import { Phone, Mail, Linkedin } from "lucide-react";
 
 const ContactSection = () => {
   return (
-    <section id="contact" className="py-24 relative overflow-hidden">
+    <section id="contact" className="py-24 relative overflow-hidden -mt-1">
       <div className="absolute inset-0 bg-[hsl(270,20%,8%)]" />
       <div className="absolute bottom-1/3 left-1/3 w-[400px] h-[400px] rounded-full bg-[hsl(270,60%,20%,0.1)] blur-[100px]" />
       <div className="container mx-auto px-6 relative z-10">

@@ -28,7 +28,7 @@ const HowWeWorkSection = () => {
         lineColor="hsl(150, 100%, 40%)"
       >
         {/* Dark overlay for readability */}
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-background z-[5] pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[hsl(270,20%,8%)] via-background/40 to-background z-[5] pointer-events-none" />
 
         <div className="container mx-auto px-6 relative z-10">
           {/* Section heading */}
@@ -65,8 +65,8 @@ const HowWeWorkSection = () => {
         </div>
       </RetroGrid>
 
-      {/* Bottom fade-out into contact section */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-b from-transparent to-background z-30 pointer-events-none" />
+      {/* Bottom fade-out — blends into contact bg */}
+      <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-b from-transparent via-[hsl(270,20%,8%,0.6)] to-[hsl(270,20%,8%)] z-30 pointer-events-none" />
     </section>
   );
 };

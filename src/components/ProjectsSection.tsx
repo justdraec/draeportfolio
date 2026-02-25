@@ -218,11 +218,11 @@ const ProjectsSection = () => {
 
         {/* Project Cards — staggered reveal on scroll */}
         <motion.div
+          key={toolFilter}
           className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto"
           variants={gridContainerVariants}
           initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          animate="visible"
         >
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project) => {
@@ -254,7 +254,14 @@ const ProjectsSection = () => {
                       </div>
                       <h3 className="text-xl font-semibold mb-2 text-[hsl(0,0%,90%)] group-hover:text-[hsl(0,0%,98%)] transition-colors duration-200">{project.title}</h3>
                       <p className="text-[hsl(0,0%,55%)] mb-3 group-hover:text-[hsl(0,0%,65%)] transition-colors duration-200">{project.impact}</p>
-                      <TechStackLogos techs={project.techStack} />
+                      <div className="flex items-center justify-between">
+                        <TechStackLogos techs={project.techStack} />
+                        {!isExpanded && (
+                          <span className="text-xs font-medium text-[hsl(150,70%,45%)] opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center gap-1 shrink-0">
+                            View details <ArrowRight className="w-3 h-3" />
+                          </span>
+                        )}
+                      </div>
                     </CardHeader>
 
                     <AnimatePresence initial={false}>

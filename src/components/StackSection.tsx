@@ -1,29 +1,37 @@
+import { motion } from "framer-motion";
 import TechStackLogos, { TechStackKey } from "@/components/TechStackLogos";
 
-// Two rows of logos for the marquee, duplicated for seamless looping
 const row1: TechStackKey[] = ["n8n", "make", "openai", "claude", "gemini", "voiceflow", "vapi", "retell", "elevenlabs", "pinecone", "airtable", "googlesheets", "googledocs", "outlook", "apify"];
 const row2: TechStackKey[] = ["apify", "outlook", "googledocs", "googlesheets", "airtable", "pinecone", "elevenlabs", "retell", "vapi", "voiceflow", "gemini", "claude", "openai", "make", "n8n"];
 
 const StackSection = () => {
   return (
     <section id="stack" className="py-24 relative overflow-hidden">
-      {/* Dark purple gradient background */}
       <div className="absolute inset-0 bg-[hsl(260,25%,7%)]" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] rounded-full bg-[hsl(265,60%,25%,0.12)] blur-[120px]" />
 
       <div className="container mx-auto px-6 relative z-10">
-        {/* Section Header */}
-        <div className="text-center mb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="text-center mb-16"
+        >
           <p className="text-[hsl(270,40%,65%)] font-medium mb-3 text-sm tracking-wide uppercase">Tools & Integrations</p>
           <h2 className="text-3xl md:text-5xl font-bold mb-4 text-[hsl(0,0%,88%)]">The Stack</h2>
           <p className="text-[hsl(0,0%,50%)] text-lg max-w-2xl mx-auto">
             Built around <span className="text-foreground font-medium">n8n</span> and <span className="text-foreground font-medium">Make.com</span> as core orchestrators—integrated with the AI, voice, and data tools your business already uses.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Marquee Carousel */}
-        <div className="space-y-6 mb-16">
-          {/* Row 1 - scrolls left */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
+          className="space-y-6 mb-16"
+        >
           <div className="marquee-container">
             <div className="marquee-track marquee-left">
               {[...row1, ...row1].map((tech, i) => (
@@ -31,7 +39,6 @@ const StackSection = () => {
               ))}
             </div>
           </div>
-          {/* Row 2 - scrolls right */}
           <div className="marquee-container">
             <div className="marquee-track marquee-right">
               {[...row2, ...row2].map((tech, i) => (
@@ -39,10 +46,15 @@ const StackSection = () => {
               ))}
             </div>
           </div>
-        </div>
+        </motion.div>
 
-        {/* Why This Stack */}
-        <div className="max-w-3xl mx-auto text-center bg-[hsl(265,15%,12%,0.6)] rounded-2xl p-8 md:p-12 border border-[hsl(265,20%,25%,0.4)] backdrop-blur-sm">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="max-w-3xl mx-auto text-center bg-[hsl(265,15%,12%,0.6)] rounded-2xl p-8 md:p-12 border border-[hsl(265,20%,25%,0.4)] backdrop-blur-sm"
+        >
           <h3 className="text-2xl font-bold mb-4 text-[hsl(0,0%,88%)]">Why n8n & Make.com?</h3>
           <p className="text-[hsl(0,0%,50%)] leading-relaxed">
             Both platforms give SMBs enterprise-grade automation without enterprise complexity. n8n offers 
@@ -51,7 +63,7 @@ const StackSection = () => {
             for each use case—and often combine both—so you get reliable, scalable systems with no vendor 
             lock-in.
           </p>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

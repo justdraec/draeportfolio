@@ -134,6 +134,19 @@ const childVariants = {
   exit: { opacity: 0, y: 6, transition: { duration: 0.15 } },
 };
 
+// Staggered grid variants for scroll reveal
+const gridContainerVariants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.1 },
+  },
+};
+
+const cardRevealVariants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
+};
+
 const ProjectsSection = () => {
   const [toolFilter, setToolFilter] = useState<FilterType>("all");
   const [expandedProject, setExpandedProject] = useState<string | null>(null);
@@ -162,14 +175,20 @@ const ProjectsSection = () => {
       </div>
 
       <div className="container mx-auto px-6 relative z-10">
-        {/* Section Header */}
-        <div className="text-center mb-16">
+        {/* Section Header — fades in on scroll */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="text-center mb-16"
+        >
           <h2 className="text-3xl md:text-5xl font-bold mb-4 text-[hsl(0,0%,90%)]">Case Studies</h2>
           <p className="text-[hsl(0,0%,55%)] text-lg max-w-2xl mx-auto">
             I specialize in building and maintaining n8n & Make.com workflows for operations, 
             lead generation, and communication—purpose-built for small–medium businesses.
           </p>
-        </div>
+        </motion.div>
 
         {/* Filters */}
         <div className="flex gap-3 justify-center mb-12">
@@ -186,8 +205,14 @@ const ProjectsSection = () => {
           ))}
         </div>
 
-        {/* Project Cards */}
-        <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+        {/* Project Cards — staggered reveal on scroll */}
+        <motion.div
+          className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto"
+          variants={gridContainerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+        >
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project) => {
               const isExpanded = expandedProject === project.id;
@@ -195,6 +220,7 @@ const ProjectsSection = () => {
                 <motion.div
                   key={project.id}
                   layout
+                  variants={cardRevealVariants}
                   transition={{ layout: { duration: 0.35, ease: [0.25, 0.1, 0.25, 1] } }}
                   className={isExpanded ? "col-span-full" : ""}
                 >
@@ -232,7 +258,7 @@ const ProjectsSection = () => {
                           <CardContent className="pt-0 border-t border-[hsl(270,20%,25%,0.5)] mt-2">
                             <motion.div
                               initial={{ opacity: 0, y: -10, scale: 0.98 }}
-                              animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.3, ease: [0.0, 0.0, 0.2, 1], delay: 0.05 } }}
+                              animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.3, ease: [0.0, 0.0, 0.2, 1] as const, delay: 0.05 } }}
                               exit={{ opacity: 0, y: -8, scale: 0.98, transition: { duration: 0.18 } }}
                               className="mt-6 mb-6 rounded-lg overflow-hidden border border-[hsl(270,20%,25%,0.5)]"
                             >
@@ -272,7 +298,7 @@ const ProjectsSection = () => {
               );
             })}
           </AnimatePresence>
-        </div>
+        </motion.div>
 
         {filteredProjects.length === 0 && (
           <div className="text-center py-12 text-[hsl(0,0%,50%)]">

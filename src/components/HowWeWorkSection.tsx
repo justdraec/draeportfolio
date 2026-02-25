@@ -107,18 +107,26 @@ const HowWeWorkSection = () => {
     return p0 + " " + p1.replace(/^M[\d.]+,[\d.]+\s*/, "");
   };
 
+  // Segment 0 = Node1→Node2, Segment 1 = Node2→Node3
   const segActive = (i: number): boolean => {
-    if (activeStep !== null) return true;
-    return hasDrawnIn;
+    if (activeStep === null) return false;
+    // Step 0 hovered: light seg 0 (flow toward step 0's output)
+    // Step 1 hovered: light seg 0 (flow arrives at step 1)
+    // Step 2 hovered: light seg 0 + seg 1 (flow arrives at step 2)
+    if (activeStep === 0) return i === 0;
+    if (activeStep === 1) return i === 0;
+    return true; // activeStep === 2
   };
 
-  const isPortLit = (_i: number): boolean => {
-    if (activeStep !== null) return true;
-    return hasDrawnIn;
+  const isPortLit = (i: number): boolean => {
+    if (activeStep === null) return false;
+    if (activeStep === 0) return i <= 1;
+    if (activeStep === 1) return i <= 1;
+    return true;
   };
 
-  const showPacket = activeStep !== null || hasDrawnIn;
-  const packetPathD = fullPath();
+  const showPacket = activeStep !== null;
+  const packetPathD = activeStep === 2 ? fullPath() : segPath(0);
 
   return (
     <section id="process" className="py-24 relative overflow-hidden" ref={sectionRef}>

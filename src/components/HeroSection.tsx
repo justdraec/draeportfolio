@@ -1,7 +1,7 @@
 import { ArrowRight, Clock, Users, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { motion, useScroll, useTransform } from "framer-motion";
-import n8nHeadpic from "@/assets/n8n-headpic.webp";
+import { motion } from "framer-motion";
+import GradientHeroBackground from "@/components/ui/gradient-hero-background";
 
 const stats = [
   { icon: Clock, value: "500+", label: "Hours Reclaimed", context: "for SMB clients per quarter" },
@@ -10,37 +10,14 @@ const stats = [
 ];
 
 const HeroSection = () => {
-  const { scrollY } = useScroll();
-  const auroraY = useTransform(scrollY, [0, 500], [0, 200]);
-
   const scrollToProjects = () => {
     document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <section className="relative pt-32 pb-20 overflow-hidden min-h-[90vh] flex items-center">
-      {/* Aurora animated background with parallax */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute inset-0 bg-[hsl(270,20%,6%)]" />
-        <motion.div style={{ y: auroraY }} className="absolute inset-0 will-change-transform">
-          <div className="aurora-blob aurora-blob-1" />
-          <div className="aurora-blob aurora-blob-2" />
-          <div className="aurora-blob aurora-blob-3" />
-        </motion.div>
-        <div className="absolute inset-0">
-          <img
-            src={n8nHeadpic}
-            alt=""
-            className="w-full h-full object-cover opacity-[0.08] mix-blend-screen blur-lg"
-            style={{ filter: "hue-rotate(15deg) saturate(0.5) blur(16px)" }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[hsl(270,20%,6%,0.6)] via-transparent to-[hsl(270,20%,6%,0.8)]" />
-        </div>
-        <div className="absolute inset-0 opacity-[0.03]" style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
-          backgroundSize: '128px 128px'
-        }} />
-      </div>
+      {/* Animated gradient background */}
+      <GradientHeroBackground />
 
       <div className="container px-6 mx-auto text-center relative z-10">
         <motion.div

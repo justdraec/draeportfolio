@@ -269,11 +269,16 @@ const MobileStepNode = ({
 const ProcessNodesRow = () => {
   const [activeStep, setActiveStep] = useState<number | null>(null);
 
+  // Connector i (between node i and i+1) glows only when hovered step > i
   const segActive = (i: number): boolean => {
     if (activeStep === null) return false;
-    if (activeStep === 0) return false;
-    if (activeStep === 1) return i === 0;
-    return true;
+    return activeStep > i;
+  };
+
+  // A node highlights if it's the hovered step or any preceding step
+  const nodeActive = (i: number): boolean => {
+    if (activeStep === null) return false;
+    return i <= activeStep;
   };
 
   return (
@@ -285,7 +290,6 @@ const ProcessNodesRow = () => {
       <div className="hidden md:flex items-start">
         {steps.map((step, index) => (
           <div key={index} className="contents">
-            {/* Step column: icon centered on top, card below */}
             <motion.div
               className="flex flex-col items-center shrink-0 cursor-default"
               style={{ width: "30%" }}
@@ -296,12 +300,11 @@ const ProcessNodesRow = () => {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, ease: "easeOut", delay: index * 0.12 }}
             >
-              <IconNode step={step} isActive={activeStep === index} />
+              <IconNode step={step} isActive={nodeActive(index)} />
               <div className="mt-6 w-full">
-                <TextCard step={step} isActive={activeStep === index} />
+                <TextCard step={step} isActive={nodeActive(index)} />
               </div>
             </motion.div>
-            {/* Connector between columns — vertically centered with icon (NODE_SIZE/2 + STEP label height) */}
             {index < steps.length - 1 && (
               <div className="flex-1 flex items-start" style={{ paddingTop: `${28 + NODE_SIZE / 2}px` }}>
                 <Connector active={segActive(index)} segIndex={index} />
@@ -318,7 +321,7 @@ const ProcessNodesRow = () => {
             <MobileStepNode
               step={step}
               index={index}
-              isActive={activeStep === index}
+              isActive={nodeActive(index)}
               onHover={() => setActiveStep(index)}
             />
             {index < steps.length - 1 && (

@@ -274,12 +274,14 @@ const ProcessNodesRow = () => {
       <div className="hidden md:block">
         <div className="relative">
           {/* ── Single continuous base line behind all nodes (z-0) ── */}
-          <div
+           <div
             className="absolute pointer-events-none"
             style={{
               top: `${lineTop}px`,
-              left: "8%",
-              right: "8%",
+              /* Start/end at icon edges: each column is 30% wide centered,
+                 first icon center ≈ 15%, last ≈ 85%, half icon ≈ 4% */
+              left: "19%",
+              right: "19%",
               height: "2px",
               zIndex: 0,
             }}

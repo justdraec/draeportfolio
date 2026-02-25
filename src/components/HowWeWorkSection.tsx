@@ -7,10 +7,10 @@ const HowWeWorkSection = () => {
     <section id="process" className="relative overflow-hidden">
       <RetroGrid
         className="w-full py-24"
-        angle={65}
-        cellSize={60}
-        opacity={0.3}
-        lineColor="hsl(150, 80%, 35%)"
+        angle={60}
+        cellSize={50}
+        opacity={0.45}
+        lineColor="hsl(150, 100%, 40%)"
       >
         {/* Dark overlay for readability */}
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-background z-[5] pointer-events-none" />

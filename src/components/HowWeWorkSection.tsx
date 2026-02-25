@@ -5,6 +5,21 @@ import { RetroGrid } from "./ui/retro-grid";
 const HowWeWorkSection = () => {
   return (
     <section id="process" className="relative overflow-hidden">
+      {/* Pulsing neon glow border */}
+      <style>{`
+        @keyframes neon-border-pulse {
+          0%, 100% { opacity: 0.4; box-shadow: inset 0 0 30px hsla(150,100%,40%,0.08), 0 0 20px hsla(150,100%,40%,0.05); }
+          50% { opacity: 1; box-shadow: inset 0 0 60px hsla(150,100%,40%,0.12), 0 0 40px hsla(150,100%,40%,0.1); }
+        }
+      `}</style>
+      <div
+        className="absolute inset-0 rounded-none pointer-events-none z-20"
+        style={{
+          border: "1px solid hsla(150,100%,45%,0.15)",
+          animation: "neon-border-pulse 3s ease-in-out infinite",
+        }}
+      />
+
       <RetroGrid
         className="w-full py-24"
         angle={60}
@@ -32,7 +47,6 @@ const HowWeWorkSection = () => {
             </p>
           </motion.div>
 
-          {/* Flex-based node row — connectors can never misalign */}
           <ProcessNodesRow />
 
           {/* Deliverables footer */}
@@ -50,6 +64,9 @@ const HowWeWorkSection = () => {
           </motion.div>
         </div>
       </RetroGrid>
+
+      {/* Bottom fade-out into contact section */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-b from-transparent to-background z-30 pointer-events-none" />
     </section>
   );
 };

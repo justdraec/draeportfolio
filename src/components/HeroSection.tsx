@@ -4,9 +4,9 @@ import { useEffect, useRef } from "react";
 import n8nHeadpic from "@/assets/n8n-headpic.webp";
 
 const stats = [
-  { icon: Clock, value: "500+", label: "Hours Saved" },
-  { icon: Users, value: "50+", label: "Leads Generated" },
-  { icon: Zap, value: "25+", label: "APIs Integrated" },
+  { icon: Clock, value: "500+", label: "Hours Reclaimed", context: "for SMB clients per quarter" },
+  { icon: Users, value: "50+", label: "Leads Auto-Qualified", context: "without manual follow-up" },
+  { icon: Zap, value: "25+", label: "APIs Integrated", context: "across CRM, email & voice tools" },
 ];
 
 const HeroSection = () => {
@@ -64,26 +64,30 @@ const HeroSection = () => {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[hsl(270,60%,60%,0.7)] opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-[hsl(270,60%,60%)]"></span>
           </span>
-          Available for New Projects
+          AI Automation · n8n & Make.com
         </div>
         
         <h1 className="mb-6 text-5xl font-bold tracking-tight md:text-8xl animate-fade-up animation-delay-100">
-          Transform Your Business with <br />
-          <span className="hero-text-gradient">Intelligent Automation</span>
+          AI Automation <br />
+          <span className="hero-text-gradient">for SMBs</span>
         </h1>
+
+        <p className="max-w-xl mx-auto mb-3 text-lg text-[hsl(270,30%,70%)] font-medium animate-fade-up animation-delay-150">
+          Specializing in n8n & Make.com workflows
+        </p>
         
         <p className="max-w-2xl mx-auto mb-10 text-lg text-muted-foreground animate-fade-up animation-delay-200">
-          I design and build agentic AI systems and automated workflows that help 
-          businesses save time, scale lead generation, and eliminate friction.
+          I design and build AI-powered n8n & Make.com workflows that reclaim hours, 
+          improve lead quality, and eliminate manual busywork for small–medium businesses.
         </p>
         
         <div className="flex flex-col items-center justify-center gap-4 mb-16 sm:flex-row animate-fade-up animation-delay-300">
           <Button size="lg" className="gradient-border-card green-glow-hover bg-[hsl(270,50%,55%)] text-white hover:bg-[hsl(270,50%,48%)] transition-all duration-300 font-semibold" onClick={scrollToProjects}>
-            View My Work
+            See n8n & Make Case Studies
             <ArrowRight className="ml-2 w-5 h-5" />
           </Button>
           <Button variant="outline" size="lg" className="gradient-border-card green-glow-hover border-[hsl(270,30%,30%,0.5)] text-[hsl(0,0%,80%)] hover:bg-[hsl(270,20%,15%)] bg-transparent" onClick={() => document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" })}>
-            Discuss Your Project
+            Scope an Automation Project
           </Button>
         </div>
         
@@ -94,7 +98,8 @@ const HeroSection = () => {
                 <stat.icon className="w-6 h-6" />
               </div>
               <div className="text-3xl font-bold mb-1 text-foreground">{stat.value}</div>
-              <div className="text-sm text-muted-foreground">{stat.label}</div>
+              <div className="text-sm font-medium text-foreground/80">{stat.label}</div>
+              <div className="text-xs text-muted-foreground mt-1">{stat.context}</div>
             </div>
           ))}
         </div>

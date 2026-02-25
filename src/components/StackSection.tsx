@@ -17,7 +17,7 @@ const StackSection = () => {
           <p className="text-[hsl(270,40%,65%)] font-medium mb-3 text-sm tracking-wide uppercase">Tools & Integrations</p>
           <h2 className="text-3xl md:text-5xl font-bold mb-4 text-[hsl(0,0%,88%)]">The Stack</h2>
           <p className="text-[hsl(0,0%,50%)] text-lg max-w-2xl mx-auto">
-            A carefully curated toolkit for building intelligent, scalable automation systems.
+            Built around <span className="text-foreground font-medium">n8n</span> and <span className="text-foreground font-medium">Make.com</span> as core orchestrators—integrated with the AI, voice, and data tools your business already uses.
           </p>
         </div>
 
@@ -43,12 +43,13 @@ const StackSection = () => {
 
         {/* Why This Stack */}
         <div className="max-w-3xl mx-auto text-center bg-[hsl(265,15%,12%,0.6)] rounded-2xl p-8 md:p-12 border border-[hsl(265,20%,25%,0.4)] backdrop-blur-sm">
-          <h3 className="text-2xl font-bold mb-4 text-[hsl(0,0%,88%)]">Why This Stack?</h3>
+          <h3 className="text-2xl font-bold mb-4 text-[hsl(0,0%,88%)]">Why n8n & Make.com?</h3>
           <p className="text-[hsl(0,0%,50%)] leading-relaxed">
-            Every tool in my stack is chosen for a reason: reliability, scalability, and the ability to 
-            integrate seamlessly with each other. I favor open platforms and APIs that give you full 
-            ownership of your automation—no vendor lock-in, just powerful, flexible systems that grow 
-            with your business.
+            Both platforms give SMBs enterprise-grade automation without enterprise complexity. n8n offers 
+            self-hosted flexibility and deep technical control for agentic workflows. Make.com delivers 
+            visual scenario building and rapid deployment for operations teams. I choose the right tool 
+            for each use case—and often combine both—so you get reliable, scalable systems with no vendor 
+            lock-in.
           </p>
         </div>
       </div>

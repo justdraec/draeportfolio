@@ -39,12 +39,12 @@ const steps: Step[] = [
   },
 ];
 
-/* ── Traveling packet scoped to a single connector div ── */
-const TravelingPacket = () => (
+/* ── Traveling packet along the continuous line ── */
+const TravelingPacket = ({ from, to }: { from: string; to: string }) => (
   <motion.div
-    className="absolute top-1/2 -translate-y-1/2 pointer-events-none z-10"
-    initial={{ left: "0%", opacity: 0 }}
-    animate={{ left: ["0%", "100%"], opacity: [0, 1, 1, 0] }}
+    className="absolute top-1/2 -translate-y-1/2 pointer-events-none z-[1]"
+    initial={{ left: from, opacity: 0 }}
+    animate={{ left: [from, to], opacity: [0, 1, 1, 0] }}
     exit={{ opacity: 0 }}
     transition={{
       left: { duration: PACKET_DUR, ease: "easeInOut", repeat: Infinity },
@@ -66,14 +66,8 @@ const TravelingPacket = () => (
   </motion.div>
 );
 
-/* ── Port circle (left or right side of icon) ── */
-const PortDot = ({
-  side,
-  isActive,
-}: {
-  side: "left" | "right";
-  isActive: boolean;
-}) => (
+/* ── Port dot on left/right edge of icon ── */
+const PortDot = ({ side, isActive }: { side: "left" | "right"; isActive: boolean }) => (
   <div
     className="absolute top-1/2 -translate-y-1/2 w-3 h-3 rounded-full border-2 transition-all duration-300"
     style={{
@@ -81,12 +75,12 @@ const PortDot = ({
       backgroundColor: isActive ? LINE_COLOR : "hsl(150, 10%, 14%)",
       borderColor: isActive ? LINE_COLOR : "hsl(150, 10%, 22%)",
       boxShadow: isActive ? `0 0 8px ${LINE_COLOR}` : "none",
-      zIndex: 20,
+      zIndex: 25,
     }}
   />
 );
 
-/* ── Icon Node ── */
+/* ── Icon Node (z-10 + solid bg to mask the line) ── */
 const IconNode = ({
   step,
   isActive,
@@ -110,15 +104,20 @@ const IconNode = ({
       STEP {step.number}
     </motion.div>
 
-    {/* Icon box */}
+    {/* Icon box — SOLID background to mask line behind it */}
     <div className="relative">
       <motion.div
         className={`relative flex items-center justify-center rounded-2xl border-2 transition-colors duration-300 cursor-default ${
           isActive
-            ? "bg-[hsl(150,15%,12%)] border-[hsl(150,100%,50%)]/50"
-            : "bg-card border-border hover:border-muted-foreground/30"
+            ? "border-[hsl(150,100%,50%)]/50"
+            : "border-border hover:border-muted-foreground/30"
         }`}
-        style={{ width: NODE_SIZE, height: NODE_SIZE }}
+        style={{
+          width: NODE_SIZE,
+          height: NODE_SIZE,
+          /* Solid bg — masks the line passing behind */
+          backgroundColor: isActive ? "hsl(150, 15%, 12%)" : "hsl(var(--card))",
+        }}
         animate={
           isActive
             ? {
@@ -143,7 +142,7 @@ const IconNode = ({
           }`}
         />
 
-        {/* Port dots on edges — only on sides that connect */}
+        {/* Port dots on left/right edges */}
         {!isFirst && <PortDot side="left" isActive={isActive} />}
         {!isLast && <PortDot side="right" isActive={isActive} />}
       </motion.div>
@@ -156,64 +155,13 @@ const IconNode = ({
             exit={{ scale: 0, opacity: 0 }}
             transition={{ type: "spring", stiffness: 500, damping: 25 }}
             className="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-background border-2 border-[hsl(150,100%,50%)] flex items-center justify-center shadow-[0_0_12px_hsla(150,100%,50%,0.4)]"
+            style={{ zIndex: 30 }}
           >
             <Check className="w-3.5 h-3.5 text-[hsl(150,100%,50%)]" />
           </motion.div>
         )}
       </AnimatePresence>
     </div>
-  </div>
-);
-
-/* ── Connector line (placed between two icon nodes via flex) ── */
-const Connector = ({
-  active,
-  segIndex,
-}: {
-  active: boolean;
-  segIndex: number;
-}) => (
-  <div
-    className="flex-1 flex items-center self-stretch relative pointer-events-none"
-    style={{
-      /* Align vertically with the icon center: label(~20px) + gap(12px) + half node */
-      marginTop: `${20 + 12 + NODE_SIZE / 2 - 1}px`,
-      height: "2px",
-    }}
-  >
-    {/* Idle dashed line */}
-    <motion.div
-      className="absolute inset-0 rounded-full"
-      style={{
-        backgroundImage: `repeating-linear-gradient(90deg, hsla(150,100%,50%,0.18) 0px, hsla(150,100%,50%,0.18) 6px, transparent 6px, transparent 12px)`,
-        transformOrigin: "left center",
-      }}
-      initial={{ scaleX: 0, opacity: 0 }}
-      whileInView={{ scaleX: 1, opacity: 1 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 + segIndex * 0.15 }}
-    />
-
-    {/* Active glow line */}
-    <motion.div
-      className="absolute inset-0 h-[3.5px] -top-[0.75px] rounded-full"
-      style={{
-        background: LINE_COLOR,
-        boxShadow: `0 0 8px ${LINE_COLOR}, 0 0 16px hsla(150,100%,50%,0.3)`,
-        transformOrigin: "left center",
-      }}
-      initial={{ scaleX: 0, opacity: 0 }}
-      animate={{
-        scaleX: active ? 1 : 0,
-        opacity: active ? 1 : 0,
-      }}
-      transition={{ duration: 0.5, ease: "easeOut", delay: segIndex * 0.12 }}
-    />
-
-    {/* Traveling packet — only on the active segment */}
-    <AnimatePresence>
-      {active && <TravelingPacket />}
-    </AnimatePresence>
   </div>
 );
 
@@ -298,21 +246,91 @@ const ProcessNodesRow = () => {
     return i <= activeStep;
   };
 
+  // Line vertical position: STEP label (~20px) + gap (12px) + half icon
+  const lineTop = 20 + 12 + NODE_SIZE / 2;
+
+  // Glow segments: 0→50% for seg0, 50→100% for seg1
+  const glowSegments = [
+    { left: "0%", width: "50%" },
+    { left: "50%", width: "50%" },
+  ];
+
+  // Packet travel ranges
+  const packetRange = (step: number | null): { from: string; to: string } | null => {
+    if (step === null) return null;
+    if (step === 1) return { from: "0%", to: "50%" };
+    if (step === 2) return { from: "0%", to: "100%" };
+    return null;
+  };
+
+  const packet = packetRange(activeStep);
+
   return (
     <div
       className="relative max-w-4xl mx-auto"
       onMouseLeave={() => setActiveStep(null)}
     >
-      {/* ── Desktop: flex row with nodes and connectors as siblings ── */}
+      {/* ── Desktop ── */}
       <div className="hidden md:block">
-        {/* Top row: icons + connectors (flex, items-start so cards can hang below) */}
-        <div className="flex items-start">
-          {steps.map((step, index) => (
-            <div key={index} className="contents">
-              {/* Node column */}
+        <div className="relative">
+          {/* ── Single continuous base line behind all nodes (z-0) ── */}
+          <div
+            className="absolute pointer-events-none"
+            style={{
+              top: `${lineTop}px`,
+              left: "8%",
+              right: "8%",
+              height: "2px",
+              zIndex: 0,
+            }}
+          >
+            {/* Idle dashed line */}
+            <motion.div
+              className="absolute inset-0 rounded-full"
+              style={{
+                backgroundImage: `repeating-linear-gradient(90deg, hsla(150,100%,50%,0.18) 0px, hsla(150,100%,50%,0.18) 6px, transparent 6px, transparent 12px)`,
+                transformOrigin: "left center",
+              }}
+              initial={{ scaleX: 0, opacity: 0 }}
+              whileInView={{ scaleX: 1, opacity: 1 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+            />
+
+            {/* Active glow segments */}
+            {glowSegments.map((seg, i) => (
               <motion.div
-                className="flex flex-col items-center cursor-default shrink-0"
-                style={{ width: `${NODE_SIZE + 14}px` }} /* icon + port overhang */
+                key={i}
+                className="absolute top-1/2 -translate-y-1/2 h-[3.5px] rounded-full pointer-events-none"
+                style={{
+                  left: seg.left,
+                  width: seg.width,
+                  background: LINE_COLOR,
+                  boxShadow: `0 0 8px ${LINE_COLOR}, 0 0 16px hsla(150,100%,50%,0.3)`,
+                  transformOrigin: "left center",
+                }}
+                initial={{ scaleX: 0, opacity: 0 }}
+                animate={{
+                  scaleX: segActive(i) ? 1 : 0,
+                  opacity: segActive(i) ? 1 : 0,
+                }}
+                transition={{ duration: 0.5, ease: "easeOut", delay: i * 0.12 }}
+              />
+            ))}
+
+            {/* Traveling packet */}
+            <AnimatePresence>
+              {packet && <TravelingPacket from={packet.from} to={packet.to} />}
+            </AnimatePresence>
+          </div>
+
+          {/* ── Icons row (z-10, solid bg masks line) ── */}
+          <div className="flex items-start justify-between relative z-10">
+            {steps.map((step, index) => (
+              <motion.div
+                key={index}
+                className="flex flex-col items-center cursor-default"
+                style={{ width: "30%" }}
                 onMouseEnter={() => setActiveStep(index)}
                 onFocus={() => setActiveStep(index)}
                 initial={{ opacity: 0, y: 20 }}
@@ -326,32 +344,12 @@ const ProcessNodesRow = () => {
                   isFirst={index === 0}
                   isLast={index === steps.length - 1}
                 />
+                <div className="mt-8 w-full">
+                  <TextCard step={step} isActive={nodeActive(index)} />
+                </div>
               </motion.div>
-
-              {/* Connector between nodes */}
-              {index < steps.length - 1 && (
-                <Connector active={segActive(index)} segIndex={index} />
-              )}
-            </div>
-          ))}
-        </div>
-
-        {/* Cards row below, aligned with icons */}
-        <div className="flex items-start mt-8 gap-6">
-          {steps.map((step, index) => (
-            <motion.div
-              key={index}
-              className="flex-1"
-              onMouseEnter={() => setActiveStep(index)}
-              onFocus={() => setActiveStep(index)}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, ease: "easeOut", delay: 0.1 + index * 0.12 }}
-            >
-              <TextCard step={step} isActive={nodeActive(index)} />
-            </motion.div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
 

@@ -28,98 +28,97 @@ interface Project {
 const projects: Project[] = [
   {
     id: "smart-inbox",
-    tag: "Agentic AI",
-    title: "The Agentic Inbox Manager",
-    impact: "Reduced Time-to-First-Response by 60%",
+    tag: "Operations · Communication",
+    title: "Smart Inbox Manager (RAG Agent)",
+    impact: "60% faster response time · 8 hrs/week reclaimed",
     tools: ["n8n"],
-    
     icon: Mail,
     workflowImage: workflowInboxManager,
     techStack: ["n8n", "openai", "outlook"],
-    challenge: "A high-volume executive was losing 10+ hours a week to \"inbox friction\"—sorting junk, identifying high-priority leads, and drafting repetitive responses. Traditional filters were too rigid to handle the nuance of business inquiries.",
+    challenge: "A high-volume executive was losing 10+ hours a week to inbox friction—sorting junk, identifying high-priority leads, and drafting repetitive responses. Traditional rules-based filters couldn't handle the nuance of real business inquiries.",
     solution: [
-      "Stage 1: Noise Reduction — Automated cleaning that strips out newsletters and \"low-value\" notifications before they reach the human eye.",
-      "Stage 2: Semantic Classification — The AI analyzes intent (e.g., \"New Lead,\" \"Current Client Query,\" \"Urgent Problem\") and tags the email accordingly in Outlook.",
-      "Stage 3: Contextual Drafting — For every valid inquiry, the agent generates a high-quality draft reply based on the executive's past communication style."
+      "Stage 1: Noise Reduction — n8n orchestrates an automated cleaning pipeline that strips newsletters and low-value notifications before they reach the executive.",
+      "Stage 2: Semantic Classification — An OpenAI-powered agent within n8n analyzes intent (\"New Lead,\" \"Client Query,\" \"Urgent Problem\") and tags each email in Outlook.",
+      "Stage 3: Contextual Drafting — For every valid inquiry, n8n triggers a drafting agent that generates replies based on the executive's past communication style."
     ],
-    result: "Reduced \"Time-to-First-Response\" by 60% and reclaimed 8 hours of deep-work time per week for the client.",
+    result: "Reduced Time-to-First-Response by 60% and reclaimed 8 hours of deep-work time per week—allowing the client to focus on revenue-generating activities instead of inbox triage.",
   },
   {
     id: "voice-agent",
-    tag: "Lead Gen",
+    tag: "Lead Gen · Sales",
     title: "AI Voice Lead Qualification & CRM Sync",
-    impact: "Eliminated the \"follow-up gap\" entirely",
+    impact: "Eliminated the follow-up gap · 100% qualified pipeline",
     tools: ["make"],
     icon: Mic,
     workflowImage: workflowVoiceAgent,
     techStack: ["make", "vapi", "openai", "googlesheets", "apify"],
-    challenge: "A service-based agency was losing \"speed-to-lead\" momentum. Potential clients would fill out forms, but the delay between the form submission and a human callback resulted in cold leads. They needed a system that could qualify leads instantly and deliver a \"ready-to-close\" briefing to the sales team.",
+    challenge: "A service-based agency was losing speed-to-lead momentum. The delay between form submission and a human callback turned warm leads cold. They needed instant qualification and a ready-to-close briefing for the sales team.",
     solution: [
-      "Instant Outbound Trigger — The moment a lead submits a form, a Make.com scenario triggers a Vapi outbound call within seconds, catching the lead while their intent is at its highest.",
-      "Automated Qualification & Recording — The AI agent screens the lead based on custom business criteria. The entire call is recorded and transcribed in real-time.",
-      "Post-Call Intelligence — Using an OpenAI module within Make.com, the system analyzes the transcript to generate a concise Call Summary, highlighting the lead's pain points, budget, and urgency.",
-      "CRM & Sales Notification — Qualified leads are automatically pushed into the CRM with the call recording and summary attached. The sales team receives instant Slack/Email alerts with everything they need to close."
+      "Instant Outbound Trigger — A Make.com scenario fires a Vapi outbound call within seconds of form submission, catching leads at peak intent.",
+      "Automated Qualification & Recording — The AI agent screens leads against custom business criteria. The call is recorded and transcribed in real-time via Make.com.",
+      "Post-Call Intelligence — An OpenAI module within the Make.com scenario analyzes the transcript, generating a concise Call Summary with pain points, budget signals, and urgency level.",
+      "CRM & Sales Notification — Qualified leads are automatically pushed into the CRM with call recordings and summaries attached. Sales gets instant Slack/Email alerts with full context."
     ],
-    result: "Eliminated the \"follow-up gap\" entirely. The sales team now only spends time on 100% qualified leads, armed with a full context summary for every conversation.",
+    result: "Eliminated the follow-up gap entirely. The sales team now spends time exclusively on pre-qualified leads, each armed with a full context summary—reducing time-to-close and increasing conversion rates.",
   },
   {
     id: "market-scraper",
-    tag: "Lead Gen",
-    title: "Business Website Scraper",
-    impact: "Transformed manual research into a 24/7 lead machine",
+    tag: "Lead Gen · Research",
+    title: "Business Website Scraper & Lead Engine",
+    impact: "Manual research → 24/7 automated lead machine",
     tools: ["make"],
     icon: Search,
     workflowImage: workflowMarketScraper,
     techStack: ["make", "apify", "openai", "googlesheets"],
-    challenge: "Identifying high-potential leads for AI automation services is often a \"needle in a haystack\" problem. Manually checking hundreds of websites to see if a business is already using AI is incredibly slow and inefficient.",
+    challenge: "Identifying SMBs that haven't adopted AI automation is a needle-in-a-haystack problem. Manually auditing hundreds of websites to assess automation maturity is slow, inconsistent, and impossible to scale.",
     solution: [
-      "Large-Scale Extraction — Using Apify integrations, the workflow scrapes business data for House Remodelers across the United States.",
-      "Automated Website Auditing — For every business identified, the system visits their website. I integrated OpenAI (GPT-4o) to perform a semantic audit of the site's source code and content.",
-      "The Qualification Logic — If the AI detects no existing AI integrations or automation features, the lead is marked as a high-priority opportunity. If the business already has AI features, they are filtered out.",
-      "Segmented Data Routing — The system uses Routers to automatically sort these leads into a Google Sheet, keeping \"Qualified\" and \"Non-Qualified\" prospects in separate tabs for targeted outreach."
+      "Large-Scale Extraction — A Make.com scenario triggers Apify to scrape business data across targeted verticals in the United States.",
+      "Automated Website Auditing — For every business found, Make.com routes the website to an OpenAI (GPT-4o) module that performs a semantic audit of the site's source code and feature set.",
+      "Qualification Logic — If the AI detects no existing automation or AI features, the lead is flagged as a high-priority opportunity. Businesses already using AI are filtered out.",
+      "Segmented Data Routing — Make.com Routers sort qualified leads into a Google Sheet, separating \"Ready for Outreach\" and \"Already Automated\" into distinct tabs."
     ],
-    result: "This engine transformed a manual research process into a 24/7 lead machine. Instead of guessing who needs help, I have a pre-vetted list of businesses that are factually behind on the AI curve and ready for an automation proposal.",
+    result: "Transformed a manual research process into a 24/7 lead engine. Instead of guessing who needs automation, the client now has a pre-vetted list of SMBs that are factually behind on AI—ready for a targeted proposal.",
   },
   {
     id: "opportunity-surfacer",
-    tag: "Lead Gen",
+    tag: "Lead Gen · Recruitment",
     title: "LinkedIn Opportunity Surfacer",
-    impact: "Saves hours of manual job post research daily",
+    impact: "Hours of daily research → fully automated pipeline",
     tools: ["n8n"],
-    
     icon: Search,
     workflowImage: workflowOpportunitySurfacer,
     techStack: ["n8n", "apify", "openai", "googlesheets"],
-    challenge: "Finding high-quality job posts that match a client's preferred Job Title and Salary Range is a tedious, manual process. Scrolling through hundreds of LinkedIn listings wastes hours every day, and without proper qualification, most leads are irrelevant or low-value.",
+    challenge: "Finding job posts that match a client's target title and salary range is a tedious manual process. Scrolling through hundreds of LinkedIn listings wastes hours daily, and without proper qualification most leads are irrelevant.",
     solution: [
-      "Daily Automated Scraping — Using Apify's LinkedIn Job Scraper triggered on a daily schedule via n8n, the system extracts job posts matching the client's target criteria automatically.",
-      "High-Value Filtering & Normalization — Scraped data is normalized and filtered by job title relevance. Duplicates are removed by Job URL before storing raw results to the database.",
-      "AI-Powered Lead Qualification — Each job post is run through an OpenAI-powered Lead Qualifier Agent that evaluates alignment with the client's profession, salary range, and preferences with exact accuracy.",
-      "Qualified Lead Routing — Only leads that pass the AI qualification are stored as high-quality opportunities in Google Sheets and synced to the CRM, with automatic deduplication to prevent redundant outreach."
+      "Daily Automated Scraping — n8n triggers Apify's LinkedIn Job Scraper on a daily schedule, extracting posts matching the client's target criteria automatically.",
+      "High-Value Filtering — n8n normalizes and deduplicates scraped data by Job URL before storing raw results to the database.",
+      "AI-Powered Qualification — Each post is routed through an OpenAI-powered Lead Qualifier Agent within n8n that evaluates alignment with the client's profession, salary range, and preferences.",
+      "Qualified Lead Routing — Only leads passing AI qualification are stored as high-quality opportunities in Google Sheets and synced to the CRM, with automatic deduplication."
     ],
-    result: "Transformed a manual, hours-long daily research process into a fully automated pipeline that delivers only high-quality, pre-qualified job opportunities aligned with each client's professional profile.",
+    result: "Transformed hours-long daily research into a fully automated pipeline delivering only high-quality, pre-qualified opportunities aligned with each client's professional profile.",
   },
 ];
 
 const toolFilters: { value: FilterType; label: string; color?: string }[] = [
+  { value: "all", label: "All Projects" },
   { value: "n8n", label: "n8n", color: "n8n" },
-  { value: "make", label: "Make", color: "make" },
+  { value: "make", label: "Make.com", color: "make" },
 ];
 
 const getToolButtonClasses = (filter: typeof toolFilters[0], isActive: boolean) => {
   if (!isActive) return "border-[hsl(0,0%,100%,0.1)] text-[hsl(0,0%,55%)] hover:text-[hsl(0,0%,80%)] bg-transparent";
   if (filter.color === "n8n") return "bg-[hsl(15,90%,55%)] text-white border-transparent hover:bg-[hsl(15,90%,50%)]";
   if (filter.color === "make") return "bg-[hsl(270,100%,45%)] text-white border-transparent hover:bg-[hsl(270,100%,40%)]";
-  return "bg-[hsl(0,0%,90%)] text-[hsl(0,0%,5%)] border-transparent";
+  return "bg-[hsl(0,0%,20%)] text-[hsl(0,0%,90%)] border-transparent";
 };
 
 const ProjectsSection = () => {
-  const [toolFilter, setToolFilter] = useState<FilterType>("n8n");
+  const [toolFilter, setToolFilter] = useState<FilterType>("all");
   const [expandedProject, setExpandedProject] = useState<string | null>(null);
 
-  const filteredProjects = projects.filter((project) => {
-    return project.tools.includes(toolFilter);
-  });
+  const filteredProjects = toolFilter === "all"
+    ? projects
+    : projects.filter((project) => project.tools.includes(toolFilter));
 
   return (
     <section id="projects" className="py-24 relative overflow-hidden">
@@ -143,9 +142,10 @@ const ProjectsSection = () => {
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-[hsl(0,0%,90%)]">The Work</h2>
+          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-[hsl(0,0%,90%)]">Case Studies</h2>
           <p className="text-[hsl(0,0%,55%)] text-lg max-w-2xl mx-auto">
-            Real projects, real impact. See how automation transforms businesses.
+            I specialize in building and maintaining n8n & Make.com workflows for operations, 
+            lead generation, and communication—purpose-built for small–medium businesses.
           </p>
         </div>
 
@@ -240,7 +240,7 @@ const ProjectsSection = () => {
             onClick={() => document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" })}
             className="gradient-border-card border-[hsl(270,30%,35%,0.5)] text-[hsl(0,0%,80%)] hover:text-white hover:border-transparent bg-transparent transition-all"
           >
-            Discuss Your Project
+            Discuss an n8n / Make Automation for Your Business
             <ArrowRight className="ml-2 w-4 h-4" />
           </Button>
         </div>

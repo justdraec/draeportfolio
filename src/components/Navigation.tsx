@@ -2,9 +2,11 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "Projects", href: "#projects" },
+  { label: "Case Studies", href: "#projects" },
   { label: "Stack", href: "#stack" },
+  { label: "What I Automate", href: "#automate" },
   { label: "About", href: "#about" },
+  { label: "Process", href: "#process" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -37,23 +39,26 @@ const Navigation = () => {
       }`}
     >
       <nav className="container mx-auto px-6 py-4 flex items-center justify-between">
-        <a
-          href="#"
-          className="text-2xl font-bold tracking-tight hover:text-primary transition-colors"
-          onClick={(e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }}
-        >
-          Drae.C
-        </a>
+        <div className="flex flex-col">
+          <a
+            href="#"
+            className="text-2xl font-bold tracking-tight hover:text-primary transition-colors"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+          >
+            Drae.C
+          </a>
+          <span className="text-[10px] text-muted-foreground tracking-wide">AI Automation · n8n & Make.com</span>
+        </div>
 
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <button
               key={link.label}
               onClick={() => scrollToSection(link.href)}
-              className="text-muted-foreground hover:text-foreground transition-colors font-medium"
+              className="text-muted-foreground hover:text-foreground transition-colors font-medium text-sm"
             >
               {link.label}
             </button>

@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Users, Inbox, BarChart3, Briefcase } from "lucide-react";
+import DotPatternCanvas from "@/components/ui/dot-pattern-canvas";
 
 const categories = [
   {
@@ -43,9 +44,36 @@ const categories = [
 const AutomationMapSection = () => {
   return (
     <section id="automate" className="py-24 relative overflow-hidden">
+      {/* Layer 1: Dark base */}
       <div className="absolute inset-0 bg-[hsl(260,25%,7%)]" />
-      <div className="absolute bottom-1/4 right-1/3 w-[500px] h-[500px] rounded-full bg-[hsl(270,60%,20%,0.08)] blur-[120px]" />
 
+      {/* Layer 2: Interactive dot-pattern canvas */}
+      <div className="absolute inset-0">
+        <DotPatternCanvas
+          gap={28}
+          baseRadius={1.1}
+          baseColor={[90, 80, 120]}
+          baseOpacity={0.25}
+          spotlightColor={[0, 220, 255]}
+          spotlightRadius={200}
+          spotlightGrow={1.8}
+          wave
+        />
+      </div>
+
+      {/* Layer 3: Vignette overlay — dark edges, transparent center */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 70% 60% at 50% 50%, transparent 0%, hsl(260 25% 7% / 0.4) 60%, hsl(260 25% 7% / 0.92) 100%)",
+        }}
+      />
+
+      {/* Layer 4: Soft ambient glow */}
+      <div className="absolute bottom-1/4 right-1/3 w-[500px] h-[500px] rounded-full bg-[hsl(270,60%,20%,0.08)] blur-[120px] pointer-events-none" />
+
+      {/* Layer 5: Content */}
       <div className="container mx-auto px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 24 }}

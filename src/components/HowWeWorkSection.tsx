@@ -292,11 +292,9 @@ const HowWeWorkSection = () => {
                   </motion.div>
 
                   {/* Icon node */}
-                  <div
-                    ref={(el) => { nodeRefs.current[index] = el; }}
-                    className="relative"
-                  >
+                  <div className="relative">
                     <motion.div
+                      ref={(el) => { nodeRefs.current[index] = el as HTMLDivElement | null; }}
                       className={`relative flex items-center justify-center rounded-2xl border-2 transition-colors duration-300 cursor-default ${
                         isActive
                           ? "bg-[hsl(150,15%,12%)] border-[#00ff9a]/50 shadow-[0_0_30px_hsl(150,100%,40%,0.15)]"

@@ -42,12 +42,17 @@ const steps: Step[] = [
 /* ── Connector (horizontal, flex-1, vertically centered with icons) */
 const Connector = ({ active, segIndex }: { active: boolean; segIndex: number }) => (
   <div className="flex-1 flex items-center relative min-w-[40px]">
-    {/* Idle dashed line */}
-    <div
+    {/* Idle dashed line — draws in on scroll */}
+    <motion.div
       className="w-full h-[2px] rounded-full"
       style={{
         backgroundImage: `repeating-linear-gradient(90deg, hsla(150,100%,50%,0.15) 0px, hsla(150,100%,50%,0.15) 6px, transparent 6px, transparent 10px)`,
+        transformOrigin: "left center",
       }}
+      initial={{ scaleX: 0, opacity: 0 }}
+      whileInView={{ scaleX: 1, opacity: 1 }}
+      viewport={{ once: true, amount: 0.5 }}
+      transition={{ duration: 0.6, ease: "easeOut", delay: 0.3 + segIndex * 0.25 }}
     />
     {/* Active glow line */}
     <motion.div
@@ -67,24 +72,30 @@ const Connector = ({ active, segIndex }: { active: boolean; segIndex: number }) 
     </motion.div>
     {/* Traveling packet */}
     <AnimatePresence>{active && <TravelingPacket duration={PACKET_DUR} />}</AnimatePresence>
-    {/* Port dots */}
-    <div
+    {/* Port dots — fade in after line draws */}
+    <motion.div
       className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-full border-2 transition-all duration-300"
       style={{
         backgroundColor: active ? LINE_COLOR : "hsl(150, 10%, 14%)",
         borderColor: active ? LINE_COLOR : "hsl(150, 10%, 22%)",
         boxShadow: active ? `0 0 8px ${LINE_COLOR}` : "none",
-        opacity: active ? 1 : 0.35,
       }}
+      initial={{ scale: 0, opacity: 0 }}
+      whileInView={{ scale: 1, opacity: active ? 1 : 0.35 }}
+      viewport={{ once: true, amount: 0.5 }}
+      transition={{ duration: 0.3, delay: 0.25 + segIndex * 0.25 }}
     />
-    <div
+    <motion.div
       className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-3 h-3 rounded-full border-2 transition-all duration-300"
       style={{
         backgroundColor: active ? LINE_COLOR : "hsl(150, 10%, 14%)",
         borderColor: active ? LINE_COLOR : "hsl(150, 10%, 22%)",
         boxShadow: active ? `0 0 8px ${LINE_COLOR}` : "none",
-        opacity: active ? 1 : 0.35,
       }}
+      initial={{ scale: 0, opacity: 0 }}
+      whileInView={{ scale: 1, opacity: active ? 1 : 0.35 }}
+      viewport={{ once: true, amount: 0.5 }}
+      transition={{ duration: 0.3, delay: 0.55 + segIndex * 0.25 }}
     />
   </div>
 );

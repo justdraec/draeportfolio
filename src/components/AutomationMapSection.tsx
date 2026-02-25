@@ -107,7 +107,7 @@ const AutomationMapSection = () => {
                 hidden: { opacity: 0, y: 20 },
                 visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" } },
               }}
-              className="group relative gradient-border-card green-glow-hover p-8 rounded-2xl bg-[hsl(270,15%,12%,0.6)] border border-[hsl(270,20%,25%,0.5)] hover:border-transparent hover:bg-[hsl(270,15%,14%,0.8)] transition-all duration-300 backdrop-blur-sm cursor-default"
+              className="group relative gradient-border-card green-glow-hover p-8 rounded-2xl bg-[hsl(270,15%,12%,0.6)] border border-[hsl(270,20%,25%,0.5)] hover:border-transparent hover:bg-[hsl(270,15%,14%,0.8)] backdrop-blur-sm cursor-default transform-gpu transition-all duration-200 ease-out hover:-translate-y-1.5 hover:scale-[1.03] hover:shadow-[0_18px_45px_hsl(0,0%,0%,0.65)] focus-visible:-translate-y-1.5 focus-visible:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(150,70%,45%)]"
             >
               {/* Hover glow overlay */}
               <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-[hsl(270,40%,50%,0.04)]" />

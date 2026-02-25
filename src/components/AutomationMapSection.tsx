@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { Users, Inbox, BarChart3, Briefcase } from "lucide-react";
 
 const categories = [
@@ -46,7 +47,13 @@ const AutomationMapSection = () => {
       <div className="absolute bottom-1/4 right-1/3 w-[500px] h-[500px] rounded-full bg-[hsl(270,60%,20%,0.08)] blur-[120px]" />
 
       <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center mb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="text-center mb-16"
+        >
           <p className="text-[hsl(270,40%,65%)] font-medium mb-3 text-sm tracking-wide uppercase">
             Use Cases
           </p>
@@ -56,12 +63,22 @@ const AutomationMapSection = () => {
           <p className="text-[hsl(0,0%,50%)] text-lg max-w-2xl mx-auto">
             Common automation categories for SMBs—each built on n8n or Make.com and integrated with your existing tools.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid sm:grid-cols-2 gap-6 max-w-5xl mx-auto">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.1 } } }}
+          className="grid sm:grid-cols-2 gap-6 max-w-5xl mx-auto"
+        >
           {categories.map((cat, index) => (
-            <div
+            <motion.div
               key={index}
+              variants={{
+                hidden: { opacity: 0, y: 20 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" } },
+              }}
               className="gradient-border-card green-glow-hover p-8 rounded-2xl bg-[hsl(270,15%,12%,0.6)] border border-[hsl(270,20%,25%,0.5)] hover:border-transparent transition-all duration-300 backdrop-blur-sm"
             >
               <div className="flex items-center gap-4 mb-5">
@@ -78,9 +95,9 @@ const AutomationMapSection = () => {
                   </li>
                 ))}
               </ul>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

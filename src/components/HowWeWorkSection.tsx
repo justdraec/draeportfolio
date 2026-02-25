@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { MessageSquare, Wrench, CheckCircle } from "lucide-react";
 
 const steps = [
@@ -31,19 +32,35 @@ const HowWeWorkSection = () => {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full bg-[hsl(270,60%,20%,0.08)] blur-[120px]" />
 
       <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center mb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="text-center mb-16"
+        >
           <h2 className="text-3xl md:text-5xl font-bold mb-4 text-foreground">
             Done-for-You Automation in 3 Steps
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             A straightforward process designed for busy SMB owners who want results, not complexity.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.12 } } }}
+          className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto"
+        >
           {steps.map((step, index) => (
-            <div
+            <motion.div
               key={index}
+              variants={{
+                hidden: { opacity: 0, y: 20 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" } },
+              }}
               className="gradient-border-card green-glow-hover relative p-8 rounded-2xl bg-card/50 border border-border hover:border-transparent transition-all duration-300 backdrop-blur-sm text-center"
             >
               <div className="text-xs font-bold text-[hsl(270,30%,55%)] tracking-widest mb-4">
@@ -54,16 +71,22 @@ const HowWeWorkSection = () => {
               </div>
               <h3 className="text-xl font-semibold mb-3 text-foreground">{step.title}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
-        <div className="text-center mt-12">
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.4, ease: "easeOut", delay: 0.3 }}
+          className="text-center mt-12"
+        >
           <p className="text-sm text-[hsl(270,30%,55%)]">
             <span className="font-medium text-[hsl(270,30%,70%)]">Deliverables included:</span>{" "}
             Workflow diagram · Scenario/flow documentation · Loom walkthrough · Clear next steps for extensions
           </p>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

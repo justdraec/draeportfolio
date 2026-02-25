@@ -110,22 +110,20 @@ const HowWeWorkSection = () => {
   // Segment 0 = Node1→Node2, Segment 1 = Node2→Node3
   const segActive = (i: number): boolean => {
     if (activeStep === null) return false;
-    // Step 0 hovered: light seg 0 (flow toward step 0's output)
-    // Step 1 hovered: light seg 0 (flow arrives at step 1)
-    // Step 2 hovered: light seg 0 + seg 1 (flow arrives at step 2)
-    if (activeStep === 0) return i === 0;
+    if (activeStep === 0) return false; // Step 1: only ports glow, no line
     if (activeStep === 1) return i === 0;
-    return true; // activeStep === 2
+    return true; // activeStep === 2: both segments
   };
 
   const isPortLit = (i: number): boolean => {
     if (activeStep === null) return false;
-    if (activeStep === 0) return i <= 1;
+    if (activeStep === 0) return i === 0; // only step 1's output port
     if (activeStep === 1) return i <= 1;
     return true;
   };
 
-  const showPacket = activeStep !== null;
+  // Packet only travels when step 2 or 3 is hovered
+  const showPacket = activeStep !== null && activeStep > 0;
   const packetPathD = activeStep === 2 ? fullPath() : segPath(0);
 
   return (

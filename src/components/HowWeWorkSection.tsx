@@ -11,7 +11,8 @@ const PORT_R = 6;
 const PACKET_R = 5;
 const PACKET_DUR = 1.2;
 const DRAW_DUR = 0.5;
-const NODE_SIZE = 72; // px – icon node box size
+const PULSE_DUR = 1.6;
+const NODE_SIZE = 72;
 
 const steps = [
   {
@@ -36,12 +37,6 @@ const steps = [
       "We test with real data, handle edge cases, and I hand over full documentation: workflow diagram, scenario docs, and a Loom walkthrough so your team can manage it independently.",
   },
 ];
-
-/* ── Helpers ──────────────────────────────────────────────── */
-const isCompleted = (stepIdx: number, active: number | null) => {
-  if (active === null) return false;
-  return stepIdx < active;
-};
 
 /* ── Main Component ──────────────────────────────────────── */
 const HowWeWorkSection = () => {
@@ -113,24 +108,17 @@ const HowWeWorkSection = () => {
   };
 
   const segActive = (i: number): boolean => {
-    if (activeStep !== null) {
-      if (activeStep === 0) return i === 0;
-      if (activeStep === 1) return i <= 1;
-      return true;
-    }
+    if (activeStep !== null) return true;
     return hasDrawnIn;
   };
 
-  const isPortLit = (i: number): boolean => {
-    if (activeStep !== null) {
-      if (activeStep === 0) return i <= 1;
-      return true;
-    }
+  const isPortLit = (_i: number): boolean => {
+    if (activeStep !== null) return true;
     return hasDrawnIn;
   };
 
   const showPacket = activeStep !== null || hasDrawnIn;
-  const packetPathD = activeStep === 0 ? segPath(0) : fullPath();
+  const packetPathD = fullPath();
 
   return (
     <section id="process" className="py-24 relative overflow-hidden" ref={sectionRef}>
@@ -246,7 +234,7 @@ const HowWeWorkSection = () => {
 
               {/* Traveling packet */}
               {showPacket && packetPathD && (
-                <DataPacket path={packetPathD} color={LINE_COLOR} radius={PACKET_R} duration={activeStep === 0 ? PACKET_DUR : PACKET_DUR * 1.8} active={showPacket} />
+                <DataPacket path={packetPathD} color={LINE_COLOR} radius={PACKET_R} duration={PACKET_DUR * 1.8} active={showPacket} />
               )}
             </svg>
           )}
@@ -260,7 +248,6 @@ const HowWeWorkSection = () => {
             className="grid md:grid-cols-3 gap-8 md:gap-12 relative z-10"
           >
             {steps.map((step, index) => {
-              const completed = isCompleted(index, activeStep);
               const isActive = activeStep === index;
 
               return (
@@ -274,21 +261,12 @@ const HowWeWorkSection = () => {
                   {/* STEP label */}
                   <motion.div
                     className={`text-xs font-bold tracking-[0.2em] uppercase transition-colors duration-300 flex items-center gap-2 ${
-                      isActive ? "text-[#00ff9a]" : completed ? "text-[#00ff9a]/70" : "text-muted-foreground"
+                      isActive ? "text-[#00ff9a]" : "text-muted-foreground"
                     }`}
                     animate={isActive ? { scale: 1.05 } : { scale: 1 }}
                     transition={{ duration: 0.2 }}
                   >
                     STEP {step.number}
-                    {completed && (
-                      <motion.span
-                        initial={{ scale: 0 }}
-                        animate={{ scale: 1 }}
-                        className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#00ff9a]/20 text-[#00ff9a]"
-                      >
-                        <Check className="w-3 h-3" />
-                      </motion.span>
-                    )}
                   </motion.div>
 
                   {/* Icon node */}
@@ -297,29 +275,43 @@ const HowWeWorkSection = () => {
                       ref={(el) => { nodeRefs.current[index] = el as HTMLDivElement | null; }}
                       className={`relative flex items-center justify-center rounded-2xl border-2 transition-colors duration-300 cursor-default ${
                         isActive
-                          ? "bg-[hsl(150,15%,12%)] border-[#00ff9a]/50 shadow-[0_0_30px_hsl(150,100%,40%,0.15)]"
-                          : completed
-                          ? "bg-[hsl(150,10%,11%)] border-[#00ff9a]/30"
+                          ? "bg-[hsl(150,15%,12%)] border-[#00ff9a]/50"
                           : "bg-card border-border hover:border-muted-foreground/30"
                       }`}
                       style={{ width: NODE_SIZE, height: NODE_SIZE }}
-                      whileHover={{ scale: 1.08 }}
-                      transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                      animate={
+                        isActive
+                          ? {
+                              scale: [1, 1.05, 1],
+                              boxShadow: [
+                                "0 0 15px hsla(150,100%,40%,0.1)",
+                                "0 0 30px hsla(150,100%,40%,0.25)",
+                                "0 0 15px hsla(150,100%,40%,0.1)",
+                              ],
+                            }
+                          : { scale: 1, boxShadow: "0 0 0px hsla(150,100%,40%,0)" }
+                      }
+                      transition={
+                        isActive
+                          ? { duration: PULSE_DUR, repeat: Infinity, ease: "easeInOut" }
+                          : { duration: 0.3 }
+                      }
                     >
                       <step.icon
                         className={`w-8 h-8 transition-colors duration-300 ${
-                          isActive ? "text-[#00ff9a]" : completed ? "text-[#00ff9a]/70" : "text-muted-foreground"
+                          isActive ? "text-[#00ff9a]" : "text-muted-foreground"
                         }`}
                       />
                     </motion.div>
 
-                    {/* Completion checkmark badge */}
-                    {completed && (
+                    {/* Checkmark badge — shown on the HOVERED node only */}
+                    {isActive && (
                       <motion.div
                         initial={{ scale: 0, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
-                        transition={{ type: "spring", stiffness: 500, damping: 25, delay: 0.1 }}
-                        className="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-background border-2 border-[#00ff9a] flex items-center justify-center shadow-[0_0_12px_hsl(150,100%,50%,0.4)]"
+                        exit={{ scale: 0, opacity: 0 }}
+                        transition={{ type: "spring", stiffness: 500, damping: 25 }}
+                        className="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-background border-2 border-[#00ff9a] flex items-center justify-center shadow-[0_0_12px_hsla(150,100%,50%,0.4)]"
                       >
                         <Check className="w-3.5 h-3.5 text-[#00ff9a]" />
                       </motion.div>
@@ -330,7 +322,7 @@ const HowWeWorkSection = () => {
                   <div
                     className={`gradient-border-card relative p-6 rounded-xl bg-card/60 border backdrop-blur-sm text-center transition-all duration-300 w-full ${
                       isActive
-                        ? "border-[hsl(150,100%,40%,0.25)] shadow-[0_0_24px_hsl(150,100%,40%,0.08)]"
+                        ? "border-[hsla(150,100%,40%,0.25)] shadow-[0_0_24px_hsla(150,100%,40%,0.08)]"
                         : "border-border"
                     }`}
                   >

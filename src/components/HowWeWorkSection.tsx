@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { MessageSquare, Wrench, CheckCircle } from "lucide-react";
 
 const steps = [
@@ -46,6 +46,17 @@ const HowWeWorkSection = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [ports, setPorts] = useState<{ x: number; y: number }[]>([]);
+  const sectionInViewRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(sectionInViewRef, { once: true, amount: 0.3 });
+  const [hasAnimatedIn, setHasAnimatedIn] = useState(false);
+
+  // When section scrolls into view, auto-draw all connectors after a short delay
+  useEffect(() => {
+    if (inView && !hasAnimatedIn) {
+      const timer = setTimeout(() => setHasAnimatedIn(true), 400);
+      return () => clearTimeout(timer);
+    }
+  }, [inView, hasAnimatedIn]);
   const [svgSize, setSvgSize] = useState({ w: 0, h: 0 });
   const [isMd, setIsMd] = useState(false);
 
@@ -133,12 +144,23 @@ const HowWeWorkSection = () => {
       : activeStep === 0 && segIdx === 0;
   };
 
-  // Simpler logic: segments 0..activeStep-1 are active when activeStep >= 1
+  // Segments are active if hovered OR if the section has animated into view
   const getActiveSegments = (): boolean[] => {
-    if (activeStep === null) return [false, false];
-    if (activeStep === 0) return [false, false]; // hovering step 1 — no preceding segment
-    if (activeStep === 1) return [true, false];   // hovering step 2 — segment 1→2
-    return [true, true];                          // hovering step 3 — both segments
+    // If user is hovering, use hover logic
+    if (activeStep !== null) {
+      if (activeStep === 0) return [false, false];
+      if (activeStep === 1) return [true, false];
+      return [true, true];
+    }
+    // Otherwise, if scrolled into view, light up everything
+    if (hasAnimatedIn) return [true, true];
+    return [false, false];
+  };
+
+  // Ports are lit if hovered OR if scrolled into view
+  const isPortLit = (i: number) => {
+    if (activeStep !== null) return i <= activeStep && (activeStep > 0 || i === 0);
+    return hasAnimatedIn;
   };
 
   const activeSegments = getActiveSegments();
@@ -166,7 +188,7 @@ const HowWeWorkSection = () => {
 
         {/* Cards + SVG connector container */}
         <div
-          ref={containerRef}
+          ref={(el) => { containerRef.current = el; sectionInViewRef.current = el; }}
           className="relative max-w-5xl mx-auto"
           onMouseLeave={() => setActiveStep(null)}
         >
@@ -229,11 +251,7 @@ const HowWeWorkSection = () => {
 
               {/* Port dots on each card edge */}
               {ports.map((port, i) => {
-                // A port is "lit" if it's the start of an active segment or the end
-                const lit =
-                  activeStep !== null &&
-                  i <= activeStep &&
-                  (activeStep > 0 || i === 0);
+                const lit = isPortLit(i);
                 // Adjust port position: for the middle/end ports, use the left/top edge
                 let px = port.x;
                 let py = port.y;

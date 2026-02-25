@@ -134,6 +134,43 @@
   100% { transform: translate(10px, -10px) scale(1.02); }
 }
 
+/* Gradient hero blob animations */
+@keyframes blob-drift-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(60px, -40px) scale(1.08); }
+  50% { transform: translate(-30px, 50px) scale(0.95); }
+  75% { transform: translate(40px, 20px) scale(1.04); }
+}
+
+@keyframes blob-drift-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  30% { transform: translate(-50px, 30px) scale(1.06); }
+  60% { transform: translate(40px, -50px) scale(0.92); }
+  80% { transform: translate(-20px, -30px) scale(1.03); }
+}
+
+@keyframes blob-drift-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  20% { transform: translate(30px, 60px) scale(0.94); }
+  45% { transform: translate(-60px, -20px) scale(1.07); }
+  70% { transform: translate(50px, -40px) scale(0.97); }
+}
+
+@keyframes blob-drift-4 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  35% { transform: translate(-40px, -50px) scale(1.05); }
+  55% { transform: translate(50px, 30px) scale(0.93); }
+  85% { transform: translate(-30px, 40px) scale(1.02); }
+}
+
+@keyframes blob-drift-5 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  15% { transform: translate(50px, 40px) scale(1.03); }
+  40% { transform: translate(-40px, -30px) scale(1.08); }
+  65% { transform: translate(20px, -60px) scale(0.96); }
+  90% { transform: translate(-50px, 20px) scale(1.01); }
+}
+
 /* Hero text gradient - warm tones like n8n */
 .hero-text-gradient {
   background: linear-gradient(135deg, hsl(270 60% 75%), hsl(320 50% 55%));

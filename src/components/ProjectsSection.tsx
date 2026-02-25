@@ -230,7 +230,12 @@ const ProjectsSection = () => {
                           variants={expandContentVariants}
                         >
                           <CardContent className="pt-0 border-t border-[hsl(270,20%,25%,0.5)] mt-2">
-                            <motion.div variants={childVariants} className="mt-6 mb-6 rounded-lg overflow-hidden border border-[hsl(270,20%,25%,0.5)]">
+                            <motion.div
+                              initial={{ opacity: 0, y: -10, scale: 0.98 }}
+                              animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.3, ease: [0.0, 0.0, 0.2, 1], delay: 0.05 } }}
+                              exit={{ opacity: 0, y: -8, scale: 0.98, transition: { duration: 0.18 } }}
+                              className="mt-6 mb-6 rounded-lg overflow-hidden border border-[hsl(270,20%,25%,0.5)]"
+                            >
                               <img 
                                 src={project.workflowImage} 
                                 alt={`${project.title} workflow`}

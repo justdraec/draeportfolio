@@ -1,8 +1,40 @@
 import { motion } from "framer-motion";
 import TechStackLogos, { TechStackKey } from "@/components/TechStackLogos";
 
-const row1: TechStackKey[] = ["n8n", "make", "openai", "claude", "gemini", "voiceflow", "vapi", "retell", "elevenlabs", "pinecone", "airtable", "googlesheets", "googledocs", "outlook", "apify"];
-const row2: TechStackKey[] = ["apify", "outlook", "googledocs", "googlesheets", "airtable", "pinecone", "elevenlabs", "retell", "vapi", "voiceflow", "gemini", "claude", "openai", "make", "n8n"];
+const row1: TechStackKey[] = [
+  "n8n",
+  "make",
+  "openai",
+  "claude",
+  "gemini",
+  "voiceflow",
+  "vapi",
+  "retell",
+  "elevenlabs",
+  "pinecone",
+  "airtable",
+  "googlesheets",
+  "googledocs",
+  "outlook",
+  "apify",
+];
+const row2: TechStackKey[] = [
+  "apify",
+  "outlook",
+  "googledocs",
+  "googlesheets",
+  "airtable",
+  "pinecone",
+  "elevenlabs",
+  "retell",
+  "vapi",
+  "voiceflow",
+  "gemini",
+  "claude",
+  "openai",
+  "make",
+  "n8n",
+];
 
 const StackSection = () => {
   return (
@@ -18,10 +50,14 @@ const StackSection = () => {
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="text-center mb-16"
         >
-          <p className="text-[hsl(270,40%,65%)] font-medium mb-3 text-sm tracking-wide uppercase">Tools & Integrations</p>
+          <p className="text-[hsl(270,40%,65%)] font-medium mb-3 text-sm tracking-wide uppercase">
+            Tools & Integrations
+          </p>
           <h2 className="text-3xl md:text-5xl font-bold mb-4 text-[hsl(0,0%,88%)]">The Stack</h2>
           <p className="text-[hsl(0,0%,50%)] text-lg max-w-2xl mx-auto">
-            Built around <span className="text-foreground font-medium">n8n</span> and <span className="text-foreground font-medium">Make.com</span> as core orchestrators—integrated with the AI, voice, and data tools your business already uses.
+            Built around <span className="text-foreground font-medium">n8n</span> and{" "}
+            <span className="text-foreground font-medium">Make.com</span> as core orchestrators—integrated with the AI,
+            voice, and data tools your business already uses.
           </p>
         </motion.div>
 
@@ -46,23 +82,6 @@ const StackSection = () => {
               ))}
             </div>
           </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="max-w-3xl mx-auto text-center bg-[hsl(265,15%,12%,0.6)] rounded-2xl p-8 md:p-12 border border-[hsl(265,20%,25%,0.4)] backdrop-blur-sm"
-        >
-          <h3 className="text-2xl font-bold mb-4 text-[hsl(0,0%,88%)]">Why n8n & Make.com?</h3>
-          <p className="text-[hsl(0,0%,50%)] leading-relaxed">
-            Both platforms give SMBs enterprise-grade automation without enterprise complexity. n8n offers 
-            self-hosted flexibility and deep technical control for agentic workflows. Make.com delivers 
-            visual scenario building and rapid deployment for operations teams. I choose the right tool 
-            for each use case—and often combine both—so you get reliable, scalable systems with no vendor 
-            lock-in.
-          </p>
         </motion.div>
       </div>
     </section>

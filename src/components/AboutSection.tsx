@@ -26,34 +26,15 @@ const AboutSection = () => {
           <div className="prose prose-lg max-w-none text-center">
             <div className="space-y-6 text-muted-foreground">
               <p className="text-lg leading-relaxed">
-                I design and build{" "}
-                <span className="text-foreground font-medium">n8n + Make.com automation systems</span> that reduce
-                manual work, speed up response times, and keep operations from dropping tasks.
+                I design and build n8n + Make.com automation systems for SMBs that reduce labor, speed up response time,
+                and prevent work from falling through the cracks.
               </p>
 
               <p className="text-lg leading-relaxed">
-                I learned automation in the real world, replacing repetitive admin and social workflows with systems
-                that actually hold up in day-to-day operations. Today I build{" "}
-                <span className="text-foreground font-medium">multi-step automations and RAG-enabled AI agents</span>{" "}
-                that behave like a reliable operator in the background.
+                I learned automation in the real world, not in theory, by replacing repetitive tasks in day-to-day
+                operations. Now I build AI-assisted workflows and RAG agents that handle inbox triage, lead
+                qualification, and ongoing research automatically.
               </p>
-
-              <p className="text-lg leading-relaxed">Common builds for SMBs:</p>
-
-              <ul className="text-lg leading-relaxed text-left max-w-2xl mx-auto space-y-2 list-disc list-inside">
-                <li>
-                  <span className="text-foreground font-medium">Inbox triage + drafting</span> — classify, prioritize,
-                  route, and draft replies automatically
-                </li>
-                <li>
-                  <span className="text-foreground font-medium">Lead qualification</span> — capture, screen, and brief
-                  your sales team with clean handoffs
-                </li>
-                <li>
-                  <span className="text-foreground font-medium">Research + scraping pipelines</span> — surface
-                  pre-qualified targets and enrichment on a schedule
-                </li>
-              </ul>
 
               <p className="text-lg leading-relaxed mt-6">
                 <span className="text-foreground font-medium">

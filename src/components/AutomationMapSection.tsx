@@ -82,12 +82,8 @@ const AutomationMapSection = () => {
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="text-center mb-16"
         >
-          <p className="text-[hsl(270,40%,65%)] font-medium mb-3 text-sm tracking-wide uppercase">
-            Use Cases
-          </p>
-          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-[hsl(0,0%,88%)]">
-            What I Automate
-          </h2>
+          <p className="text-[hsl(270,40%,65%)] font-medium mb-3 text-sm tracking-wide uppercase">Use Cases</p>
+          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-[hsl(0,0%,88%)]">What I Automate</h2>
           <p className="text-[hsl(0,0%,50%)] text-lg max-w-2xl mx-auto">
             Common automation categories for SMBs—each built on n8n or Make.com and integrated with your existing tools.
           </p>
@@ -116,12 +112,19 @@ const AutomationMapSection = () => {
                 <div className="w-12 h-12 rounded-xl bg-accent flex items-center justify-center text-[hsl(270,40%,70%)] group-hover:text-[hsl(270,50%,80%)] group-hover:bg-[hsl(270,30%,22%)] transition-colors duration-300">
                   <cat.icon className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-semibold text-[hsl(0,0%,90%)] group-hover:text-[hsl(0,0%,98%)] transition-colors duration-300">{cat.title}</h3>
+                <h3 className="text-xl font-semibold text-[hsl(0,0%,90%)] group-hover:text-[hsl(0,0%,98%)] transition-colors duration-300">
+                  {cat.title}
+                </h3>
               </div>
               <ul className="relative space-y-3">
                 {cat.examples.map((example, i) => (
-                  <li key={i} className="text-sm text-[hsl(0,0%,50%)] group-hover:text-[hsl(0,0%,60%)] flex items-start gap-2 transition-colors duration-300">
-                    <span className="text-[hsl(270,40%,55%)] group-hover:text-[hsl(270,50%,65%)] mt-1 shrink-0 transition-colors duration-300">→</span>
+                  <li
+                    key={i}
+                    className="text-sm text-[hsl(0,0%,50%)] group-hover:text-[hsl(0,0%,60%)] flex items-start gap-2 transition-colors duration-300"
+                  >
+                    <span className="text-[hsl(270,40%,55%)] group-hover:text-[hsl(270,50%,65%)] mt-1 shrink-0 transition-colors duration-300">
+                      →
+                    </span>
                     {example}
                   </li>
                 ))}

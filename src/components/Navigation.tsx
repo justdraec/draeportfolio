@@ -4,7 +4,6 @@ import { Menu, X } from "lucide-react";
 const navLinks = [
   { label: "Case Studies", href: "#projects" },
   { label: "Stack", href: "#stack" },
-  { label: "What I Automate", href: "#automate" },
   { label: "About", href: "#about" },
   { label: "Process", href: "#process" },
   { label: "Contact", href: "#contact" },
@@ -33,9 +32,7 @@ const Navigation = () => {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-background/80 backdrop-blur-lg border-b border-border shadow-sm"
-          : "bg-transparent"
+        isScrolled ? "bg-background/80 backdrop-blur-lg border-b border-border shadow-sm" : "bg-transparent"
       }`}
     >
       <nav className="container mx-auto px-6 py-4 flex items-center justify-between">

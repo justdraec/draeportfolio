@@ -2,10 +2,10 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
+  { label: "Process", href: "#process" },
   { label: "Case Studies", href: "#projects" },
   { label: "Stack", href: "#stack" },
   { label: "About", href: "#about" },
-  { label: "Process", href: "#process" },
   { label: "Contact", href: "#contact" },
 ];
 

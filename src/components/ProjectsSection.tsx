@@ -228,7 +228,7 @@ const ProjectsSection = () => {
           <h2 className="text-3xl md:text-5xl font-bold mb-4 text-[hsl(0,0%,90%)]">Case Studies</h2>
           <p className="text-[hsl(0,0%,55%)] text-lg max-w-2xl mx-auto">
             I specialize in building and maintaining n8n & Make.com workflows for operations, lead generation, and
-            communication—purpose-built for small–medium businesses.
+            communication, built for small–medium businesses.
           </p>
         </motion.div>
 

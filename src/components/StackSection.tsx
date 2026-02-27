@@ -56,7 +56,7 @@ const StackSection = () => {
           <h2 className="text-3xl md:text-5xl font-bold mb-4 text-[hsl(0,0%,88%)]">The Stack</h2>
           <p className="text-[hsl(0,0%,50%)] text-lg max-w-2xl mx-auto">
             Built around <span className="text-foreground font-medium">n8n</span> and{" "}
-            <span className="text-foreground font-medium">Make.com</span> as core orchestrators—integrated with the AI,
+            <span className="text-foreground font-medium">Make.com</span> as core orchestrators integrated with the AI,
             voice, and data tools your business already uses.
           </p>
         </motion.div>

@@ -4,7 +4,7 @@ import AboutSection from "@/components/AboutSection";
 import ServicesSection from "@/components/ServicesSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import StackSection from "@/components/StackSection";
-import ExperienceSection from "@/components/ExperienceSection";
+
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import FloatingSquares from "@/components/FloatingSquares";
@@ -20,7 +20,6 @@ const Index = () => {
         <ServicesSection />
         <ProjectsSection />
         <StackSection />
-        <ExperienceSection />
         <ContactSection />
       </main>
       <Footer />

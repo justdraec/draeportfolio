@@ -35,7 +35,7 @@ const HeroSection = () => {
           className="absolute inset-0 flex items-center justify-center z-[1] pointer-events-none select-none px-[5%]"
         >
           <h1
-            className="font-display font-bold uppercase text-center leading-[0.9] tracking-[-2px] text-primary"
+            className="font-display font-bold uppercase text-center leading-[0.9] tracking-[-2px] text-primary opacity-20"
             style={{ fontSize: "clamp(48px, 12vw, 180px)" }}
           >
             BUILDING THE FUTURE OF WORK
@@ -53,7 +53,7 @@ const HeroSection = () => {
             src={draePhoto}
             alt="Drae Cabatit — AI Automation Specialist"
             className="h-[400px] md:h-[500px] lg:h-[600px] w-auto object-contain"
-            style={{ mixBlendMode: "multiply" }}
+            style={{ mixBlendMode: "multiply", filter: "contrast(1.1) brightness(1.05)" }}
             loading="eager"
           />
         </motion.div>

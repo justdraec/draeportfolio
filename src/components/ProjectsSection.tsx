@@ -91,6 +91,26 @@ const projects: Project[] = [
     ],
     result: "Complete document processing pipeline that runs entirely on local hardware with zero data exposure.",
   },
+  {
+    id: "website-scraper",
+    tag: "Lead Gen · Data",
+    title: "Business Website Scraper & Lead Engine",
+    impact: "Manual prospecting → automated lead lists with enriched data",
+    tools: ["n8n"],
+    emoji: "🕷️",
+    gradientBg: "linear-gradient(135deg, #1A2A1A, #2A3A2A)",
+    workflowImage: workflowMarketScraper,
+    techStack: ["n8n", "apify", "openai", "googlesheets"],
+    techPills: ["n8n", "Apify", "OpenAI", "Sheets"],
+    challenge: "Building targeted prospect lists from business websites required hours of manual research and data entry.",
+    solution: [
+      "Automated Web Scraping — n8n triggers Apify actors to crawl target business directories and websites.",
+      "Data Extraction & Enrichment — Key business info (name, email, industry, size) is extracted and normalized.",
+      "AI-Powered Qualification — OpenAI scores each lead based on ideal customer profile criteria.",
+      "Pipeline Delivery — Qualified leads are pushed to Google Sheets with full context for the sales team.",
+    ],
+    result: "Replaced hours of manual prospecting with an automated pipeline delivering enriched, qualified leads daily.",
+  },
 ];
 
 const toolFilters: { value: FilterType; label: string }[] = [
@@ -164,7 +184,7 @@ const ProjectsSection = () => {
         {/* Cards Grid */}
         <motion.div
           key={toolFilter}
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid md:grid-cols-2 lg:grid-cols-2 gap-6"
           variants={stagger}
           initial="hidden"
           animate="visible"

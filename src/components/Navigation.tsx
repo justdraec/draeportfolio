@@ -2,10 +2,10 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "Process", href: "#process" },
-  { label: "Case Studies", href: "#projects" },
-  { label: "Stack", href: "#stack" },
   { label: "About", href: "#about" },
+  { label: "Services", href: "#services" },
+  { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -14,52 +14,59 @@ const Navigation = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
     setIsMobileMenuOpen(false);
   };
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-background/80 backdrop-blur-lg border-b border-border shadow-sm" : "bg-transparent"
+        isScrolled
+          ? "bg-[hsl(var(--bg)/0.92)] backdrop-blur-[20px] border-b border-[hsl(var(--border))]"
+          : "bg-transparent"
       }`}
     >
       <nav className="container mx-auto px-6 py-4 flex items-center justify-between">
-        <div className="flex flex-col">
+        <div className="flex items-center gap-10">
           <a
             href="#"
-            className="text-2xl font-bold tracking-tight hover:text-primary transition-colors"
+            className="font-display text-[28px] tracking-[3px] leading-none"
             onClick={(e) => {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
           >
-            Drae.C
+            <span className="text-foreground">DR</span>
+            <span className="text-primary">A</span>
+            <span className="text-foreground">E</span>
           </a>
-          <span className="text-[10px] text-muted-foreground tracking-wide">AI Automation · n8n & Make.com</span>
+
+          <div className="hidden md:flex items-center gap-8">
+            {navLinks.map((link) => (
+              <button
+                key={link.label}
+                onClick={() => scrollToSection(link.href)}
+                className="link-underline text-muted-foreground hover:text-foreground transition-colors font-medium text-sm tracking-[0.5px]"
+              >
+                {link.label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <button
-              key={link.label}
-              onClick={() => scrollToSection(link.href)}
-              className="text-muted-foreground hover:text-foreground transition-colors font-medium text-sm"
-            >
-              {link.label}
-            </button>
-          ))}
+        <div className="hidden md:block">
+          <button
+            onClick={() => scrollToSection("#contact")}
+            className="bg-primary text-primary-foreground px-6 py-2.5 rounded-lg text-[13px] font-semibold uppercase tracking-[1px] hover:bg-[hsl(var(--orange-hover))] hover:-translate-y-0.5 hover:shadow-[0_8px_24px_hsl(var(--primary)/0.3)] transition-all duration-300"
+          >
+            Let's Talk
+          </button>
         </div>
 
         <button
@@ -83,6 +90,12 @@ const Navigation = () => {
                 {link.label}
               </button>
             ))}
+            <button
+              onClick={() => scrollToSection("#contact")}
+              className="bg-primary text-primary-foreground px-6 py-2.5 rounded-lg text-[13px] font-semibold uppercase tracking-[1px] w-full mt-2"
+            >
+              Let's Talk
+            </button>
           </div>
         </div>
       )}

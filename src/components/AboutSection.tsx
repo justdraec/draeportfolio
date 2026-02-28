@@ -1,52 +1,80 @@
 import { motion } from "framer-motion";
+import SectionLabel from "./SectionLabel";
+import { Zap, Bot, Link2, BarChart3 } from "lucide-react";
 
-const AboutSection = () => {
-  return (
-    <section id="about" className="py-24 relative overflow-hidden">
-      <div className="absolute inset-0 bg-[hsl(270,20%,8%)]" />
-      <div className="absolute top-1/3 right-1/4 w-[500px] h-[500px] rounded-full bg-[hsl(270,60%,20%,0.1)] blur-[120px]" />
+const cards = [
+  { icon: Zap, title: "Workflow Design", desc: "Multi-step automations with logic, error handling, and real data." },
+  { icon: Bot, title: "AI Integration", desc: "OpenAI, Gemini, Claude — plugged into workflows that actually do things." },
+  { icon: Link2, title: "System Wiring", desc: "Connecting tools and APIs so everything talks to each other." },
+  { icon: BarChart3, title: "RAG Systems", desc: "Vector search + AI for smarter document processing." },
+];
 
-      <div className="container mx-auto px-6 relative z-10">
+const stagger = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.08 } },
+};
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
+};
+
+const AboutSection = () => (
+  <section id="about" className="py-24 relative overflow-hidden">
+    <div className="container mx-auto px-6 relative z-10">
+      <div className="grid lg:grid-cols-2 gap-16 items-start">
+        {/* Left — Text */}
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.55, ease: "easeOut" }}
-          className="max-w-4xl mx-auto"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={stagger}
         >
-          {/* Section Header */}
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">About Me</h2>
-            <p className="text-xl text-[hsl(270,30%,70%)] font-medium">
-              I build n8n + Make.com automation systems for SMBs.
+          <motion.div variants={fadeUp}>
+            <SectionLabel label="About Me" />
+          </motion.div>
+          <motion.h2
+            variants={fadeUp}
+            className="font-heading font-bold uppercase text-3xl md:text-4xl leading-[1.1] tracking-[-0.5px] mb-6"
+          >
+            From HR grad<br />
+            to building AI<br />
+            <span className="text-primary">workflows.</span>
+          </motion.h2>
+          <motion.div variants={fadeUp} className="space-y-4 text-[15px] text-muted-foreground leading-[1.7] max-w-[480px]">
+            <p>
+              I studied Human Resource Management, worked in social media — then discovered I could build systems that do in seconds what used to take people hours. That shift changed everything for me.
             </p>
-          </div>
+            <p>
+              Now I spend my days wiring up n8n workflows, connecting AI APIs, and building automation that actually runs in production. Not theory — working systems.
+            </p>
+          </motion.div>
+        </motion.div>
 
-          {/* Story */}
-          <div className="prose prose-lg max-w-none text-center">
-            <div className="space-y-6 text-muted-foreground">
-              <p className="text-lg leading-relaxed">
-                I design and build n8n + Make.com automation systems for SMBs that reduce labor, speed up response time,
-                and prevent work from falling through the cracks.
-              </p>
-
-              <p className="text-lg leading-relaxed">
-                I learned automation in the real world, not in theory, by replacing repetitive tasks in day-to-day
-                operations. Now I build AI-assisted workflows and RAG agents that handle inbox triage, lead
-                qualification, and ongoing research automatically.
-              </p>
-
-              <p className="text-lg leading-relaxed mt-6">
-                <span className="text-foreground font-medium">
-                  If you want automation that actually sticks, I build it like it’s part of your team.
-                </span>
-              </p>
-            </div>
-          </div>
+        {/* Right — 2x2 Grid */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={stagger}
+          className="grid grid-cols-2 gap-4"
+        >
+          {cards.map((card) => (
+            <motion.div
+              key={card.title}
+              variants={fadeUp}
+              className="card-hover card-accent-border bg-card rounded-2xl p-7 border border-[hsl(var(--foreground)/0.04)] shadow-[0_4px_20px_rgba(0,0,0,0.04)]"
+            >
+              <div className="w-12 h-12 rounded-xl bg-[hsl(var(--primary)/0.08)] flex items-center justify-center mb-4">
+                <card.icon className="w-5 h-5 text-primary" />
+              </div>
+              <h3 className="font-heading text-[17px] font-semibold uppercase mb-2">{card.title}</h3>
+              <p className="text-[13px] text-muted-foreground leading-relaxed">{card.desc}</p>
+            </motion.div>
+          ))}
         </motion.div>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default AboutSection;

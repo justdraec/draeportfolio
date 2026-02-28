@@ -15,7 +15,9 @@ export default {
     extend: {
       fontFamily: {
         sans: ["Space Grotesk", "system-ui", "sans-serif"],
-        display: ["Space Grotesk", "system-ui", "sans-serif"],
+        display: ["Bebas Neue", "system-ui", "sans-serif"],
+        heading: ["Oswald", "system-ui", "sans-serif"],
+        body: ["Space Grotesk", "system-ui", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -61,6 +63,13 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        orange: {
+          DEFAULT: "hsl(var(--orange))",
+          hover: "hsl(var(--orange-hover))",
+          light: "hsl(var(--orange-light))",
+          bg: "hsl(var(--orange-bg) / 0.06)",
+        },
+        dark: "hsl(var(--dark))",
       },
       borderRadius: {
         lg: "var(--radius)",

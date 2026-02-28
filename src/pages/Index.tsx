@@ -1,23 +1,26 @@
 import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
+import AboutSection from "@/components/AboutSection";
+import ServicesSection from "@/components/ServicesSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import StackSection from "@/components/StackSection";
-import AutomationMapSection from "@/components/AutomationMapSection";
-import AboutSection from "@/components/AboutSection";
-import HowWeWorkSection from "@/components/HowWeWorkSection";
+import ExperienceSection from "@/components/ExperienceSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import FloatingSquares from "@/components/FloatingSquares";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background dot-pattern">
+    <div className="min-h-screen bg-background arc-pattern relative">
+      <FloatingSquares />
       <Navigation />
       <main>
         <HeroSection />
-        <HowWeWorkSection />
+        <AboutSection />
+        <ServicesSection />
         <ProjectsSection />
         <StackSection />
-        <AboutSection />
+        <ExperienceSection />
         <ContactSection />
       </main>
       <Footer />

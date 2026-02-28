@@ -1,120 +1,65 @@
 import { motion } from "framer-motion";
+import SectionLabel from "./SectionLabel";
 import TechStackLogos, { TechStackKey } from "@/components/TechStackLogos";
 
 const row1: TechStackKey[] = [
-  "n8n",
-  "make",
-  "openai",
-  "claude",
-  "gemini",
-  "voiceflow",
-  "vapi",
-  "retell",
-  "elevenlabs",
-  "pinecone",
-  "airtable",
-  "googlesheets",
-  "googledocs",
-  "outlook",
-  "apify",
+  "n8n", "make", "openai", "gemini", "claude", "vapi", "pinecone", "apify",
+  "googlesheets", "voiceflow", "retell", "elevenlabs",
 ];
-const row2: TechStackKey[] = [
-  "apify",
-  "outlook",
-  "googledocs",
-  "googlesheets",
-  "airtable",
-  "pinecone",
-  "elevenlabs",
-  "retell",
-  "vapi",
-  "voiceflow",
-  "gemini",
-  "claude",
-  "openai",
-  "make",
-  "n8n",
-];
-
-const StackSection = () => {
-  return (
-    <section id="stack" className="py-24 relative overflow-hidden">
-      <div className="absolute inset-0 bg-[hsl(260,25%,7%)]" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] rounded-full bg-[hsl(265,60%,25%,0.12)] blur-[120px]" />
-
-      <div className="container mx-auto px-6 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="text-center mb-16"
-        >
-          <p className="text-[hsl(270,40%,65%)] font-medium mb-3 text-sm tracking-wide uppercase">
-            Tools & Integrations
-          </p>
-          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-[hsl(0,0%,88%)]">The Stack</h2>
-          <p className="text-[hsl(0,0%,50%)] text-lg max-w-2xl mx-auto">
-            Built around <span className="text-foreground font-medium">n8n</span> and{" "}
-            <span className="text-foreground font-medium">Make.com</span> as core orchestrators integrated with the AI,
-            voice, and data tools your business already uses.
-          </p>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-          className="space-y-6 mb-16"
-        >
-          <div className="marquee-container">
-            <div className="marquee-track marquee-left">
-              {[...row1, ...row1].map((tech, i) => (
-                <LogoTile key={`r1-${i}`} tech={tech} />
-              ))}
-            </div>
-          </div>
-          <div className="marquee-container">
-            <div className="marquee-track marquee-right">
-              {[...row2, ...row2].map((tech, i) => (
-                <LogoTile key={`r2-${i}`} tech={tech} />
-              ))}
-            </div>
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  );
-};
 
 const logoNames: Record<TechStackKey, string> = {
-  n8n: "n8n",
-  make: "Make",
-  openai: "OpenAI",
-  claude: "Claude",
-  gemini: "Gemini",
-  voiceflow: "Voiceflow",
-  vapi: "Vapi",
-  retell: "Retell",
-  elevenlabs: "ElevenLabs",
-  pinecone: "Pinecone",
-  airtable: "Airtable",
-  googlesheets: "Sheets",
-  googledocs: "Docs",
-  outlook: "Outlook",
-  apify: "Apify",
+  n8n: "n8n", make: "Make.com", openai: "OpenAI", claude: "Claude", gemini: "Gemini",
+  voiceflow: "Voiceflow", vapi: "VAPI", retell: "Retell", elevenlabs: "ElevenLabs",
+  pinecone: "Pinecone", airtable: "Airtable", googlesheets: "Sheets",
+  googledocs: "Docs", outlook: "Outlook", apify: "Apify",
 };
 
-const LogoTile = ({ tech }: { tech: TechStackKey }) => {
-  return (
-    <div className="flex-shrink-0 w-24 flex flex-col items-center gap-2">
-      <div className="gradient-border-card w-20 h-20 rounded-2xl bg-[hsl(0,0%,95%)] flex items-center justify-center shadow-md hover:scale-105 transition-transform duration-200">
-        <TechStackLogos techs={[tech]} size="md" tileMode />
-      </div>
-      <span className="text-[hsl(0,0%,50%)] text-xs truncate w-full text-center">{logoNames[tech]}</span>
-    </div>
-  );
+const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.08 } } };
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
 };
+
+const StackSection = () => (
+  <section id="stack" className="py-24 relative overflow-hidden">
+    <div className="container mx-auto px-6 relative z-10">
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.3 }}
+        variants={stagger}
+        className="text-center mb-16"
+      >
+        <motion.div variants={fadeUp} className="flex justify-center">
+          <SectionLabel label="Stack" centered />
+        </motion.div>
+        <motion.h2 variants={fadeUp} className="font-heading font-bold uppercase text-3xl md:text-5xl leading-[1.05] tracking-[-1px]">
+          Tools I<br /><span className="text-primary">Use</span>
+        </motion.h2>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.6, delay: 0.1 }}
+      >
+        <div className="marquee-container">
+          <div className="marquee-track marquee-left">
+            {[...row1, ...row1].map((tech, i) => (
+              <div
+                key={`r1-${i}`}
+                className="flex-shrink-0 flex items-center gap-3 px-7 py-4 bg-card border border-[hsl(var(--foreground)/0.04)] rounded-xl hover:border-primary hover:bg-[hsl(var(--primary)/0.04)] transition-all duration-300"
+              >
+                <TechStackLogos techs={[tech]} size="sm" tileMode />
+                <span className="text-sm font-medium text-foreground whitespace-nowrap">{logoNames[tech]}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  </section>
+);
 
 export default StackSection;

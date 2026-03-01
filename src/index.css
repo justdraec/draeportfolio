@@ -171,9 +171,13 @@
 
 /* Sparkle star */
 .sparkle-star {
-  color: hsl(var(--primary));
+  color: hsl(var(--foreground));
   display: inline-block;
   animation: sparkle-pulse 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgba(251,251,249,0.30));
+}
+[data-theme="light"] .sparkle-star {
+  filter: drop-shadow(0 0 6px rgba(18,18,18,0.30));
 }
 @keyframes sparkle-pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
@@ -267,4 +271,80 @@
   background: hsl(224 71% 12%);
   border-color: hsl(224 71% 12%);
   color: hsl(0 0% 100%);
+}
+
+/* Step label light mode */
+[data-theme="light"] .step-label {
+  color: hsl(0 0% 7%);
+}
+[data-theme="light"] .step-label-active {
+  color: hsl(0 0% 7%);
+  text-shadow: 0 0 8px rgba(18,18,18,0.35);
+}
+
+/* ── Project cards ── */
+.project-card {
+  background: radial-gradient(ellipse at 30% 70%, #1c1c1c 0%, #0d0d0d 100%);
+  border: 1.5px solid hsl(var(--primary));
+}
+.project-card:hover {
+  background: hsl(var(--primary));
+  border-color: #121212;
+}
+.project-card:hover svg {
+  fill: #121212;
+  stroke: #121212;
+}
+.project-card-overlay {
+  background: #d4f53c;
+}
+.project-card:hover .project-card-overlay {
+  opacity: 0 !important;
+}
+.project-card-label {
+  background: hsl(var(--primary));
+  color: #0a0a0a;
+}
+.project-card:hover .project-card-label {
+  background: #121212;
+  color: hsl(var(--primary));
+}
+.project-card-label-title {
+  color: inherit;
+}
+.project-card-label-stack {
+  color: rgba(0,0,0,0.5);
+}
+.project-card:hover .project-card-label-stack {
+  color: hsl(var(--primary));
+  opacity: 0.7;
+}
+
+/* Light mode project cards — override dark mode inversions */
+[data-theme="light"] .project-card {
+  border-color: hsl(var(--border));
+}
+[data-theme="light"] .project-card:hover {
+  background: radial-gradient(ellipse at 30% 70%, #1c1c1c 0%, #0d0d0d 100%);
+  border-color: hsl(var(--border));
+  box-shadow: 0 0 0 2px hsl(215 16% 47%), 0 0 32px rgba(100,116,139,0.15);
+}
+[data-theme="light"] .project-card:hover svg {
+  fill: white;
+  stroke: white;
+}
+[data-theme="light"] .project-card:hover .project-card-overlay {
+  opacity: 0.13 !important;
+  background: #64748B;
+}
+[data-theme="light"] .project-card-label {
+  background: #d4f53c;
+  color: #0a0a0a;
+}
+[data-theme="light"] .project-card:hover .project-card-label {
+  background: #d4f53c;
+  color: #0a0a0a;
+}
+[data-theme="light"] .project-card:hover .project-card-label-stack {
+  color: rgba(0,0,0,0.5);
 }

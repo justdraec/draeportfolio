@@ -17,7 +17,7 @@ const FloatingSquares = () => (
     {sparkles.map((sp, i) => (
       <div
         key={i}
-        className="fixed text-primary pointer-events-none z-[1] hidden lg:block sparkle-star"
+        className="fixed text-foreground pointer-events-none z-[1] hidden lg:block sparkle-star"
         style={{
           top: sp.top,
           left: sp.left,

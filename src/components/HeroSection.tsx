@@ -3,7 +3,7 @@ import { useRef, useEffect } from "react";
 import draePhoto from "@/assets/drae-about.png";
 
 const StarSVG = () => (
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" className="text-primary">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" className="text-foreground">
     <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
   </svg>
 );

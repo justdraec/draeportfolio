@@ -70,14 +70,14 @@ const ContactSection = () => {
             </motion.p>
             <motion.div variants={fadeUp} className="space-y-3">
               <p className="text-muted-foreground text-sm">Manila, Philippines</p>
-              <a href="mailto:draecabatit@gmail.com" className="contact-link block text-primary text-sm font-medium hover:underline">
+              <a href="mailto:draecabatit@gmail.com" className="block text-primary text-sm font-medium hover:underline">
                 draecabatit@gmail.com
               </a>
               <a
                 href="https://www.linkedin.com/in/audrey-james-cabatit-252453240/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="contact-link block text-primary text-sm font-medium hover:underline"
+                className="block text-primary text-sm font-medium hover:underline"
               >
                 linkedin.com/in/drae
               </a>
@@ -99,7 +99,7 @@ const ContactSection = () => {
                 placeholder="Your Name"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="contact-input w-full bg-background border border-border rounded-lg px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-colors duration-300"
+                className="w-full bg-background border border-border rounded-lg px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-colors duration-300"
                 required
               />
               <input
@@ -107,7 +107,7 @@ const ContactSection = () => {
                 placeholder="Email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="contact-input w-full bg-background border border-border rounded-lg px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-colors duration-300"
+                className="w-full bg-background border border-border rounded-lg px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-colors duration-300"
                 required
               />
             </motion.div>
@@ -116,7 +116,7 @@ const ContactSection = () => {
                 placeholder="Message..."
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                className="contact-input w-full min-h-[140px] bg-background border border-border rounded-lg px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-colors duration-300 resize-y"
+                className="w-full min-h-[140px] bg-background border border-border rounded-lg px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-colors duration-300 resize-y"
                 required
               />
             </motion.div>
@@ -126,7 +126,7 @@ const ContactSection = () => {
                 disabled={submitting}
                 whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.97 }}
-                className="contact-send-btn w-full bg-primary text-primary-foreground py-4 rounded-lg text-sm font-semibold uppercase tracking-[2px] hover:bg-[hsl(var(--neon-hover))] hover:shadow-[0_12px_32px_hsl(var(--primary)/0.35)] transition-all duration-300 disabled:opacity-50"
+                className="w-full bg-primary text-primary-foreground py-4 rounded-lg text-sm font-semibold uppercase tracking-[2px] hover:bg-[hsl(var(--neon-hover))] hover:shadow-[0_12px_32px_hsl(var(--primary)/0.35)] transition-all duration-300 disabled:opacity-50"
               >
                 {submitting ? "Sending..." : "Send"}
               </motion.button>

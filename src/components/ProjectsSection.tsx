@@ -145,8 +145,9 @@ const ProjectCard = ({
   return (
     <motion.div variants={fadeUp} whileHover={{ y: -6, scale: 1.01 }} transition={{ type: "spring", stiffness: 300, damping: 20 }}>
       <div
-        className="project-card-hover group relative cursor-pointer rounded-2xl overflow-hidden border border-border hover:shadow-[0_0_0_2px_#d4f53c,0_0_32px_rgba(212,245,60,0.15)] transition-all duration-300"
+        className="group relative cursor-pointer rounded-2xl overflow-hidden border border-border hover:shadow-[0_0_0_2px_#d4f53c,0_0_32px_rgba(212,245,60,0.15)] transition-shadow duration-300"
         style={{
+          background: "radial-gradient(ellipse at 30% 70%, #1c1c1c 0%, #0d0d0d 100%)",
           aspectRatio: "16/10",
         }}
         onClick={onClick}
@@ -181,7 +182,7 @@ const ProjectCard = ({
 
         {/* Slide-up label — z:30 */}
         <div
-          className="absolute pointer-events-none project-label-slide project-label-badge"
+          className="absolute pointer-events-none project-label-slide"
           style={{
             bottom: 20,
             left: 20,
@@ -193,7 +194,7 @@ const ProjectCard = ({
           }}
         >
           <span style={{ fontWeight: 700, fontSize: 14, lineHeight: 1.2, display: "block" }}>{project.title}</span>
-          <span className="pill-stack" style={{ fontSize: 10, fontWeight: 500, color: "rgba(0,0,0,0.5)", textTransform: "uppercase", letterSpacing: "0.07em", marginTop: 4, display: "block" }}>
+          <span style={{ fontSize: 10, fontWeight: 500, color: "rgba(0,0,0,0.5)", textTransform: "uppercase", letterSpacing: "0.07em", marginTop: 4, display: "block" }}>
             {project.techPills.join(" · ")}
           </span>
         </div>

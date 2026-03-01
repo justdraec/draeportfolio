@@ -22,7 +22,7 @@ const ThemeToggle = () => {
       onClick={toggle}
       aria-label="Toggle theme"
       className="relative w-[48px] h-[26px] rounded-full transition-colors duration-300 flex-shrink-0"
-      style={{ background: isDark ? "hsl(var(--border))" : "#121212" }}
+      style={{ background: isDark ? "hsl(var(--border))" : "hsl(var(--primary))" }}
     >
       <div
         className="absolute top-[3px] w-[20px] h-[20px] rounded-full transition-all duration-300"

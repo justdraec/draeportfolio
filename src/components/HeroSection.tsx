@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 import draePhoto from "@/assets/drae-about.png";
 
 const StarSVG = () => (
@@ -9,19 +9,54 @@ const StarSVG = () => (
 );
 
 const spring = { type: "spring" as const, stiffness: 80, damping: 20 };
-const springFast = { type: "spring" as const, stiffness: 120, damping: 18 };
 
 const HeroSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
+  const imgRef = useRef<HTMLDivElement>(null);
+
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
   });
 
-  // Parallax: photo moves slower than text
   const photoY = useTransform(scrollYProgress, [0, 1], [0, 80]);
   const textY = useTransform(scrollYProgress, [0, 1], [0, 150]);
   const opacityFade = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
+
+  // Mouse-follow on image
+  useEffect(() => {
+    const isTouch = window.matchMedia("(pointer: coarse)").matches;
+    if (isTouch) return;
+
+    const section = sectionRef.current;
+    const img = imgRef.current;
+    if (!section || !img) return;
+
+    let curX = 0, curY = 0, tgtX = 0, tgtY = 0;
+
+    const onMove = (e: MouseEvent) => {
+      const r = section.getBoundingClientRect();
+      tgtX = e.clientX - r.left - r.width / 2;
+      tgtY = e.clientY - r.top - r.height / 2;
+    };
+    section.addEventListener("mousemove", onMove);
+
+    let raf: number;
+    const tick = () => {
+      curX += (tgtX - curX) * 0.07;
+      curY += (tgtY - curY) * 0.07;
+      if (img) {
+        img.style.transform = `translateX(${curX * 0.025}px) translateY(${curY * 0.025}px)`;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+
+    return () => {
+      section.removeEventListener("mousemove", onMove);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
 
   const scrollTo = (id: string) => {
     document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
@@ -29,7 +64,7 @@ const HeroSection = () => {
 
   return (
     <section ref={sectionRef} className="relative min-h-screen flex flex-col items-center justify-center pt-[100px] pb-20 overflow-hidden">
-      {/* Small tagline above title */}
+      {/* Tagline */}
       <motion.p
         initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
         animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -37,12 +72,12 @@ const HeroSection = () => {
         style={{ opacity: opacityFade }}
         className="text-muted-foreground text-xs md:text-sm uppercase tracking-[3px] mb-8 z-[4]"
       >
-        Building Agentic AI Since — Y:2024
+        Building Agentic AI Since — Y:2025
       </motion.p>
 
-      {/* Layered hero container */}
+      {/* Layered hero */}
       <div className="relative w-full flex flex-col items-center">
-        {/* Giant background text (z-1) — parallax scroll */}
+        {/* Giant background text */}
         <motion.div
           initial={{ opacity: 0, scale: 0.85, filter: "blur(20px)" }}
           animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
@@ -52,13 +87,13 @@ const HeroSection = () => {
         >
           <h1
             className="font-display font-bold uppercase text-center leading-[0.85] tracking-[-2px] text-primary"
-            style={{ fontSize: "clamp(60px, 14vw, 200px)" }}
+            style={{ fontSize: "clamp(96px, 18vw, 200px)" }}
           >
-            BUILDING<br />THE FUTURE
+            DRAE<br />CABATIT
           </h1>
         </motion.div>
 
-        {/* Photo cutout (z-2) — slides up with parallax */}
+        {/* Photo cutout with mouse-follow wrapper */}
         <motion.div
           initial={{ opacity: 0, y: 60, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -66,7 +101,7 @@ const HeroSection = () => {
           style={{ y: photoY }}
           className="relative z-[2] flex justify-center"
         >
-          <div className="relative">
+          <div ref={imgRef} className="relative">
             <img
               src={draePhoto}
               alt="Drae Cabatit — AI Automation Specialist"
@@ -81,17 +116,17 @@ const HeroSection = () => {
         </motion.div>
       </div>
 
-      {/* Sparkle star — pops in with rotation */}
+      {/* Sparkle star */}
       <motion.div
         initial={{ opacity: 0, scale: 0, rotate: -90 }}
         animate={{ opacity: 1, scale: 1, rotate: 0 }}
-        transition={{ ...springFast, delay: 0.9 }}
+        transition={{ type: "spring", stiffness: 120, damping: 18, delay: 0.9 }}
         className="relative z-[3] mt-6 sparkle-star"
       >
         <StarSVG />
       </motion.div>
 
-      {/* Content below photo (z-3) — staggered fade-up */}
+      {/* Content below photo */}
       <motion.div
         initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
         animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -110,7 +145,7 @@ const HeroSection = () => {
         >
           <button
             onClick={() => scrollTo("#projects")}
-            className="bg-primary text-primary-foreground px-9 py-3.5 rounded-full text-sm font-semibold uppercase tracking-[1px] hover:bg-[hsl(var(--neon-hover))] hover:-translate-y-1 hover:shadow-[0_12px_32px_hsl(var(--primary)/0.35)] active:scale-95 transition-all duration-300"
+            className="bg-primary text-primary-foreground px-9 py-3.5 rounded-full text-sm font-semibold uppercase tracking-[1px] hover:brightness-90 hover:-translate-y-1 hover:shadow-[0_12px_32px_hsl(var(--primary)/0.35)] active:scale-95 transition-all duration-300"
           >
             See My Work
           </button>
@@ -123,7 +158,7 @@ const HeroSection = () => {
         </motion.div>
       </motion.div>
 
-      {/* Scroll indicator — bouncing */}
+      {/* Scroll indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1, y: [0, 8, 0] }}

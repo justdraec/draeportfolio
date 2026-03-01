@@ -1,24 +1,22 @@
 import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
-import AboutSection from "@/components/AboutSection";
 import ServicesSection from "@/components/ServicesSection";
 import ProjectsSection from "@/components/ProjectsSection";
-import StackSection from "@/components/StackSection";
+import AboutSection from "@/components/AboutSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
-import FloatingSquares from "@/components/FloatingSquares";
+import CustomCursor from "@/components/CustomCursor";
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background relative">
-      <FloatingSquares />
+      <CustomCursor />
       <Navigation />
       <main>
         <HeroSection />
-        <AboutSection />
         <ServicesSection />
         <ProjectsSection />
-        <StackSection />
+        <AboutSection />
         <ContactSection />
       </main>
       <Footer />

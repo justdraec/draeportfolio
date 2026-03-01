@@ -1,9 +1,8 @@
-import { useState } from "react";
+import { useState, useRef, useCallback } from "react";
 import { ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import TechStackLogos, { TechStackKey } from "@/components/TechStackLogos";
 import SectionLabel from "./SectionLabel";
 import workflowInboxManager from "@/assets/workflow-inbox-manager.png";
 import workflowVoiceAgent from "@/assets/workflow-voice-agent.png";
@@ -19,13 +18,12 @@ interface Project {
   impact: string;
   tools: FilterType[];
   badge?: string;
-  emoji: string;
+  iconType: "funnel" | "mic" | "stack" | "sync";
   gradientBg: string;
   challenge: string;
   solution: string[];
   result: string;
   workflowImage: string;
-  techStack: TechStackKey[];
   techPills: string[];
 }
 
@@ -37,10 +35,9 @@ const projects: Project[] = [
     impact: "Hours of daily research → fully automated pipeline",
     tools: ["n8n"],
     badge: "Featured",
-    emoji: "🔍",
-    gradientBg: "linear-gradient(135deg, hsl(0 0% 8%), hsl(0 0% 12%))",
+    iconType: "funnel",
+    gradientBg: "radial-gradient(ellipse at 30% 70%, #1c1c1c 0%, #0d0d0d 100%)",
     workflowImage: workflowOpportunitySurfacer,
-    techStack: ["n8n", "apify", "openai", "googlesheets"],
     techPills: ["n8n", "Apify", "Pinecone", "OpenAI", "Sheets"],
     challenge: "Finding job posts that match a client's target title and salary range is a tedious manual process.",
     solution: [
@@ -58,10 +55,9 @@ const projects: Project[] = [
     impact: "Eliminated the follow-up gap · 100% qualified pipeline",
     tools: ["make"],
     badge: "Live",
-    emoji: "📞",
-    gradientBg: "linear-gradient(135deg, hsl(0 0% 8%), hsl(0 0% 14%))",
+    iconType: "mic",
+    gradientBg: "radial-gradient(ellipse at 30% 70%, #1c1c1c 0%, #0d0d0d 100%)",
     workflowImage: workflowVoiceAgent,
-    techStack: ["make", "vapi", "openai", "googlesheets", "apify"],
     techPills: ["n8n", "Gemini", "VAPI", "Sheets"],
     challenge: "A service-based agency was losing speed-to-lead momentum.",
     solution: [
@@ -78,10 +74,9 @@ const projects: Project[] = [
     title: "Local RAG Agent",
     impact: "Fully offline AI document processing",
     tools: ["n8n"],
-    emoji: "📚",
-    gradientBg: "linear-gradient(135deg, hsl(0 0% 7%), hsl(0 0% 11%))",
+    iconType: "stack",
+    gradientBg: "radial-gradient(ellipse at 30% 70%, #1c1c1c 0%, #0d0d0d 100%)",
     workflowImage: workflowInboxManager,
-    techStack: ["n8n", "openai"],
     techPills: ["LangflowAI", "Ollama", "ChromaDB", "RAG"],
     challenge: "Processing PDFs with AI while keeping all data local and private.",
     solution: [
@@ -97,10 +92,9 @@ const projects: Project[] = [
     title: "Business Website Scraper & Lead Engine",
     impact: "Manual prospecting → automated lead lists with enriched data",
     tools: ["n8n"],
-    emoji: "🕷️",
-    gradientBg: "linear-gradient(135deg, hsl(0 0% 8%), hsl(0 0% 13%))",
+    iconType: "sync",
+    gradientBg: "radial-gradient(ellipse at 30% 70%, #1c1c1c 0%, #0d0d0d 100%)",
     workflowImage: workflowMarketScraper,
-    techStack: ["n8n", "apify", "openai", "googlesheets"],
     techPills: ["n8n", "Apify", "OpenAI", "Sheets"],
     challenge: "Building targeted prospect lists from business websites required hours of manual research and data entry.",
     solution: [
@@ -112,6 +106,38 @@ const projects: Project[] = [
     result: "Replaced hours of manual prospecting with an automated pipeline delivering enriched, qualified leads daily.",
   },
 ];
+
+// SVG Icons
+const FunnelIcon = () => (
+  <svg width="80" height="80" viewBox="0 0 80 80" fill="white" opacity={0.85}>
+    <path d="M16 16h48L48 44v16l-16 8V44L16 16z" />
+  </svg>
+);
+const MicIcon = () => (
+  <svg width="80" height="80" viewBox="0 0 80 80" fill="white" opacity={0.85}>
+    <rect x="30" y="12" width="20" height="36" rx="10" />
+    <path d="M22 40c0 10 8 18 18 18s18-8 18-18" fill="none" stroke="white" strokeWidth="3" opacity={0.85} />
+    <line x1="40" y1="58" x2="40" y2="68" stroke="white" strokeWidth="3" opacity={0.85} />
+    <line x1="30" y1="68" x2="50" y2="68" stroke="white" strokeWidth="3" strokeLinecap="round" opacity={0.85} />
+  </svg>
+);
+const StackIcon = () => (
+  <svg width="80" height="80" viewBox="0 0 80 80" fill="white" opacity={0.85}>
+    <rect x="18" y="20" width="44" height="10" rx="3" />
+    <rect x="22" y="36" width="36" height="10" rx="3" />
+    <rect x="26" y="52" width="28" height="10" rx="3" />
+  </svg>
+);
+const SyncIcon = () => (
+  <svg width="80" height="80" viewBox="0 0 80 80" fill="none" stroke="white" strokeWidth="3.5" opacity={0.85}>
+    <path d="M54 30A16 16 0 0 0 26 30" />
+    <path d="M26 50A16 16 0 0 0 54 50" />
+    <polyline points="54,22 54,30 46,30" fill="none" />
+    <polyline points="26,58 26,50 34,50" fill="none" />
+  </svg>
+);
+
+const iconMap = { funnel: FunnelIcon, mic: MicIcon, stack: StackIcon, sync: SyncIcon };
 
 const toolFilters: { value: FilterType; label: string }[] = [
   { value: "all", label: "All Projects" },
@@ -132,11 +158,110 @@ const childVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease } },
   exit: { opacity: 0, y: 6, transition: { duration: 0.15 } },
 };
-
 const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } };
 const fadeUp = {
   hidden: { opacity: 0, y: 40, filter: "blur(8px)" },
   visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { ...spring } },
+};
+
+const ProjectCard = ({ project, isExpanded, onClick }: { project: Project; isExpanded: boolean; onClick: () => void }) => {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLDivElement>(null);
+  const Icon = iconMap[project.iconType];
+
+  const onMouseMove = useCallback((e: React.MouseEvent) => {
+    if (!cardRef.current || !pillRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    pillRef.current.style.left = (e.clientX - rect.left) + "px";
+    pillRef.current.style.top = (e.clientY - rect.top) + "px";
+  }, []);
+
+  const onMouseEnter = useCallback(() => {
+    if (pillRef.current) pillRef.current.style.opacity = "1";
+  }, []);
+
+  const onMouseLeave = useCallback(() => {
+    if (pillRef.current) pillRef.current.style.opacity = "0";
+  }, []);
+
+  return (
+    <motion.div
+      layout
+      variants={fadeUp}
+      whileHover={!isExpanded ? { y: -6, scale: 1.01 } : undefined}
+      transition={{ layout: { duration: 0.35, ease: [0.25, 0.1, 0.25, 1] }, type: "spring", stiffness: 300, damping: 20 }}
+      className={isExpanded ? "col-span-full" : ""}
+    >
+      <Card
+        ref={cardRef}
+        className="group cursor-pointer border border-border shadow-none rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-[0_0_0_2px_hsl(var(--primary)),0_0_24px_hsl(var(--primary)/0.15)]"
+        style={{ background: "transparent" }}
+        onClick={onClick}
+        onMouseMove={onMouseMove}
+        onMouseEnter={onMouseEnter}
+        onMouseLeave={onMouseLeave}
+      >
+        {/* Icon Area */}
+        <div
+          className="relative flex items-center justify-center overflow-hidden"
+          style={{ background: project.gradientBg, aspectRatio: isExpanded ? undefined : "16/10", minHeight: isExpanded ? 180 : undefined }}
+        >
+          <Icon />
+          {/* Pill */}
+          <div ref={pillRef} className="project-pill">
+            <span className="pill-title">{project.title}</span>
+            <span className="pill-stack">{project.techPills.join(" · ")}</span>
+          </div>
+        </div>
+
+        {/* Expanded content */}
+        <AnimatePresence initial={false}>
+          {isExpanded && (
+            <motion.div key="content" initial="hidden" animate="visible" exit="exit" variants={expandContentVariants}>
+              <CardHeader className="p-7 pb-4">
+                <p className="text-[11px] uppercase tracking-wider text-muted-foreground mb-2">{project.tag}</p>
+                <h3 className="font-semibold text-xl uppercase mb-2 text-primary">{project.title}</h3>
+                <p className="text-[13px] text-muted-foreground leading-relaxed mb-4">{project.impact}</p>
+                <div className="flex flex-wrap gap-2">
+                  {project.techPills.map((pill) => (
+                    <span key={pill} className="px-3 py-1 text-[11px] font-medium text-primary bg-[hsl(var(--primary)/0.08)] rounded-full">{pill}</span>
+                  ))}
+                </div>
+              </CardHeader>
+              <CardContent className="px-7 pb-7 pt-0 border-t border-border mt-2">
+                <motion.div
+                  initial={{ opacity: 0, y: -10, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.3, delay: 0.05 } }}
+                  exit={{ opacity: 0, y: -8, scale: 0.98, transition: { duration: 0.18 } }}
+                  className="mt-6 mb-6 rounded-xl overflow-hidden border border-border"
+                >
+                  <img src={project.workflowImage} alt={`${project.title} workflow`} className="w-full h-auto" />
+                </motion.div>
+                <div className="grid md:grid-cols-3 gap-6">
+                  <motion.div variants={childVariants}>
+                    <h4 className="font-semibold text-sm uppercase mb-2">The Challenge</h4>
+                    <p className="text-[13px] text-muted-foreground">{project.challenge}</p>
+                  </motion.div>
+                  <motion.div variants={childVariants}>
+                    <h4 className="font-semibold text-sm uppercase mb-2">The Solution</h4>
+                    <ul className="space-y-2">
+                      {project.solution.map((s, i) => (
+                        <li key={i} className="text-[13px] text-muted-foreground">{s}</li>
+                      ))}
+                    </ul>
+                  </motion.div>
+                  <motion.div variants={childVariants}>
+                    <h4 className="font-semibold text-sm uppercase mb-2">The Impact</h4>
+                    <p className="text-[13px] text-muted-foreground">{project.result}</p>
+                  </motion.div>
+                </div>
+              </CardContent>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </Card>
+    </motion.div>
+  );
 };
 
 const ProjectsSection = () => {
@@ -147,7 +272,6 @@ const ProjectsSection = () => {
   return (
     <section id="projects" className="py-24 relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10">
-        {/* Header */}
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -168,7 +292,7 @@ const ProjectsSection = () => {
                   onClick={() => setToolFilter(f.value)}
                   className={`text-xs uppercase tracking-wider rounded-full transition-all duration-300 ${
                     toolFilter === f.value
-                      ? "bg-primary text-primary-foreground border-primary hover:bg-[hsl(var(--neon-hover))]"
+                      ? "bg-primary text-primary-foreground border-primary hover:bg-primary/90"
                       : "border-border text-muted-foreground hover:border-foreground hover:text-foreground"
                   }`}
                 >
@@ -179,101 +303,22 @@ const ProjectsSection = () => {
           </motion.div>
         </motion.div>
 
-        {/* Cards Grid */}
         <motion.div
           key={toolFilter}
-          className="grid md:grid-cols-2 gap-6"
+          className="grid md:grid-cols-2 gap-4"
           variants={stagger}
           initial="hidden"
           animate="visible"
         >
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => {
-              const isExpanded = expandedProject === project.id;
-              return (
-                <motion.div
-                  key={project.id}
-                  layout
-                  variants={fadeUp}
-                  whileHover={!isExpanded ? { y: -6, scale: 1.01 } : undefined}
-                  transition={{ layout: { duration: 0.35, ease: [0.25, 0.1, 0.25, 1] }, type: "spring", stiffness: 300, damping: 20 }}
-                  className={isExpanded ? "col-span-full" : ""}
-                >
-                  <Card
-                    className={`group cursor-pointer bg-card border border-border shadow-none rounded-2xl overflow-hidden hover:border-primary/30 hover:shadow-[0_16px_50px_hsl(var(--primary)/0.08)] transition-colors duration-300 ${
-                      isExpanded ? "ring-1 ring-primary/30" : ""
-                    }`}
-                    onClick={() => setExpandedProject(isExpanded ? null : project.id)}
-                  >
-                    {/* Image Area */}
-                    <div className="relative h-[220px] flex items-center justify-center rounded-t-2xl overflow-hidden" style={{ background: project.gradientBg }}>
-                      {project.badge && (
-                        <span className="absolute top-4 left-4 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider bg-primary text-primary-foreground rounded-full">
-                          {project.badge}
-                        </span>
-                      )}
-                      <span className="text-[56px] group-hover:scale-110 transition-transform duration-500">{project.emoji}</span>
-                      <svg className="absolute inset-0 w-full h-full opacity-[0.04]" viewBox="0 0 400 220">
-                        <circle cx="340" cy="40" r="60" fill="none" stroke="white" strokeWidth="1" />
-                        <circle cx="60" cy="180" r="40" fill="none" stroke="white" strokeWidth="1" />
-                      </svg>
-                    </div>
-
-                    <CardHeader className="p-7 pb-4">
-                      <p className="text-[11px] uppercase tracking-wider text-muted-foreground mb-2">{project.tag}</p>
-                      <h3 className="font-heading text-xl font-semibold uppercase mb-2 group-hover:text-primary transition-colors duration-300">
-                        {project.title}
-                      </h3>
-                      <p className="text-[13px] text-muted-foreground leading-relaxed mb-4">
-                        {project.impact}
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {project.techPills.map((pill) => (
-                          <span key={pill} className="px-3 py-1 text-[11px] font-medium text-primary bg-[hsl(var(--primary)/0.08)] rounded-full">
-                            {pill}
-                          </span>
-                        ))}
-                      </div>
-                    </CardHeader>
-
-                    <AnimatePresence initial={false}>
-                      {isExpanded && (
-                        <motion.div key="content" initial="hidden" animate="visible" exit="exit" variants={expandContentVariants}>
-                          <CardContent className="px-7 pb-7 pt-0 border-t border-border mt-2">
-                            <motion.div
-                              initial={{ opacity: 0, y: -10, scale: 0.98 }}
-                              animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.3, delay: 0.05 } }}
-                              exit={{ opacity: 0, y: -8, scale: 0.98, transition: { duration: 0.18 } }}
-                              className="mt-6 mb-6 rounded-xl overflow-hidden border border-border"
-                            >
-                              <img src={project.workflowImage} alt={`${project.title} workflow`} className="w-full h-auto" />
-                            </motion.div>
-                            <div className="grid md:grid-cols-3 gap-6">
-                              <motion.div variants={childVariants}>
-                                <h4 className="font-heading text-sm font-semibold uppercase mb-2">The Challenge</h4>
-                                <p className="text-[13px] text-muted-foreground">{project.challenge}</p>
-                              </motion.div>
-                              <motion.div variants={childVariants}>
-                                <h4 className="font-heading text-sm font-semibold uppercase mb-2">The Solution</h4>
-                                <ul className="space-y-2">
-                                  {project.solution.map((s, i) => (
-                                    <li key={i} className="text-[13px] text-muted-foreground">{s}</li>
-                                  ))}
-                                </ul>
-                              </motion.div>
-                              <motion.div variants={childVariants}>
-                                <h4 className="font-heading text-sm font-semibold uppercase mb-2">The Impact</h4>
-                                <p className="text-[13px] text-muted-foreground">{project.result}</p>
-                              </motion.div>
-                            </div>
-                          </CardContent>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </Card>
-                </motion.div>
-              );
-            })}
+            {filteredProjects.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                isExpanded={expandedProject === project.id}
+                onClick={() => setExpandedProject(expandedProject === project.id ? null : project.id)}
+              />
+            ))}
           </AnimatePresence>
         </motion.div>
 

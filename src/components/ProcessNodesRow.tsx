@@ -245,7 +245,7 @@ const ProcessNodesRow = () => {
   // Packet travel ranges
   const packetRange = (step: number | null): { from: string; to: string } | null => {
     if (step === null) return null;
-    if (step === 1) return { from: "0%", to: "45%" };
+    if (step === 1) return { from: "0%", to: "43%" };
     if (step === 2) return { from: "55%", to: "100%" };
     return null;
   };

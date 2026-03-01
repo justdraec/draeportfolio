@@ -239,14 +239,14 @@ const ProcessNodesRow = () => {
   // Glow segments: 0→50% for seg0, 50→100% for seg1
   const glowSegments = [
     { left: "0%", width: "43%" },
-    { left: "55%", width: "50%" },
+    { left: "60%", width: "50%" },
   ];
 
   // Packet travel ranges
   const packetRange = (step: number | null): { from: string; to: string } | null => {
     if (step === null) return null;
     if (step === 1) return { from: "0%", to: "43%" };
-    if (step === 2) return { from: "55%", to: "100%" };
+    if (step === 2) return { from: "60%", to: "100%" };
     return null;
   };
 

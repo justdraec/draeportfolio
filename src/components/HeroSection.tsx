@@ -78,7 +78,7 @@ const HeroSection = () => {
         style={{ opacity: opacityFade }}
         className="text-muted-foreground text-xs md:text-sm uppercase tracking-[3px] mb-8 z-[4]"
       >
-        Building Agentic AI Since — Y:2025
+        Building Automation Workflows Since — Y:2025
       </motion.p>
 
       {/* Layered hero */}

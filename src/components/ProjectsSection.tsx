@@ -92,13 +92,15 @@ const projects: Project[] = [
 ];
 
 // SVG Icons
+const iconSize = "clamp(120px, 12vw, 180px)";
+
 const FunnelIcon = () => (
-  <svg width="80" height="80" viewBox="0 0 80 80" fill="white" opacity={0.85}>
+  <svg width={iconSize} height={iconSize} viewBox="0 0 80 80" fill="white" opacity={0.85}>
     <path d="M16 16h48L48 44v16l-16 8V44L16 16z" />
   </svg>
 );
 const MicIcon = () => (
-  <svg width="80" height="80" viewBox="0 0 80 80" fill="white" opacity={0.85}>
+  <svg width={iconSize} height={iconSize} viewBox="0 0 80 80" fill="white" opacity={0.85}>
     <rect x="30" y="12" width="20" height="36" rx="10" />
     <path d="M22 40c0 10 8 18 18 18s18-8 18-18" fill="none" stroke="white" strokeWidth="3" opacity={0.85} />
     <line x1="40" y1="58" x2="40" y2="68" stroke="white" strokeWidth="3" opacity={0.85} />
@@ -106,14 +108,14 @@ const MicIcon = () => (
   </svg>
 );
 const StackIcon = () => (
-  <svg width="80" height="80" viewBox="0 0 80 80" fill="white" opacity={0.85}>
+  <svg width={iconSize} height={iconSize} viewBox="0 0 80 80" fill="white" opacity={0.85}>
     <rect x="18" y="20" width="44" height="10" rx="3" />
     <rect x="22" y="36" width="36" height="10" rx="3" />
     <rect x="26" y="52" width="28" height="10" rx="3" />
   </svg>
 );
 const SyncIcon = () => (
-  <svg width="80" height="80" viewBox="0 0 80 80" fill="none" stroke="white" strokeWidth="3.5" opacity={0.85}>
+  <svg width={iconSize} height={iconSize} viewBox="0 0 80 80" fill="none" stroke="white" strokeWidth="3.5" opacity={0.85}>
     <path d="M54 30A16 16 0 0 0 26 30" />
     <path d="M26 50A16 16 0 0 0 54 50" />
     <polyline points="54,22 54,30 46,30" fill="none" />
@@ -143,41 +145,56 @@ const ProjectCard = ({
   return (
     <motion.div variants={fadeUp} whileHover={{ y: -6, scale: 1.01 }} transition={{ type: "spring", stiffness: 300, damping: 20 }}>
       <div
-        className="group relative cursor-pointer rounded-2xl overflow-hidden border border-border hover:shadow-[0_0_0_2px_#d4f53c,0_0_28px_rgba(212,245,60,0.12)] transition-shadow duration-300"
+        className="group relative cursor-pointer rounded-2xl overflow-hidden border border-border hover:shadow-[0_0_0_2px_#d4f53c,0_0_32px_rgba(212,245,60,0.15)] transition-shadow duration-300"
         style={{
           background: "radial-gradient(ellipse at 30% 70%, #1c1c1c 0%, #0d0d0d 100%)",
           aspectRatio: "16/10",
         }}
         onClick={onClick}
       >
-        {/* Preview image — always in DOM, opacity toggles */}
+        {/* Preview image — z:1 */}
         <img
           src={project.workflowImage}
           alt=""
           aria-hidden
-          className="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-0 group-hover:opacity-[0.18] transition-opacity duration-[400ms] ease-in-out"
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-0 group-hover:opacity-25 transition-opacity duration-[400ms] ease-in-out"
           style={{ zIndex: 1 }}
         />
 
-        {/* Icon — always centered */}
-        <div className="absolute inset-0 flex items-center justify-center" style={{ zIndex: 2 }}>
-          <Icon />
+        {/* Neon green overlay — z:10 */}
+        <div
+          className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-[0.13] transition-opacity duration-[350ms] ease-in-out"
+          style={{ zIndex: 10, background: "#d4f53c" }}
+        />
+
+        {/* Icon — z:20, clickable with hover scale */}
+        <div className="absolute inset-0 flex items-center justify-center" style={{ zIndex: 20 }}>
+          <button
+            type="button"
+            className="cursor-pointer transition-transform duration-[250ms] hover:scale-110"
+            style={{ background: "none", border: "none", padding: 0 }}
+            onClick={(e) => { e.stopPropagation(); onClick(); }}
+            aria-label={`View ${project.title}`}
+          >
+            <Icon />
+          </button>
         </div>
 
-        {/* Slide-up label from bottom-left */}
+        {/* Slide-up label — z:30 */}
         <div
-          className="absolute bottom-5 left-5 pointer-events-none translate-y-[120%] opacity-0 group-hover:translate-y-0 group-hover:opacity-100"
+          className="absolute pointer-events-none project-label-slide"
           style={{
-            zIndex: 20,
+            bottom: 20,
+            left: 20,
+            zIndex: 30,
             background: "#d4f53c",
             color: "#0a0a0a",
-            borderRadius: 8,
-            padding: "10px 18px 12px 18px",
-            transition: "transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease",
+            borderRadius: 10,
+            padding: "10px 20px 12px 18px",
           }}
         >
           <span style={{ fontWeight: 700, fontSize: 14, lineHeight: 1.2, display: "block" }}>{project.title}</span>
-          <span style={{ fontSize: 10, fontWeight: 400, color: "rgba(0,0,0,0.55)", textTransform: "uppercase", letterSpacing: "0.06em", marginTop: 3, display: "block" }}>
+          <span style={{ fontSize: 10, fontWeight: 500, color: "rgba(0,0,0,0.5)", textTransform: "uppercase", letterSpacing: "0.07em", marginTop: 4, display: "block" }}>
             {project.techPills.join(" · ")}
           </span>
         </div>

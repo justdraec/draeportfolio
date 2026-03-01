@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 import SectionLabel from "./SectionLabel";
 
 const spring = { type: "spring" as const, stiffness: 70, damping: 20 };
@@ -11,12 +13,38 @@ const fadeUp = {
 };
 
 const ContactSection = () => {
-  const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [submitting, setSubmitting] = useState(false);
+  const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const mailtoLink = `mailto:draecabatit@gmail.com?subject=${encodeURIComponent(formData.subject || "Project Inquiry")}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`)}`;
-    window.location.href = mailtoLink;
+
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+      toast({ title: "Error", description: "Please fill in all fields.", variant: "destructive" });
+      return;
+    }
+
+    setSubmitting(true);
+
+    try {
+      const { error } = await supabase.functions.invoke("send-contact-notification", {
+        body: {
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          message: formData.message.trim(),
+        },
+      });
+
+      if (error) throw error;
+
+      toast({ title: "Message sent!", description: "Thank you for reaching out. I'll get back to you soon." });
+      setFormData({ name: "", email: "", message: "" });
+    } catch {
+      toast({ title: "Error", description: "Failed to send message. Please try again.", variant: "destructive" });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -95,11 +123,12 @@ const ContactSection = () => {
             <motion.div variants={fadeUp}>
               <motion.button
                 type="submit"
+                disabled={submitting}
                 whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.97 }}
-                className="w-full bg-primary text-primary-foreground py-4 rounded-xl text-sm font-semibold uppercase tracking-[1px] hover:bg-[hsl(var(--neon-hover))] hover:shadow-[0_12px_32px_hsl(var(--primary)/0.35)] transition-all duration-300"
+                className="w-full bg-primary text-primary-foreground py-4 rounded-xl text-sm font-semibold uppercase tracking-[1px] hover:bg-[hsl(var(--neon-hover))] hover:shadow-[0_12px_32px_hsl(var(--primary)/0.35)] transition-all duration-300 disabled:opacity-50"
               >
-                Send
+                {submitting ? "Sending..." : "Send"}
               </motion.button>
             </motion.div>
           </motion.form>

@@ -239,7 +239,7 @@ const ProcessNodesRow = () => {
   // Glow segments: 0→50% for seg0, 50→100% for seg1
   const glowSegments = [
     { left: "0%", width: "43%" },
-    { left: "56%", width: "45%" },
+    { left: "56%", width: "44%" },
   ];
 
   // Packet travel ranges
@@ -266,7 +266,7 @@ const ProcessNodesRow = () => {
                  first icon center ≈ 15%, last ≈ 85%, half icon ≈ 4% */
               left: "19%",
               right: "19%",
-              height: "2px",
+              height: "1px",
               zIndex: 0,
             }}
           >

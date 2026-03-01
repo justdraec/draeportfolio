@@ -28,14 +28,11 @@ const StackSection = () => (
         whileInView="visible"
         viewport={{ once: true, amount: 0.3 }}
         variants={stagger}
-        className="text-center mb-16"
+        className="mb-16"
       >
-        <motion.div variants={fadeUp} className="flex justify-center">
-          <SectionLabel label="Stack" centered />
+        <motion.div variants={fadeUp}>
+          <SectionLabel label="Stack" />
         </motion.div>
-        <motion.h2 variants={fadeUp} className="font-heading font-bold uppercase text-3xl md:text-5xl leading-[1.05] tracking-[-1px]">
-          Tools I<br /><span className="text-primary">Use</span>
-        </motion.h2>
       </motion.div>
 
       <motion.div
@@ -49,7 +46,7 @@ const StackSection = () => (
             {[...row1, ...row1].map((tech, i) => (
               <div
                 key={`r1-${i}`}
-                className="flex-shrink-0 flex items-center gap-3 px-7 py-4 bg-card border border-[hsl(var(--foreground)/0.04)] rounded-xl hover:border-primary hover:bg-[hsl(var(--primary)/0.04)] transition-all duration-300"
+                className="flex-shrink-0 flex items-center gap-3 px-7 py-4 bg-card border border-border rounded-xl hover:border-primary hover:bg-[hsl(var(--primary)/0.04)] transition-all duration-300"
               >
                 <TechStackLogos techs={[tech]} size="sm" tileMode />
                 <span className="text-sm font-medium text-foreground whitespace-nowrap">{logoNames[tech]}</span>

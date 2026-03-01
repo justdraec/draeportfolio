@@ -16,7 +16,6 @@ const HeroSection = () => {
 
   const opacityFade = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
-  // Mouse-follow image effect (desktop only)
   useEffect(() => {
     if (window.matchMedia("(pointer: coarse)").matches) return;
 
@@ -64,7 +63,7 @@ const HeroSection = () => {
         style={{ opacity: opacityFade }}
         className="text-muted-foreground text-[11px] uppercase tracking-[0.3em] mb-10 z-[4]"
       >
-        AI Automation Specialist — Since Y:2022
+        AI Automation Specialist — Since Y:2025
       </motion.p>
 
       {/* Hero container with mouse tracking */}
@@ -132,7 +131,7 @@ const HeroSection = () => {
         >
           <button
             onClick={() => scrollTo("#projects")}
-            className="bg-primary text-primary-foreground px-9 py-3.5 rounded-full text-sm font-semibold uppercase tracking-[1px] hover:bg-[hsl(var(--orange-hover))] hover:-translate-y-1 hover:shadow-[0_12px_32px_hsl(var(--primary)/0.35)] active:scale-95 transition-all duration-300"
+            className="bg-primary text-primary-foreground px-9 py-3.5 rounded-full text-sm font-semibold uppercase tracking-[1px] hover:opacity-90 hover:-translate-y-1 hover:shadow-[0_12px_32px_hsl(var(--primary)/0.35)] active:scale-95 transition-all duration-300"
           >
             See My Work
           </button>
@@ -145,7 +144,7 @@ const HeroSection = () => {
         </motion.div>
       </motion.div>
 
-      {/* Scroll indicator — vertical line + text */}
+      {/* Scroll indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

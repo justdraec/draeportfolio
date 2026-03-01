@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import SectionLabel from "./SectionLabel";
 
@@ -84,7 +84,6 @@ const projects: Project[] = [
   },
 ];
 
-/* Individual project card with hover slide popup */
 const ProjectCard = ({ project, index }: { project: Project; index: number }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
@@ -98,7 +97,7 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
       <div
         ref={cardRef}
         data-cursor-hover
-        className="group relative rounded-2xl overflow-hidden aspect-[4/3] cursor-none"
+        className="group relative rounded-2xl overflow-hidden aspect-[4/3] cursor-none transition-transform duration-[350ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.02]"
         style={{
           background: "radial-gradient(ellipse at 20% 80%, hsl(0 0% 12%) 0%, hsl(0 0% 5%) 100%)",
         }}
@@ -112,34 +111,40 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
           </div>
         </div>
 
-        {/* Hover slide-up overlay with title + stack */}
+        {/* Bottom title — always visible */}
+        <div className="absolute bottom-0 left-0 right-0 z-[6] p-5 bg-gradient-to-t from-black/70 to-transparent">
+          <p className="text-foreground font-semibold text-sm">{project.title}</p>
+        </div>
+
+        {/* Hover slide-up overlay — neon green bg */}
         <AnimatePresence>
           {isHovered && (
             <motion.div
               initial={{ y: "100%" }}
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-background/90 backdrop-blur-sm p-6"
+              transition={{ type: "spring", stiffness: 400, damping: 35 }}
+              className="absolute inset-0 z-10 flex flex-col items-center justify-center p-6"
+              style={{ background: "hsl(var(--primary))" }}
             >
               <motion.h3
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.05, duration: 0.25 }}
-                className="font-display text-2xl md:text-3xl text-foreground text-center uppercase tracking-wide mb-4"
+                transition={{ delay: 0.03, duration: 0.2 }}
+                className="font-display text-2xl md:text-3xl text-primary-foreground text-center uppercase tracking-wide mb-4"
               >
                 {project.shortTitle}
               </motion.h3>
               <motion.div
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.12, duration: 0.25 }}
+                transition={{ delay: 0.08, duration: 0.2 }}
                 className="flex flex-wrap justify-center gap-2"
               >
                 {project.techPills.map((pill) => (
                   <span
                     key={pill}
-                    className="px-3 py-1 text-[11px] font-medium text-primary bg-primary/10 rounded-full"
+                    className="px-3 py-1 text-[11px] font-medium text-primary-foreground bg-black/20 rounded-full"
                   >
                     {pill}
                   </span>

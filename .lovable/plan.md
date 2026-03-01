@@ -1,21 +1,23 @@
 
 
-## Email Notifications via Resend
+## Make "SPECIALIST" White in Hero Section
 
-### Step 1: Store Resend API Key
-Use the secrets tool to securely store `RESEND_API_KEY` in the project.
+Currently the entire hero title ("AUTOMATION SPECIALIST") uses `text-primary`. The fix is to wrap "SPECIALIST" in a `<span>` with white color.
 
-### Step 2: Update Edge Function (`supabase/functions/send-contact-notification/index.ts`)
-- After inserting the message into `contact_messages`, call the Resend API to send an email to `draecabatit@gmail.com`
-- Email contains the sender's name, email, and message
-- Use Resend's REST API (`https://api.resend.com/emails`)
-- Send from `onboarding@resend.dev` (Resend's default sandbox sender) unless a custom domain is configured
+### Change in `src/components/HeroSection.tsx`
+In the `<h1>` element (around line 91-96), change from:
+```tsx
+<h1 className="... text-primary">
+  AUTOMATION<br />SPECIALIST
+</h1>
+```
+To:
+```tsx
+<h1 className="... text-primary">
+  AUTOMATION<br />
+  <span className="text-white">SPECIALIST</span>
+</h1>
+```
 
-### Step 3: No frontend changes needed
-The contact form already invokes this edge function — it will automatically start sending email notifications once the function is updated and deployed.
-
-### Files to modify
-| File | Change |
-|------|--------|
-| `supabase/functions/send-contact-notification/index.ts` | Add Resend email sending after DB insert |
+Single file change, no other modifications needed.
 

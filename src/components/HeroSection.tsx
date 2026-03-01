@@ -143,7 +143,7 @@ const HeroSection = () => {
         className="relative z-[3] mt-6 flex flex-col items-center text-center px-6"
       >
         <p className="text-[15px] md:text-[17px] text-muted-foreground leading-[1.65] max-w-[560px] mb-10">
-          I'm Drae Cabatit— an AI automation specialist building intelligent workflows and agentic systems that
+          I'm Drae Cabatit - an AI automation specialist building intelligent workflows and agentic systems that
           transform manual processes into scalable operations.
         </p>
         <motion.div

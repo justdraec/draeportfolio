@@ -46,15 +46,13 @@ const Navigation = () => {
 
         <a
           href="#"
-          className="font-display text-[28px] tracking-[3px] leading-none absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0"
+          className="font-signature text-[28px] leading-none absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 text-foreground hover:text-primary transition-colors"
           onClick={(e) => {
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
         >
-          <span className="text-foreground">DR</span>
-          <span className="text-primary">A</span>
-          <span className="text-foreground">E</span>
+          Drae
         </a>
 
         <div className="hidden md:flex items-center gap-8 ml-10">
@@ -80,7 +78,7 @@ const Navigation = () => {
         >
           <button
             onClick={() => scrollToSection("#contact")}
-            className="bg-primary text-primary-foreground px-6 py-2.5 rounded-full text-[13px] font-semibold uppercase tracking-[1px] hover:bg-[hsl(var(--neon-hover))] hover:-translate-y-0.5 hover:shadow-[0_8px_24px_hsl(var(--primary)/0.3)] active:scale-95 transition-all duration-300"
+            className="bg-primary text-primary-foreground px-6 py-2.5 rounded-lg text-[13px] font-semibold uppercase tracking-[1px] hover:bg-[hsl(var(--orange-hover))] hover:-translate-y-0.5 hover:shadow-[0_8px_24px_hsl(var(--primary)/0.3)] active:scale-95 transition-all duration-300"
           >
             Let's Talk
           </button>
@@ -116,7 +114,7 @@ const Navigation = () => {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: navLinks.length * 0.06 }}
                 onClick={() => scrollToSection("#contact")}
-                className="bg-primary text-primary-foreground px-6 py-2.5 rounded-full text-[13px] font-semibold uppercase tracking-[1px] w-full mt-2"
+                className="bg-primary text-primary-foreground px-6 py-2.5 rounded-lg text-[13px] font-semibold uppercase tracking-[1px] w-full mt-2"
               >
                 Let's Talk
               </motion.button>

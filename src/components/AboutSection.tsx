@@ -68,7 +68,7 @@ const AboutSection = () => (
             </div>
           </motion.div>
 
-          <motion.div variants={fadeUp} className="space-y-4 text-[15px] text-muted-foreground leading-[1.7]">
+          <motion.div variants={fadeUp} className="space-y-4 text-[16px] text-muted-foreground leading-[1.8]">
             <p>
               My passion lies in the intersection of automation and AI, creating intelligent workflows that transform how businesses operate and elevating operational efficiency.
             </p>
@@ -92,13 +92,13 @@ const AboutSection = () => (
               variants={scaleIn}
               whileHover={{ scale: 1.04, y: -4 }}
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
-              className="bg-primary rounded-2xl p-6 flex flex-col justify-between min-h-[120px] cursor-default"
+              className="bg-card border border-border rounded-xl p-6 flex flex-col justify-between min-h-[120px] cursor-default hover:border-primary/40 transition-colors duration-300"
             >
               <div>
-                <h4 className="font-heading text-primary-foreground font-semibold text-base uppercase">{skill.name}</h4>
-                <p className="text-primary-foreground/60 text-xs mt-1">{skill.desc}</p>
+                <h4 className="font-heading text-foreground font-semibold text-base uppercase">{skill.name}</h4>
+                <p className="text-muted-foreground text-xs mt-1">{skill.desc}</p>
               </div>
-              <p className="text-primary-foreground/30 font-display text-4xl text-right mt-2">{skill.pct}</p>
+              <p className="text-primary font-display text-4xl text-right mt-2">{skill.pct}</p>
             </motion.div>
           ))}
         </motion.div>

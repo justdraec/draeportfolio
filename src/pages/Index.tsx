@@ -7,10 +7,12 @@ import StackSection from "@/components/StackSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import FloatingSquares from "@/components/FloatingSquares";
+import CustomCursor from "@/components/CustomCursor";
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background relative">
+      <CustomCursor />
       <FloatingSquares />
       <Navigation />
       <main>

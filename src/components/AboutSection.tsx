@@ -75,7 +75,7 @@ const AboutSection = () => (
             </div>
 
             {/* Photo frame */}
-            <div className="w-[340px] max-w-full" style={{ border: "2px solid hsl(var(--primary))", borderRadius: "4px 4px 0 0" }}>
+            <div className="w-[340px] max-w-full" style={{ border: "1px solid hsl(var(--border))", borderRadius: "4px 4px 0 0" }}>
               <img
                 src={draePhoto}
                 alt="Drae Cabatit"
@@ -102,7 +102,7 @@ const AboutSection = () => (
           <motion.p variants={fadeUp} className="text-[18px] text-muted-foreground leading-[1.8]">
             My passion lies in the intersection of automation and AI, creating intelligent workflows that transform how businesses operate and elevating operational efficiency.
           </motion.p>
-          <motion.p variants={fadeUp} className="text-[15px] text-foreground/80 leading-[1.8] mt-7">
+          <motion.p variants={fadeUp} className="text-[15px] text-muted-foreground leading-[1.8] mt-7">
             I studied Human Resource Management, worked in social media — then discovered I could build systems that do in seconds what used to take people hours. Now I spend my days wiring up n8n workflows, connecting AI APIs, and building automation that actually runs in production.
           </motion.p>
         </motion.div>

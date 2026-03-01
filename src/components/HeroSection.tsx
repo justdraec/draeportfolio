@@ -97,7 +97,7 @@ const HeroSection = () => {
           >
             AUTOMATION
             <br />
-            <span className="text-white">SPECIALIST</span>
+            <span className="text-foreground">SPECIALIST</span>
           </h1>
         </motion.div>
 
@@ -160,7 +160,7 @@ const HeroSection = () => {
           </button>
           <button
             onClick={() => scrollTo("#contact")}
-            className="px-9 py-3.5 rounded-full text-sm font-semibold uppercase tracking-[1px] border-2 border-border text-foreground bg-transparent hover:bg-foreground hover:text-background hover:border-foreground hover:-translate-y-1 active:scale-95 transition-all duration-300"
+            className="btn-outline-themed px-9 py-3.5 rounded-full text-sm font-semibold uppercase tracking-[1px] border-2 border-border text-foreground bg-transparent hover:bg-foreground hover:text-background hover:border-foreground hover:-translate-y-1 active:scale-95 transition-all duration-300"
           >
             Get In Touch
           </button>

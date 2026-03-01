@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-import draePhoto from "@/assets/drae-about.png";
+import draePhoto from "@/assets/drae-hero.png";
 
 const HeroSection = () => {
   const scrollTo = (id: string) => {

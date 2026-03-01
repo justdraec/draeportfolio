@@ -1,7 +1,8 @@
-const SectionLabel = ({ label, centered = false }: { label: string; centered?: boolean }) => (
-  <div className={`section-label ${centered ? "justify-center" : ""}`}>
+const SectionLabel = ({ label }: { label: string }) => (
+  <div className="section-label">
     <span>{label}</span>
     <div className="section-line" />
+    <div className="section-dash" />
   </div>
 );
 

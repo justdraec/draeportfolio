@@ -3,28 +3,45 @@ import SectionLabel from "./SectionLabel";
 import draePhoto from "@/assets/drae-about.png";
 
 const spring = { type: "spring" as const, stiffness: 70, damping: 20 };
-
-const stagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.12 } },
-};
+const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.12 } } };
 const fadeUp = {
   hidden: { opacity: 0, y: 40, filter: "blur(8px)" },
   visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { ...spring } },
 };
-const scaleIn = {
-  hidden: { opacity: 0, scale: 0.9, filter: "blur(6px)" },
-  visible: { opacity: 1, scale: 1, filter: "blur(0px)", transition: { ...spring } },
-};
 
-const skills = [
-  { name: "n8n", desc: "Workflow automation platform", pct: "92%" },
-  { name: "Make.com", desc: "Integration & automation tool", pct: "85%" },
-  { name: "OpenAI", desc: "AI language models", pct: "88%" },
-  { name: "VAPI", desc: "Voice AI agent platform", pct: "80%" },
-  { name: "Pinecone", desc: "Vector database for RAG", pct: "74%" },
-  { name: "Apify", desc: "Web scraping platform", pct: "78%" },
-];
+const SocialBar = () => (
+  <div className="flex items-center justify-between gap-4 bg-primary px-5 py-3.5 rounded-b" style={{ borderRadius: "0 0 4px 4px" }}>
+    {/* Instagram */}
+    <a href="#" target="_blank" rel="noopener noreferrer" className="text-primary-foreground hover:opacity-60 transition-opacity">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <rect x="2" y="2" width="20" height="20" rx="5"/>
+        <circle cx="12" cy="12" r="5"/>
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+      </svg>
+    </a>
+    {/* LinkedIn */}
+    <a href="https://www.linkedin.com/in/audrey-james-cabatit-252453240/" target="_blank" rel="noopener noreferrer" className="text-primary-foreground hover:opacity-60 transition-opacity">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <rect x="2" y="2" width="20" height="20" rx="3"/>
+        <line x1="8" y1="11" x2="8" y2="16"/>
+        <line x1="8" y1="8" x2="8" y2="8.5" strokeLinecap="round" strokeWidth="2.5"/>
+        <path d="M12 16v-5m0 0c0-1.5 1-2 2.5-2S17 10 17 11.5V16"/>
+      </svg>
+    </a>
+    {/* GitHub */}
+    <a href="#" target="_blank" rel="noopener noreferrer" className="text-primary-foreground hover:opacity-60 transition-opacity">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77A5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+      </svg>
+    </a>
+    {/* Upwork */}
+    <a href="#" target="_blank" rel="noopener noreferrer" className="text-primary-foreground hover:opacity-60 transition-opacity">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <path d="M18.5 7c-1.8 3.2-3 5.3-5.5 7.2C10.5 12.3 9.3 10.1 8 7H5.5v8.5c0 1.4 1.1 2.5 2.5 2.5s2.5-1.1 2.5-2.5V13c.8 1 2 1.7 3 1.7 2.8 0 5-2.4 5-5.3V7h-2z"/>
+      </svg>
+    </a>
+  </div>
+);
 
 const AboutSection = () => (
   <section id="about" className="py-24 relative overflow-hidden">
@@ -40,67 +57,56 @@ const AboutSection = () => (
         </motion.div>
       </motion.div>
 
-      <div className="grid lg:grid-cols-2 gap-16 mt-8">
-        {/* Left — Photo + Bio */}
+      <div className="grid lg:grid-cols-2 gap-16 mt-8 items-center">
+        {/* LEFT — Photo Frame */}
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           variants={stagger}
-          className="flex flex-col"
+          className="flex flex-col items-center lg:items-start"
         >
-          <motion.div variants={scaleIn} className="mb-8">
-            <div className="relative rounded-2xl overflow-hidden border border-border group">
-              <motion.img
+          <motion.div variants={fadeUp}>
+            {/* Logo/signature above frame */}
+            <div className="mb-[-16px] ml-2 z-10 relative">
+              <span className="font-display text-[28px] tracking-[3px] leading-none">
+                <span className="text-foreground">DR</span>
+                <span className="text-primary">A</span>
+                <span className="text-foreground">E</span>
+              </span>
+            </div>
+
+            {/* Photo frame */}
+            <div className="w-[340px] max-w-full" style={{ border: "2px solid hsl(var(--primary))", borderRadius: "4px 4px 0 0" }}>
+              <img
                 src={draePhoto}
                 alt="Drae Cabatit"
-                className="w-full h-auto object-cover max-h-[400px] transition-transform duration-700 group-hover:scale-105"
+                className="w-full h-auto object-cover"
+                style={{ display: "block" }}
               />
-              {/* Social icons overlay */}
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-3">
-                <a href="https://www.linkedin.com/in/audrey-james-cabatit-252453240/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-background/80 backdrop-blur flex items-center justify-center text-foreground hover:text-primary hover:scale-110 transition-all duration-300">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                </a>
-                <a href="mailto:draecabatit@gmail.com" className="w-10 h-10 rounded-full bg-background/80 backdrop-blur flex items-center justify-center text-foreground hover:text-primary hover:scale-110 transition-all duration-300">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                </a>
-              </div>
             </div>
-          </motion.div>
 
-          <motion.div variants={fadeUp} className="space-y-4 text-[15px] text-muted-foreground leading-[1.7]">
-            <p>
-              My passion lies in the intersection of automation and AI, creating intelligent workflows that transform how businesses operate and elevating operational efficiency.
-            </p>
-            <p>
-              I studied Human Resource Management, worked in social media — then discovered I could build systems that do in seconds what used to take people hours. Now I spend my days wiring up n8n workflows, connecting AI APIs, and building automation that actually runs in production.
-            </p>
+            {/* Social bar */}
+            <div className="w-[340px] max-w-full">
+              <SocialBar />
+            </div>
           </motion.div>
         </motion.div>
 
-        {/* Right — Skill cards */}
+        {/* RIGHT — About Text */}
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 0.2 }}
           variants={stagger}
-          className="grid grid-cols-2 gap-4"
+          className="flex flex-col justify-center"
         >
-          {skills.map((skill) => (
-            <motion.div
-              key={skill.name}
-              variants={scaleIn}
-              whileHover={{ scale: 1.04, y: -4 }}
-              transition={{ type: "spring", stiffness: 300, damping: 20 }}
-              className="bg-primary rounded-2xl p-6 flex flex-col justify-between min-h-[120px] cursor-default"
-            >
-              <div>
-                <h4 className="font-heading text-primary-foreground font-semibold text-base uppercase">{skill.name}</h4>
-                <p className="text-primary-foreground/60 text-xs mt-1">{skill.desc}</p>
-              </div>
-              <p className="text-primary-foreground/30 font-display text-4xl text-right mt-2">{skill.pct}</p>
-            </motion.div>
-          ))}
+          <motion.p variants={fadeUp} className="text-[18px] text-muted-foreground leading-[1.8]">
+            My passion lies in the intersection of automation and AI, creating intelligent workflows that transform how businesses operate and elevating operational efficiency.
+          </motion.p>
+          <motion.p variants={fadeUp} className="text-[15px] text-foreground/80 leading-[1.8] mt-7">
+            I studied Human Resource Management, worked in social media — then discovered I could build systems that do in seconds what used to take people hours. Now I spend my days wiring up n8n workflows, connecting AI APIs, and building automation that actually runs in production.
+          </motion.p>
         </motion.div>
       </div>
     </div>

@@ -10,18 +10,14 @@ const services = [
 ];
 
 const spring = { type: "spring" as const, stiffness: 70, damping: 20 };
-
-const stagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.1 } },
-};
+const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } };
 const fadeUp = {
   hidden: { opacity: 0, y: 40, filter: "blur(8px)" },
   visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { ...spring } },
 };
 
 const ServicesSection = () => (
-  <section id="services" className="py-24 relative overflow-hidden">
+  <section id="process" className="py-24 relative overflow-hidden">
     <div className="container mx-auto px-6 relative z-10">
       <motion.div
         initial="hidden"
@@ -31,7 +27,7 @@ const ServicesSection = () => (
         className="mb-16"
       >
         <motion.div variants={fadeUp}>
-          <SectionLabel label="Services" />
+          <SectionLabel label="Process" />
         </motion.div>
         <motion.p variants={fadeUp} className="text-[15px] text-muted-foreground max-w-lg mt-4">
           Automation that runs while you focus on what matters.
@@ -59,7 +55,7 @@ const ServicesSection = () => (
             <div className="w-12 h-12 rounded-xl bg-[hsl(var(--primary)/0.12)] flex items-center justify-center mb-5 group-hover:bg-[hsl(var(--primary)/0.2)] transition-colors duration-300">
               <svc.icon className="w-5 h-5 text-primary" />
             </div>
-            <h3 className="font-heading text-lg font-semibold uppercase text-foreground mb-3">{svc.title}</h3>
+            <h3 className="font-semibold text-lg uppercase text-foreground mb-3">{svc.title}</h3>
             <p className="text-[13px] text-muted-foreground leading-relaxed mb-5">{svc.desc}</p>
             <a
               href="#projects"

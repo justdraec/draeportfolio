@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import ThemeToggle from "./ThemeToggle";
-import iconLogo from "@/assets/iconnbg.png";
 
 const navLinks = [
   { label: "About", href: "#about" },
@@ -51,12 +50,11 @@ const Navigation = () => {
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           className="absolute left-1/2 -translate-x-1/2"
         >
-          <img
-            src={iconLogo}
-            alt="Drae Logo"
-            className="h-[36px] w-auto dark:invert-0 invert"
-            style={{ filter: undefined }}
-          />
+          <span
+            className="text-foreground font-brittany text-[36px] leading-none select-none"
+          >
+            D
+          </span>
         </button>
 
         {/* Theme Toggle */}

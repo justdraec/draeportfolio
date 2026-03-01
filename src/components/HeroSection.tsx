@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-import draePhoto from "@/assets/drae-about.png";
+import draePhoto from "@/assets/drae-hero.png";
 
 const HeroSection = () => {
   const scrollTo = (id: string) => {
@@ -53,7 +53,7 @@ const HeroSection = () => {
             src={draePhoto}
             alt="Drae Cabatit — AI Automation Specialist"
             className="h-[400px] md:h-[500px] lg:h-[600px] w-auto object-contain"
-            style={{ mixBlendMode: "multiply", filter: "contrast(1.1) brightness(1.05)" }}
+            style={{ filter: "contrast(1.05) brightness(1.02)" }}
             loading="eager"
           />
         </motion.div>

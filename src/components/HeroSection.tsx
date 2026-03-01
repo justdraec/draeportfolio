@@ -95,7 +95,7 @@ const HeroSection = () => {
             className="font-display font-bold uppercase text-center leading-[0.85] tracking-[-2px] text-primary"
             style={{ fontSize: "clamp(110px, 22vw, 240px)" }}
           >
-            AI AUTOMATION
+            AUTOMATION
             <br />
             SPECIALIST
           </h1>

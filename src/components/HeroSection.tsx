@@ -23,6 +23,7 @@ const HeroSection = () => {
   const textY = useTransform(scrollYProgress, [0, 1], [0, 150]);
   const opacityFade = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
+  // Mouse-follow on image
   useEffect(() => {
     const isTouch = window.matchMedia("(pointer: coarse)").matches;
     if (isTouch) return;
@@ -31,7 +32,10 @@ const HeroSection = () => {
     const img = imgRef.current;
     if (!section || !img) return;
 
-    let curX = 0, curY = 0, tgtX = 0, tgtY = 0;
+    let curX = 0,
+      curY = 0,
+      tgtX = 0,
+      tgtY = 0;
 
     const onMove = (e: MouseEvent) => {
       const r = section.getBoundingClientRect();
@@ -72,28 +76,14 @@ const HeroSection = () => {
         animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
         transition={{ ...spring, delay: 0.1 }}
         style={{ opacity: opacityFade }}
-        className="text-muted-foreground text-xs md:text-sm uppercase tracking-[3px] mb-8 z-[10]"
+        className="text-muted-foreground text-xs md:text-sm uppercase tracking-[3px] mb-8 z-[4]"
       >
         Building Agentic AI Since — Y:2025
       </motion.p>
 
-      {/*
-        ── LAYER ARCHITECTURE ──────────────────────────────────────────────
-        z-[1]  Text "AUTOMATION SPECIALIST"  ← sits BEHIND the photo
-        z-[3]  Photo (cutout PNG)            ← sits IN FRONT of text
-
-        How it works: your PNG already has a transparent background.
-        Where Drae's body is opaque → text is hidden behind him.
-        Where the PNG is transparent (sides/edges) → text shows through.
-        This is exactly the cactus effect. No blend layer needed.
-        ────────────────────────────────────────────────────────────────────
-      */}
-      <div
-        className="relative w-full flex justify-center items-center"
-        style={{ minHeight: "clamp(300px, 50vw, 520px)" }}
-      >
-
-        {/* ── LAYER 1: Text — BEHIND the photo ── */}
+      {/* Layered hero */}
+      <div className="relative w-full flex flex-col items-center">
+        {/* Giant background text — BIGGER */}
         <motion.div
           initial={{ opacity: 0, scale: 0.85, filter: "blur(20px)" }}
           animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
@@ -102,42 +92,36 @@ const HeroSection = () => {
           className="absolute inset-0 flex items-center justify-center z-[1] pointer-events-none select-none px-[5%]"
         >
           <h1
-            className="font-display font-bold uppercase text-center leading-[0.85] tracking-[-2px]"
+            className="font-display font-bold uppercase text-center leading-[0.85] tracking-[-2px] text-primary"
             style={{ fontSize: "clamp(110px, 22vw, 240px)" }}
           >
-            <span className="text-primary">AUTOMATION</span>
+            AUTOMATION
             <br />
-            <span className="text-white">SPECIALIST</span>
+            SPECIALIST
           </h1>
         </motion.div>
 
-        {/* ── LAYER 2: Photo cutout — IN FRONT of text ── */}
-        {/*
-          z-[3] puts the photo above the text at z-[1].
-          The PNG transparent background means text peeks through
-          wherever Drae's body doesn't cover it — cactus effect ✓
-        */}
+        {/* Photo cutout — slightly smaller */}
         <motion.div
           initial={{ opacity: 0, y: 60, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ ...spring, delay: 0.5 }}
           style={{ y: photoY }}
-          className="relative z-[3] flex justify-center"
+          className="relative z-[2] flex justify-center"
         >
           <div ref={imgRef} className="relative">
             <img
               src={draePhoto}
               alt="Drae Cabatit — AI Automation Specialist"
-              className="h-[300px] md:h-[380px] lg:h-[440px] w-auto object-contain"
+              className="h-[300px] md:h-[380px] lg:h-[440px] w-auto object-contain rounded-[40%_40%_35%_35%]"
               style={{
                 filter: "contrast(1.05) brightness(0.95)",
-                // NO clipPath — let the PNG's natural transparent edges do the work
+                clipPath: "ellipse(45% 50% at 50% 50%)",
               }}
               loading="eager"
             />
           </div>
         </motion.div>
-
       </div>
 
       {/* Sparkle star */}
@@ -145,7 +129,7 @@ const HeroSection = () => {
         initial={{ opacity: 0, scale: 0, rotate: -90 }}
         animate={{ opacity: 1, scale: 1, rotate: 0 }}
         transition={{ type: "spring", stiffness: 120, damping: 18, delay: 0.9 }}
-        className="relative z-[10] mt-6 sparkle-star"
+        className="relative z-[3] mt-6 sparkle-star"
       >
         <StarSVG />
       </motion.div>
@@ -156,7 +140,7 @@ const HeroSection = () => {
         animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
         transition={{ ...spring, delay: 0.7 }}
         style={{ opacity: opacityFade }}
-        className="relative z-[10] mt-6 flex flex-col items-center text-center px-6"
+        className="relative z-[3] mt-6 flex flex-col items-center text-center px-6"
       >
         <p className="text-[15px] md:text-[17px] text-muted-foreground leading-[1.65] max-w-[560px] mb-10">
           I'm Drae Cabatit - an AI automation specialist building intelligent workflows and agentic systems that
@@ -191,7 +175,7 @@ const HeroSection = () => {
           opacity: { delay: 1.4, duration: 0.5 },
           y: { delay: 1.6, duration: 1.5, repeat: Infinity, ease: "easeInOut" },
         }}
-        className="absolute bottom-8 text-muted-foreground text-xs uppercase tracking-[3px] z-[10]"
+        className="absolute bottom-8 text-muted-foreground text-xs uppercase tracking-[3px] z-[4]"
       >
         Scroll
       </motion.div>

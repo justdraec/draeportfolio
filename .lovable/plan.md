@@ -1,17 +1,21 @@
 
 
-## Apply Uploaded HeroSection with Cactus-Style Blend Effect
+## Email Notifications via Resend
 
-The user uploaded a revised `HeroSection_1.tsx` that already implements the requested changes:
+### Step 1: Store Resend API Key
+Use the secrets tool to securely store `RESEND_API_KEY` in the project.
 
-1. **"SPECIALIST" in white** — both text layers use `<span className="text-white">SPECIALIST</span>`
-2. **Text adjusts to image** — `clipPath` removed from the photo so the PNG's natural transparency creates the depth effect; all three layers share one relative container anchored to the photo
-3. **Blend mode inline** — Layer 3 uses `mixBlendMode: "screen"` as an inline style (works with existing `.hero-blend-text` CSS for light theme)
-4. **z-index bumped** on sparkle star and content below to `z-[4]`/`z-[5]`
+### Step 2: Update Edge Function (`supabase/functions/send-contact-notification/index.ts`)
+- After inserting the message into `contact_messages`, call the Resend API to send an email to `draecabatit@gmail.com`
+- Email contains the sender's name, email, and message
+- Use Resend's REST API (`https://api.resend.com/emails`)
+- Send from `onboarding@resend.dev` (Resend's default sandbox sender) unless a custom domain is configured
 
-### Changes
+### Step 3: No frontend changes needed
+The contact form already invokes this edge function — it will automatically start sending email notifications once the function is updated and deployed.
 
+### Files to modify
 | File | Change |
 |------|--------|
-| `src/components/HeroSection.tsx` | Replace with the uploaded file's content — key diffs: split AUTOMATION/SPECIALIST into colored spans, remove `clipPath` and `rounded` from photo, inline `mixBlendMode: "screen"` on layer 3, bump z-indexes on elements below the hero layers |
+| `supabase/functions/send-contact-notification/index.ts` | Add Resend email sending after DB insert |
 

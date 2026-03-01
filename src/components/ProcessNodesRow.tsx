@@ -108,9 +108,7 @@ const IconNode = ({
     <div className="relative">
       <motion.div
         className={`relative flex items-center justify-center rounded-2xl border-2 transition-colors duration-300 cursor-default ${
-          isActive
-            ? "border-primary/50"
-            : "border-border hover:border-muted-foreground/30"
+          isActive ? "border-primary/50" : "border-border hover:border-muted-foreground/30"
         }`}
         style={{
           width: NODE_SIZE,
@@ -129,16 +127,10 @@ const IconNode = ({
               }
             : { scale: 1, boxShadow: "0 0 0px hsl(var(--primary) / 0)" }
         }
-        transition={
-          isActive
-            ? { duration: PULSE_DUR, repeat: Infinity, ease: "easeInOut" }
-            : { duration: 0.3 }
-        }
+        transition={isActive ? { duration: PULSE_DUR, repeat: Infinity, ease: "easeInOut" } : { duration: 0.3 }}
       >
         <step.icon
-          className={`w-8 h-8 transition-colors duration-300 ${
-            isActive ? "text-primary" : "text-muted-foreground"
-          }`}
+          className={`w-8 h-8 transition-colors duration-300 ${isActive ? "text-primary" : "text-muted-foreground"}`}
         />
 
         {/* Port dots on left/right edges */}
@@ -167,14 +159,16 @@ const IconNode = ({
 /* ── Text Card ── */
 const TextCard = ({ step, isActive }: { step: Step; isActive: boolean }) => (
   <div
-  className={`group/card gradient-border-card relative p-6 rounded-xl bg-card/60 border backdrop-blur-sm text-center transform-gpu transition-all duration-200 ease-out w-full hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_14px_35px_hsl(0,0%,0%,0.55)] focus-visible:-translate-y-1 focus-visible:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-      isActive
-        ? "border-primary/25 shadow-[0_0_24px_hsl(var(--primary)/0.08)]"
-        : "border-border"
+    className={`group/card gradient-border-card relative p-6 rounded-xl bg-card/60 border backdrop-blur-sm text-center transform-gpu transition-all duration-200 ease-out w-full hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_14px_35px_hsl(0,0%,0%,0.55)] focus-visible:-translate-y-1 focus-visible:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+      isActive ? "border-primary/25 shadow-[0_0_24px_hsl(var(--primary)/0.08)]" : "border-border"
     }`}
   >
-    <h3 className="text-lg font-semibold mb-2 text-foreground group-hover/card:text-foreground transition-colors duration-200">{step.title}</h3>
-    <p className="text-sm text-muted-foreground leading-relaxed group-hover/card:text-muted-foreground transition-colors duration-200">{step.description}</p>
+    <h3 className="text-lg font-semibold mb-2 text-foreground group-hover/card:text-foreground transition-colors duration-200">
+      {step.title}
+    </h3>
+    <p className="text-sm text-muted-foreground leading-relaxed group-hover/card:text-muted-foreground transition-colors duration-200">
+      {step.description}
+    </p>
   </div>
 );
 
@@ -246,7 +240,7 @@ const ProcessNodesRow = () => {
   };
 
   // Line vertical position: STEP label (~20px) + gap (12px) + half icon + pb-6 offset
-  const lineTop = 20 + 12 + NODE_SIZE / 2 + 3;
+  const lineTop = 20 + 10 + NODE_SIZE / 2 + 3;
 
   // Glow segments: 0→50% for seg0, 50→100% for seg1
   const glowSegments = [
@@ -265,15 +259,12 @@ const ProcessNodesRow = () => {
   const packet = packetRange(activeStep);
 
   return (
-    <div
-      className="relative max-w-4xl mx-auto"
-      onMouseLeave={() => setActiveStep(null)}
-    >
+    <div className="relative max-w-4xl mx-auto" onMouseLeave={() => setActiveStep(null)}>
       {/* ── Desktop ── */}
       <div className="hidden md:block">
         <div className="relative">
           {/* ── Single continuous base line behind all nodes (z-0) ── */}
-           <div
+          <div
             className="absolute pointer-events-none"
             style={{
               top: `${lineTop}px`,
@@ -320,9 +311,7 @@ const ProcessNodesRow = () => {
             ))}
 
             {/* Traveling packet */}
-            <AnimatePresence>
-              {packet && <TravelingPacket from={packet.from} to={packet.to} />}
-            </AnimatePresence>
+            <AnimatePresence>{packet && <TravelingPacket from={packet.from} to={packet.to} />}</AnimatePresence>
           </div>
 
           {/* ── Icons row (z-10, solid bg masks line) ── */}
@@ -364,9 +353,7 @@ const ProcessNodesRow = () => {
               isActive={nodeActive(index)}
               onHover={() => setActiveStep(index)}
             />
-            {index < steps.length - 1 && (
-              <VerticalConnector active={segActive(index)} segIndex={index} />
-            )}
+            {index < steps.length - 1 && <VerticalConnector active={segActive(index)} segIndex={index} />}
           </div>
         ))}
       </div>

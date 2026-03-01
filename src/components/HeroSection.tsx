@@ -81,9 +81,19 @@ const HeroSection = () => {
         Building Agentic AI Since — Y:2025
       </motion.p>
 
-      {/* Layered hero */}
-      <div className="relative w-full flex flex-col items-center">
-        {/* Giant background text — BIGGER */}
+      {/* ─── Layered hero: single relative container anchors all 3 layers ─── */}
+      {/*
+          LAYER ARCHITECTURE (cactus-style depth):
+          z-[1] → Giant background text  — sits BEHIND the photo
+          z-[2] → Photo (cutout PNG)     — sits IN FRONT of text
+          z-[3] → Blend overlay text     — mix-blend-mode lets photo "cut through"
+
+          The trick: all three layers share the SAME relative container,
+          so the text is always anchored to the photo, not the full section.
+      */}
+      <div className="relative w-full flex justify-center items-center">
+
+        {/* ── LAYER 1: Background text — behind photo ── */}
         <motion.div
           initial={{ opacity: 0, scale: 0.85, filter: "blur(20px)" }}
           animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
@@ -92,16 +102,17 @@ const HeroSection = () => {
           className="absolute inset-0 flex items-center justify-center z-[1] pointer-events-none select-none px-[5%]"
         >
           <h1
-            className="font-display font-bold uppercase text-center leading-[0.85] tracking-[-2px] text-primary"
+            className="font-display font-bold uppercase text-center leading-[0.85] tracking-[-2px]"
             style={{ fontSize: "clamp(110px, 22vw, 240px)" }}
           >
-            AUTOMATION
+            {/* AUTOMATION keeps primary color, SPECIALIST is white */}
+            <span className="text-primary">AUTOMATION</span>
             <br />
-            SPECIALIST
+            <span className="text-white">SPECIALIST</span>
           </h1>
         </motion.div>
 
-        {/* Photo cutout — slightly smaller */}
+        {/* ── LAYER 2: Photo cutout — IN FRONT of text, BEHIND the blend layer ── */}
         <motion.div
           initial={{ opacity: 0, y: 60, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -113,17 +124,27 @@ const HeroSection = () => {
             <img
               src={draePhoto}
               alt="Drae Cabatit — AI Automation Specialist"
-              className="h-[300px] md:h-[380px] lg:h-[440px] w-auto object-contain rounded-[40%_40%_35%_35%]"
+              className="h-[300px] md:h-[380px] lg:h-[440px] w-auto object-contain"
               style={{
+                // ✅ clipPath REMOVED — the PNG cutout's natural transparent
+                //    edges are what create the subject-over-text effect.
+                //    Clipping it to an ellipse was fighting against that.
                 filter: "contrast(1.05) brightness(0.95)",
-                clipPath: "ellipse(45% 50% at 50% 50%)",
               }}
               loading="eager"
             />
           </div>
         </motion.div>
 
-        {/* Foreground text layer — blends through photo */}
+        {/* ── LAYER 3: Foreground blend text — sits on top, blends with photo ── */}
+        {/*
+            mix-blend-mode: multiply on a light-bg site (or screen on dark-bg)
+            makes the text "disappear" where the photo subject is opaque,
+            creating the illusion that the subject is poking through/in front.
+            Adjust blend mode to match your site's background:
+              - Dark background → use "screen"
+              - Light background → use "multiply"
+        */}
         <motion.div
           initial={{ opacity: 0, scale: 0.85, filter: "blur(20px)" }}
           animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
@@ -132,23 +153,27 @@ const HeroSection = () => {
           className="absolute inset-0 flex items-center justify-center z-[3] pointer-events-none select-none px-[5%]"
         >
           <h1
-            aria-hidden="true"
-            className="font-display font-bold uppercase text-center leading-[0.85] tracking-[-2px] text-primary opacity-50 hero-blend-text"
-            style={{ fontSize: "clamp(110px, 22vw, 240px)" }}
+            className="font-display font-bold uppercase text-center leading-[0.85] tracking-[-2px]"
+            style={{
+              fontSize: "clamp(110px, 22vw, 240px)",
+              mixBlendMode: "screen", // ← change to "multiply" if site bg is light
+            }}
           >
-            AUTOMATION
+            <span className="text-primary">AUTOMATION</span>
             <br />
-            SPECIALIST
+            <span className="text-white">SPECIALIST</span>
           </h1>
         </motion.div>
+
       </div>
+      {/* ─────────────────────────────────────────────────────────────────── */}
 
       {/* Sparkle star */}
       <motion.div
         initial={{ opacity: 0, scale: 0, rotate: -90 }}
         animate={{ opacity: 1, scale: 1, rotate: 0 }}
         transition={{ type: "spring", stiffness: 120, damping: 18, delay: 0.9 }}
-        className="relative z-[3] mt-6 sparkle-star"
+        className="relative z-[4] mt-6 sparkle-star"
       >
         <StarSVG />
       </motion.div>
@@ -159,7 +184,7 @@ const HeroSection = () => {
         animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
         transition={{ ...spring, delay: 0.7 }}
         style={{ opacity: opacityFade }}
-        className="relative z-[3] mt-6 flex flex-col items-center text-center px-6"
+        className="relative z-[4] mt-6 flex flex-col items-center text-center px-6"
       >
         <p className="text-[15px] md:text-[17px] text-muted-foreground leading-[1.65] max-w-[560px] mb-10">
           I'm Drae Cabatit - an AI automation specialist building intelligent workflows and agentic systems that
@@ -194,7 +219,7 @@ const HeroSection = () => {
           opacity: { delay: 1.4, duration: 0.5 },
           y: { delay: 1.6, duration: 1.5, repeat: Infinity, ease: "easeInOut" },
         }}
-        className="absolute bottom-8 text-muted-foreground text-xs uppercase tracking-[3px] z-[4]"
+        className="absolute bottom-8 text-muted-foreground text-xs uppercase tracking-[3px] z-[5]"
       >
         Scroll
       </motion.div>

@@ -38,7 +38,7 @@ const HeroSection = () => {
             className="font-display font-bold uppercase text-center leading-[0.9] tracking-[-2px] text-primary"
             style={{ fontSize: "clamp(48px, 12vw, 180px)" }}
           >
-            BUILDING THE FUTURE OF WORK
+            AI Automation Specialist
           </h1>
         </motion.div>
 

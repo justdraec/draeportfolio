@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import draeIcon from "@/assets/drae-icon.png";
 
 const navLinks = [
   { label: "HOME", href: "#hero" },
@@ -42,7 +43,6 @@ const Navigation = () => {
 
   return (
     <>
-      {/* Fixed top bar */}
       <motion.header
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -54,7 +54,6 @@ const Navigation = () => {
         }`}
       >
         <nav className="container mx-auto px-6 py-5 flex items-center justify-between">
-          {/* Hamburger button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="relative z-[60] p-2 text-foreground hover:text-primary transition-colors"
@@ -63,24 +62,27 @@ const Navigation = () => {
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
 
-          {/* Center logo */}
+          {/* Center logo — icon image */}
           <a
             href="#"
-            className="font-signature text-[28px] leading-none absolute left-1/2 -translate-x-1/2 text-foreground hover:text-primary transition-colors z-[60]"
+            className="absolute left-1/2 -translate-x-1/2 z-[60] hover:opacity-80 transition-opacity"
             onClick={(e) => {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });
               setIsOpen(false);
             }}
           >
-            Drae
+            <img
+              src={draeIcon}
+              alt="Drae logo"
+              className="h-10 w-auto invert"
+            />
           </a>
 
           <div className="w-10" />
         </nav>
       </motion.header>
 
-      {/* Fullscreen overlay */}
       <AnimatePresence>
         {isOpen && (
           <motion.div

@@ -38,7 +38,7 @@ const projects: Project[] = [
     tools: ["n8n"],
     badge: "Featured",
     emoji: "🔍",
-    gradientBg: "linear-gradient(135deg, #1A1A1A, #2A2A2A)",
+    gradientBg: "linear-gradient(135deg, hsl(0 0% 8%), hsl(0 0% 12%))",
     workflowImage: workflowOpportunitySurfacer,
     techStack: ["n8n", "apify", "openai", "googlesheets"],
     techPills: ["n8n", "Apify", "Pinecone", "OpenAI", "Sheets"],
@@ -59,7 +59,7 @@ const projects: Project[] = [
     tools: ["make"],
     badge: "Live",
     emoji: "📞",
-    gradientBg: "linear-gradient(135deg, #1A1A2E, #2A2A3E)",
+    gradientBg: "linear-gradient(135deg, hsl(0 0% 8%), hsl(0 0% 14%))",
     workflowImage: workflowVoiceAgent,
     techStack: ["make", "vapi", "openai", "googlesheets", "apify"],
     techPills: ["n8n", "Gemini", "VAPI", "Sheets"],
@@ -79,7 +79,7 @@ const projects: Project[] = [
     impact: "Fully offline AI document processing",
     tools: ["n8n"],
     emoji: "📚",
-    gradientBg: "linear-gradient(135deg, #1A1A2A, #2A1A3A)",
+    gradientBg: "linear-gradient(135deg, hsl(0 0% 7%), hsl(0 0% 11%))",
     workflowImage: workflowInboxManager,
     techStack: ["n8n", "openai"],
     techPills: ["LangflowAI", "Ollama", "ChromaDB", "RAG"],
@@ -98,7 +98,7 @@ const projects: Project[] = [
     impact: "Manual prospecting → automated lead lists with enriched data",
     tools: ["n8n"],
     emoji: "🕷️",
-    gradientBg: "linear-gradient(135deg, #1A2A1A, #2A3A2A)",
+    gradientBg: "linear-gradient(135deg, hsl(0 0% 8%), hsl(0 0% 13%))",
     workflowImage: workflowMarketScraper,
     techStack: ["n8n", "apify", "openai", "googlesheets"],
     techPills: ["n8n", "Apify", "OpenAI", "Sheets"],
@@ -154,11 +154,8 @@ const ProjectsSection = () => {
           variants={stagger}
           className="flex flex-col md:flex-row md:items-end justify-between mb-12"
         >
-          <div>
-            <motion.div variants={fadeUp}><SectionLabel label="Work" /></motion.div>
-            <motion.h2 variants={fadeUp} className="font-heading font-bold uppercase text-3xl md:text-5xl leading-[1.05] tracking-[-1px]">
-              Selected<br /><span className="text-primary">Projects</span>
-            </motion.h2>
+          <div className="flex-1">
+            <motion.div variants={fadeUp}><SectionLabel label="Projects" /></motion.div>
           </div>
           <motion.div variants={fadeUp} className="mt-4 md:mt-0">
             <div className="flex gap-2">
@@ -168,9 +165,9 @@ const ProjectsSection = () => {
                   variant="outline"
                   size="sm"
                   onClick={() => setToolFilter(f.value)}
-                  className={`text-xs uppercase tracking-wider ${
+                  className={`text-xs uppercase tracking-wider rounded-full ${
                     toolFilter === f.value
-                      ? "bg-primary text-primary-foreground border-primary hover:bg-[hsl(var(--orange-hover))]"
+                      ? "bg-primary text-primary-foreground border-primary hover:bg-[hsl(var(--neon-hover))]"
                       : "border-border text-muted-foreground hover:border-foreground hover:text-foreground"
                   }`}
                 >
@@ -184,7 +181,7 @@ const ProjectsSection = () => {
         {/* Cards Grid */}
         <motion.div
           key={toolFilter}
-          className="grid md:grid-cols-2 lg:grid-cols-2 gap-6"
+          className="grid md:grid-cols-2 gap-6"
           variants={stagger}
           initial="hidden"
           animate="visible"
@@ -201,21 +198,20 @@ const ProjectsSection = () => {
                   className={isExpanded ? "col-span-full" : ""}
                 >
                   <Card
-                    className={`group card-hover cursor-pointer bg-card border border-[hsl(var(--foreground)/0.04)] shadow-[0_4px_20px_rgba(0,0,0,0.04)] rounded-2xl overflow-hidden ${
+                    className={`group card-hover cursor-pointer bg-card border border-border shadow-none rounded-2xl overflow-hidden ${
                       isExpanded ? "ring-1 ring-primary/30" : ""
                     }`}
                     onClick={() => setExpandedProject(isExpanded ? null : project.id)}
                   >
                     {/* Image Area */}
-                    <div className="relative h-[220px] flex items-center justify-center" style={{ background: project.gradientBg }}>
+                    <div className="relative h-[220px] flex items-center justify-center rounded-t-2xl overflow-hidden" style={{ background: project.gradientBg }}>
                       {project.badge && (
                         <span className="absolute top-4 left-4 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider bg-primary text-primary-foreground rounded-full">
                           {project.badge}
                         </span>
                       )}
                       <span className="text-[56px]">{project.emoji}</span>
-                      {/* Decorative circles */}
-                      <svg className="absolute inset-0 w-full h-full opacity-[0.06]" viewBox="0 0 400 220">
+                      <svg className="absolute inset-0 w-full h-full opacity-[0.04]" viewBox="0 0 400 220">
                         <circle cx="340" cy="40" r="60" fill="none" stroke="white" strokeWidth="1" />
                         <circle cx="60" cy="180" r="40" fill="none" stroke="white" strokeWidth="1" />
                       </svg>
@@ -231,10 +227,7 @@ const ProjectsSection = () => {
                       </p>
                       <div className="flex flex-wrap gap-2">
                         {project.techPills.map((pill) => (
-                          <span
-                            key={pill}
-                            className="px-3 py-1 text-[11px] font-medium text-primary bg-[hsl(var(--primary)/0.06)] rounded-full"
-                          >
+                          <span key={pill} className="px-3 py-1 text-[11px] font-medium text-primary bg-[hsl(var(--primary)/0.08)] rounded-full">
                             {pill}
                           </span>
                         ))}
@@ -243,13 +236,7 @@ const ProjectsSection = () => {
 
                     <AnimatePresence initial={false}>
                       {isExpanded && (
-                        <motion.div
-                          key="content"
-                          initial="hidden"
-                          animate="visible"
-                          exit="exit"
-                          variants={expandContentVariants}
-                        >
+                        <motion.div key="content" initial="hidden" animate="visible" exit="exit" variants={expandContentVariants}>
                           <CardContent className="px-7 pb-7 pt-0 border-t border-border mt-2">
                             <motion.div
                               initial={{ opacity: 0, y: -10, scale: 0.98 }}
@@ -297,7 +284,7 @@ const ProjectsSection = () => {
             variant="outline"
             size="lg"
             onClick={() => document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" })}
-            className="border-border text-foreground hover:bg-foreground hover:text-background hover:border-foreground transition-all"
+            className="border-border text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all rounded-full"
           >
             Discuss an Automation for Your Business
             <ArrowRight className="ml-2 w-4 h-4" />

@@ -4,14 +4,13 @@ import AboutSection from "@/components/AboutSection";
 import ServicesSection from "@/components/ServicesSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import StackSection from "@/components/StackSection";
-
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import FloatingSquares from "@/components/FloatingSquares";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background arc-pattern relative">
+    <div className="min-h-screen bg-background relative">
       <FloatingSquares />
       <Navigation />
       <main>

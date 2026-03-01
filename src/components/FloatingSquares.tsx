@@ -1,31 +1,33 @@
-const squares = [
-  { top: "12%", left: "3%", rotate: -15, type: "solid" as const },
-  { top: "35%", left: "5%", rotate: 22, type: "outline" as const },
-  { top: "58%", right: "4%", rotate: -8, type: "dark" as const },
-  { top: "75%", left: "7%", rotate: 30, type: "solid" as const },
-  { top: "22%", right: "6%", rotate: 12, type: "outline" as const },
-  { top: "88%", left: "4%", rotate: -20, type: "dark" as const },
-  { top: "48%", right: "3%", rotate: 18, type: "solid" as const },
+/* Sparkle star decorations scattered across the page */
+const sparkles = [
+  { top: "15%", left: "8%", size: 20, delay: 0 },
+  { top: "45%", right: "6%", size: 16, delay: 0.5 },
+  { top: "70%", left: "5%", size: 14, delay: 1 },
+  { top: "85%", right: "8%", size: 18, delay: 1.5 },
 ];
+
+const StarSVG = ({ size }: { size: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
+  </svg>
+);
 
 const FloatingSquares = () => (
   <>
-    {squares.map((sq, i) => (
+    {sparkles.map((sp, i) => (
       <div
         key={i}
-        className="floating-square hidden lg:block"
+        className="fixed text-primary pointer-events-none z-[1] hidden lg:block sparkle-star"
         style={{
-          top: sq.top,
-          left: sq.left,
-          right: sq.right,
-          transform: `rotate(${sq.rotate}deg)`,
-          ...(sq.type === "solid"
-            ? { background: "hsl(var(--primary))", opacity: 0.45 }
-            : sq.type === "outline"
-              ? { border: "2px solid hsl(var(--primary))", opacity: 0.5 }
-              : { background: "hsl(var(--foreground))", opacity: 0.1 }),
+          top: sp.top,
+          left: sp.left,
+          right: sp.right,
+          animationDelay: `${sp.delay}s`,
+          opacity: 0.5,
         }}
-      />
+      >
+        <StarSVG size={sp.size} />
+      </div>
     ))}
   </>
 );

@@ -245,8 +245,8 @@ const ProcessNodesRow = () => {
     return i <= activeStep;
   };
 
-  // Line vertical position: STEP label (~20px) + gap (12px) + half icon
-  const lineTop = 20 + 12 + NODE_SIZE / 2;
+  // Line vertical position: STEP label (~20px) + gap (12px) + half icon + pb-6 offset
+  const lineTop = 20 + 12 + NODE_SIZE / 2 + 3;
 
   // Glow segments: 0→50% for seg0, 50→100% for seg1
   const glowSegments = [

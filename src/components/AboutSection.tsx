@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import SectionLabel from "./SectionLabel";
-import draePhoto from "@/assets/drae-about.png";
+import draePhoto from "@/assets/drae-about-3.png";
 
 const spring = { type: "spring" as const, stiffness: 70, damping: 20 };
 const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.12 } } };

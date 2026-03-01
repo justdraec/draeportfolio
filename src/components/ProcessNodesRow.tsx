@@ -28,7 +28,7 @@ const steps: Step[] = [
     number: "02",
     title: "Design & Build in n8n / Make",
     description:
-      "I design and implement a production-ready workflow in n8n or Make.com that automates the process—integrating with your existing tools wherever possible.",
+      "I design and implement a production-ready workflow in n8n or Make.com that automates the process, integrating with your existing tools wherever possible.",
   },
   {
     icon: CheckCircle,
@@ -290,7 +290,6 @@ const ProcessNodesRow = () => {
                 transition={{ duration: 0.5, ease: "easeOut", delay: i * 0.12 }}
               />
             ))}
-
           </div>
 
           {/* ── Icons row (z-10, solid bg masks line) ── */}

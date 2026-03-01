@@ -52,15 +52,15 @@ const TravelingPacket = ({ from, to }: { from: string; to: string }) => (
     }}
   >
     <div
-      className="w-4 h-4 rounded-full -translate-x-1/2 -translate-y-1/2 absolute top-1/2 left-1/2"
+      className="w-4 h-4 rounded-full -translate-x-1/2 -translate-y-1/2 absolute top-1/2 left-1/2 process-packet-glow"
       style={{ background: LINE_COLOR, opacity: 0.2, filter: "blur(6px)" }}
     />
     <div
-      className="w-2.5 h-2.5 rounded-full -translate-x-1/2 -translate-y-1/2 absolute top-1/2 left-1/2"
+      className="w-2.5 h-2.5 rounded-full -translate-x-1/2 -translate-y-1/2 absolute top-1/2 left-1/2 process-packet-dot"
       style={{ background: LINE_COLOR, boxShadow: `0 0 6px ${LINE_COLOR}` }}
     />
     <div
-      className="w-1 h-1 rounded-full -translate-x-1/2 -translate-y-1/2 absolute top-1/2 left-1/2"
+      className="w-1 h-1 rounded-full -translate-x-1/2 -translate-y-1/2 absolute top-1/2 left-1/2 process-packet-core"
       style={{ background: "white", opacity: 0.9 }}
     />
   </motion.div>
@@ -69,7 +69,7 @@ const TravelingPacket = ({ from, to }: { from: string; to: string }) => (
 /* ── Port dot on left/right edge of icon ── */
 const PortDot = ({ side, isActive }: { side: "left" | "right"; isActive: boolean }) => (
   <div
-    className="absolute top-1/2 -translate-y-1/2 w-3 h-3 rounded-full border-2 transition-all duration-300"
+    className="absolute top-1/2 -translate-y-1/2 w-3 h-3 rounded-full border-2 transition-all duration-300 process-port-dot"
     style={{
       [side]: "-7px",
       backgroundColor: isActive ? LINE_COLOR : "hsl(var(--muted))",
@@ -107,7 +107,7 @@ const IconNode = ({
     {/* Icon box — SOLID background to mask line behind it */}
     <div className="relative">
       <motion.div
-        className={`relative flex items-center justify-center rounded-2xl border-2 transition-colors duration-300 cursor-default ${
+        className={`process-node-box relative flex items-center justify-center rounded-2xl border-2 transition-colors duration-300 cursor-default ${
           isActive ? "border-primary/50" : "border-border hover:border-muted-foreground/30"
         }`}
         style={{
@@ -130,7 +130,7 @@ const IconNode = ({
         transition={isActive ? { duration: PULSE_DUR, repeat: Infinity, ease: "easeInOut" } : { duration: 0.3 }}
       >
         <step.icon
-          className={`w-8 h-8 transition-colors duration-300 ${isActive ? "text-primary" : "text-muted-foreground"}`}
+          className={`process-node-icon w-8 h-8 transition-colors duration-300 ${isActive ? "text-primary" : "text-muted-foreground"}`}
         />
 
         {/* Port dots on left/right edges */}
@@ -145,10 +145,10 @@ const IconNode = ({
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
             transition={{ type: "spring", stiffness: 500, damping: 25 }}
-            className="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-background border-2 border-primary flex items-center justify-center shadow-[0_0_12px_hsl(var(--primary)/0.4)]"
+            className="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-background border-2 border-primary flex items-center justify-center shadow-[0_0_12px_hsl(var(--primary)/0.4)] process-checkmark"
             style={{ zIndex: 30 }}
           >
-            <Check className="w-3.5 h-3.5 text-primary" />
+            <Check className="w-3.5 h-3.5 text-primary process-checkmark-icon" />
           </motion.div>
         )}
       </AnimatePresence>
@@ -159,7 +159,7 @@ const IconNode = ({
 /* ── Text Card ── */
 const TextCard = ({ step, isActive }: { step: Step; isActive: boolean }) => (
   <div
-    className={`group/card gradient-border-card relative p-6 rounded-2xl bg-card/60 border backdrop-blur-sm text-center transform-gpu transition-all duration-200 ease-out w-full hover:-translate-y-1 hover:scale-[1.02] hover:border-primary hover:shadow-[0_14px_35px_hsl(0,0%,0%,0.55)] focus-visible:-translate-y-1 focus-visible:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+    className={`group/card gradient-border-card process-step-card relative p-6 rounded-2xl bg-card/60 border backdrop-blur-sm text-center transform-gpu transition-all duration-200 ease-out w-full hover:-translate-y-1 hover:scale-[1.02] hover:border-primary hover:shadow-[0_14px_35px_hsl(0,0%,0%,0.55)] focus-visible:-translate-y-1 focus-visible:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
       isActive ? "border-primary/25 shadow-[0_0_24px_hsl(var(--primary)/0.08)]" : "border-border"
     }`}
   >
@@ -183,7 +183,7 @@ const VerticalConnector = ({ active, segIndex }: { active: boolean; segIndex: nu
       transition={{ duration: 0.5, ease: "easeOut", delay: segIndex * 0.15 }}
     >
       <div
-        className="w-[3.5px] h-full rounded-full"
+        className="w-[3.5px] h-full rounded-full process-connector-line"
         style={{
           background: LINE_COLOR,
           boxShadow: `0 0 8px ${LINE_COLOR}, 0 0 16px hsl(var(--primary) / 0.3)`,
@@ -274,7 +274,7 @@ const ProcessNodesRow = () => {
             {glowSegments.map((seg, i) => (
               <motion.div
                 key={i}
-                className="absolute top-1/2 -translate-y-1/2 h-[3.5px] rounded-full pointer-events-none"
+                className="absolute top-1/2 -translate-y-1/2 h-[3.5px] rounded-full pointer-events-none process-connector-line"
                 style={{
                   left: seg.left,
                   width: seg.width,

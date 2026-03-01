@@ -285,6 +285,46 @@
   text-shadow: 0 0 8px rgba(18,18,18,0.35);
 }
 
+/* ── Light mode process section overrides ── */
+[data-theme="light"] .process-node-box {
+  border-color: #121212 !important;
+  box-shadow: 0 0 8px 2px rgba(18,18,18,0.20) !important;
+}
+[data-theme="light"] .process-node-icon {
+  color: #121212 !important;
+}
+[data-theme="light"] .process-port-dot {
+  background-color: #121212 !important;
+  border-color: #121212 !important;
+  box-shadow: 0 0 8px rgba(18,18,18,0.30) !important;
+}
+[data-theme="light"] .process-connector-line {
+  background: #121212 !important;
+  box-shadow: 0 0 4px rgba(18,18,18,0.30) !important;
+  filter: drop-shadow(0 0 4px rgba(18,18,18,0.25));
+}
+[data-theme="light"] .process-packet-glow {
+  background: #121212 !important;
+}
+[data-theme="light"] .process-packet-dot {
+  background: #121212 !important;
+  box-shadow: 0 0 6px rgba(18,18,18,0.4) !important;
+}
+[data-theme="light"] .process-checkmark {
+  border-color: #121212 !important;
+  box-shadow: 0 0 12px rgba(18,18,18,0.25) !important;
+}
+[data-theme="light"] .process-checkmark-icon {
+  color: #121212 !important;
+}
+[data-theme="light"] .process-step-card {
+  border-color: #121212 !important;
+  box-shadow: 0 0 10px 2px rgba(18,18,18,0.12) !important;
+}
+[data-theme="light"] .process-step-card:hover {
+  border-color: #121212 !important;
+}
+
 /* ── Project cards ── */
 .project-card {
   background: radial-gradient(ellipse at 30% 70%, #1c1c1c 0%, #0d0d0d 100%);

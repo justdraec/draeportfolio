@@ -36,21 +36,13 @@ const ContactSection = () => {
 
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Left */}
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={stagger}
-          >
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={stagger}>
             <motion.p variants={fadeUp} className="text-[17px] text-muted-foreground leading-relaxed max-w-md mb-8">
               Looking to start a project or you need consultation? Feel free to contact me.
             </motion.p>
             <motion.div variants={fadeUp} className="space-y-3">
-              <p className="text-foreground text-sm">Cagayan de Oro, Philippines</p>
-              <a
-                href="mailto:draecabatit@gmail.com"
-                className="block text-primary text-sm font-medium hover:underline"
-              >
+              <p className="text-foreground text-sm">Manila, Philippines</p>
+              <a href="mailto:draecabatit@gmail.com" className="block text-primary text-sm font-medium hover:underline">
                 draecabatit@gmail.com
               </a>
               <a

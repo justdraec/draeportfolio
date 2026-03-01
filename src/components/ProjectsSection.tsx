@@ -1,7 +1,6 @@
-import { useState, useRef, useCallback } from "react";
-import { ArrowRight } from "lucide-react";
+import { useState, useRef, useCallback, useEffect } from "react";
+import { ArrowRight, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import SectionLabel from "./SectionLabel";
 import workflowInboxManager from "@/assets/workflow-inbox-manager.png";
@@ -15,7 +14,6 @@ interface Project {
   title: string;
   impact: string;
   iconType: "funnel" | "mic" | "stack" | "sync";
-  gradientBg: string;
   challenge: string;
   solution: string[];
   result: string;
@@ -30,7 +28,6 @@ const projects: Project[] = [
     title: "Opportunity Surfacer RAG Agent",
     impact: "Hours of daily research → fully automated pipeline",
     iconType: "funnel",
-    gradientBg: "radial-gradient(ellipse at 30% 70%, #1c1c1c 0%, #0d0d0d 100%)",
     workflowImage: workflowOpportunitySurfacer,
     techPills: ["n8n", "Apify", "Pinecone", "OpenAI", "Sheets"],
     challenge: "Finding job posts that match a client's target title and salary range is a tedious manual process.",
@@ -48,7 +45,6 @@ const projects: Project[] = [
     title: "AI Lead Qualifier + Voice Caller",
     impact: "Eliminated the follow-up gap · 100% qualified pipeline",
     iconType: "mic",
-    gradientBg: "radial-gradient(ellipse at 30% 70%, #1c1c1c 0%, #0d0d0d 100%)",
     workflowImage: workflowVoiceAgent,
     techPills: ["Make", "Gemini", "VAPI", "Sheets"],
     challenge: "A service-based agency was losing speed-to-lead momentum.",
@@ -66,7 +62,6 @@ const projects: Project[] = [
     title: "Smart Inbox Manager",
     impact: "Automated email triage + AI-drafted responses",
     iconType: "stack",
-    gradientBg: "radial-gradient(ellipse at 30% 70%, #1c1c1c 0%, #0d0d0d 100%)",
     workflowImage: workflowInboxManager,
     techPills: ["n8n", "Outlook", "OpenAI", "RAG"],
     challenge: "Sorting through dozens of daily emails manually and drafting individual responses was consuming hours of productive time.",
@@ -83,7 +78,6 @@ const projects: Project[] = [
     title: "Business Website Scraper & Lead Engine",
     impact: "Manual prospecting → automated lead lists with enriched data",
     iconType: "sync",
-    gradientBg: "radial-gradient(ellipse at 30% 70%, #1c1c1c 0%, #0d0d0d 100%)",
     workflowImage: workflowMarketScraper,
     techPills: ["n8n", "Apify", "OpenAI", "Sheets"],
     challenge: "Building targeted prospect lists from business websites required hours of manual research and data entry.",
@@ -130,136 +124,201 @@ const SyncIcon = () => (
 const iconMap = { funnel: FunnelIcon, mic: MicIcon, stack: StackIcon, sync: SyncIcon };
 
 const spring = { type: "spring" as const, stiffness: 70, damping: 20 };
-const ease = [0.25, 0.1, 0.25, 1] as const;
-
-const expandContentVariants = {
-  hidden: { opacity: 0, y: 12 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease, staggerChildren: 0.06 } },
-  exit: { opacity: 0, y: 8, transition: { duration: 0.2, ease } },
-};
-const childVariants = {
-  hidden: { opacity: 0, y: 10 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease } },
-  exit: { opacity: 0, y: 6, transition: { duration: 0.15 } },
-};
 const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } };
 const fadeUp = {
   hidden: { opacity: 0, y: 40, filter: "blur(8px)" },
   visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { ...spring } },
 };
 
-const ProjectCard = ({ project, isExpanded, onClick }: { project: Project; isExpanded: boolean; onClick: () => void }) => {
+/* ───── Project Card ───── */
+const ProjectCard = ({
+  project,
+  onClick,
+}: {
+  project: Project;
+  onClick: () => void;
+}) => {
   const Icon = iconMap[project.iconType];
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [pillPos, setPillPos] = useState({ x: 0, y: 0 });
+  const [hovered, setHovered] = useState(false);
+
+  const handleMouseMove = useCallback((e: React.MouseEvent) => {
+    const rect = cardRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    setPillPos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+  }, []);
 
   return (
-    <motion.div
-      layout
-      variants={fadeUp}
-      whileHover={!isExpanded ? { y: -6, scale: 1.01 } : undefined}
-      transition={{ layout: { duration: 0.35, ease: [0.25, 0.1, 0.25, 1] }, type: "spring", stiffness: 300, damping: 20 }}
-      className={isExpanded ? "col-span-full" : ""}
-    >
-      <Card
-        className="group cursor-pointer border border-border shadow-none rounded-2xl overflow-hidden transition-all duration-300 hover:border-primary hover:bg-[hsl(72,89%,60%,0.08)] hover:shadow-[0_0_0_2px_hsl(var(--primary)),0_0_40px_rgba(212,245,60,0.25)]"
-        style={{ background: "transparent" }}
+    <motion.div variants={fadeUp} whileHover={{ y: -6, scale: 1.01 }} transition={{ type: "spring", stiffness: 300, damping: 20 }}>
+      <div
+        ref={cardRef}
+        className="group relative cursor-pointer rounded-2xl overflow-hidden border border-border"
+        style={{
+          background: "radial-gradient(ellipse at 30% 70%, #1c1c1c 0%, #0d0d0d 100%)",
+          aspectRatio: "16/10",
+          transition: "box-shadow 0.3s ease",
+          boxShadow: hovered ? "0 0 0 2px #d4f53c, 0 0 28px rgba(212,245,60,0.12)" : "none",
+        }}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onMouseMove={handleMouseMove}
         onClick={onClick}
       >
-        {/* Icon Area */}
-        <div
-          className="relative flex items-center justify-center overflow-hidden"
-          style={{ background: project.gradientBg, aspectRatio: isExpanded ? undefined : "16/10", minHeight: isExpanded ? 180 : undefined }}
-        >
+        {/* Preview image — always in DOM, opacity toggles */}
+        <img
+          src={project.workflowImage}
+          alt=""
+          aria-hidden
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+          style={{
+            opacity: hovered ? 0.18 : 0,
+            transition: "opacity 0.4s ease",
+            zIndex: 1,
+          }}
+        />
+
+        {/* Icon — always centered */}
+        <div className="absolute inset-0 flex items-center justify-center" style={{ zIndex: 2 }}>
           <Icon />
-          {/* Title + tech overlay on hover — slides up */}
-          <div className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out bg-gradient-to-t from-black/80 via-black/50 to-transparent p-5 pt-10">
-            <p className="font-semibold text-[15px] text-white leading-tight">{project.title}</p>
-            <p className="text-[11px] text-white/60 mt-1 uppercase tracking-wider">{project.techPills.join(" · ")}</p>
-          </div>
         </div>
 
-        {/* Expanded content */}
-        <AnimatePresence initial={false}>
-          {isExpanded && (
-            <motion.div key="content" initial="hidden" animate="visible" exit="exit" variants={expandContentVariants}>
-              <CardHeader className="p-7 pb-4">
-                <p className="text-[11px] uppercase tracking-wider text-muted-foreground mb-2">{project.tag}</p>
-                <h3 className="font-semibold text-xl uppercase mb-2 text-primary">{project.title}</h3>
-                <p className="text-[13px] text-muted-foreground leading-relaxed mb-4">{project.impact}</p>
-                <div className="flex flex-wrap gap-2">
-                  {project.techPills.map((pill) => (
-                    <span key={pill} className="px-3 py-1 text-[11px] font-medium text-primary bg-[hsl(var(--primary)/0.08)] rounded-full">{pill}</span>
-                  ))}
-                </div>
-              </CardHeader>
-              <CardContent className="px-7 pb-7 pt-0 border-t border-border mt-2">
-                <motion.div
-                  initial={{ opacity: 0, y: -10, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.3, delay: 0.05 } }}
-                  exit={{ opacity: 0, y: -8, scale: 0.98, transition: { duration: 0.18 } }}
-                  className="mt-6 mb-6 rounded-xl overflow-hidden border border-border"
-                >
-                  <img src={project.workflowImage} alt={`${project.title} workflow`} className="w-full h-auto" />
-                </motion.div>
-                <div className="grid md:grid-cols-3 gap-6">
-                  <motion.div variants={childVariants}>
-                    <h4 className="font-semibold text-sm uppercase mb-2">The Challenge</h4>
-                    <p className="text-[13px] text-muted-foreground">{project.challenge}</p>
-                  </motion.div>
-                  <motion.div variants={childVariants}>
-                    <h4 className="font-semibold text-sm uppercase mb-2">The Solution</h4>
-                    <ul className="space-y-2">
-                      {project.solution.map((s, i) => (
-                        <li key={i} className="text-[13px] text-muted-foreground">{s}</li>
-                      ))}
-                    </ul>
-                  </motion.div>
-                  <motion.div variants={childVariants}>
-                    <h4 className="font-semibold text-sm uppercase mb-2">The Impact</h4>
-                    <p className="text-[13px] text-muted-foreground">{project.result}</p>
-                  </motion.div>
-                </div>
-              </CardContent>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </Card>
+        {/* Cursor-following pill */}
+        <div
+          className="absolute pointer-events-none"
+          style={{
+            left: pillPos.x,
+            top: pillPos.y,
+            transform: "translate(-50%, -50%)",
+            opacity: hovered ? 1 : 0,
+            transition: "opacity 0.18s ease",
+            zIndex: 30,
+            background: "#d4f53c",
+            color: "#0a0a0a",
+            borderRadius: 999,
+            padding: "10px 20px",
+            whiteSpace: "nowrap",
+          }}
+        >
+          <p style={{ fontWeight: 700, fontSize: 14, lineHeight: 1.3 }}>{project.title}</p>
+          <p style={{ fontSize: 10, textTransform: "uppercase", letterSpacing: "0.05em", color: "rgba(0,0,0,0.55)", lineHeight: 1.4 }}>
+            {project.techPills.join(" · ")}
+          </p>
+        </div>
+      </div>
     </motion.div>
   );
 };
 
+/* ───── Project Modal ───── */
+const ProjectModal = ({ project, onClose }: { project: Project; onClose: () => void }) => {
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    document.addEventListener("keydown", handler);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", handler);
+      document.body.style.overflow = "";
+    };
+  }, [onClose]);
+
+  return (
+    <motion.div
+      className="fixed inset-0 flex items-center justify-center p-4"
+      style={{ zIndex: 500, background: "rgba(0,0,0,0.92)", backdropFilter: "blur(8px)" }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.3 }}
+      onClick={onClose}
+    >
+      <motion.div
+        className="relative w-full overflow-y-auto"
+        style={{ maxWidth: 900, maxHeight: "90vh", background: "#141414", borderRadius: 16, padding: 48 }}
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 40 }}
+        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Close */}
+        <button onClick={onClose} className="absolute top-5 right-6 text-white hover:text-primary transition-colors" style={{ zIndex: 10 }}>
+          <X size={28} />
+        </button>
+
+        {/* Image */}
+        <img
+          src={project.workflowImage}
+          alt={`${project.title} workflow`}
+          className="w-full rounded-lg"
+          style={{ maxHeight: 420, objectFit: "cover" }}
+        />
+
+        {/* Title */}
+        <h3 className="font-bold text-white mt-7" style={{ fontSize: 42, fontFamily: "'Bebas Neue', sans-serif", lineHeight: 1.1 }}>
+          {project.title}
+        </h3>
+
+        {/* Tech pills */}
+        <div className="flex flex-wrap gap-2 mt-4">
+          {project.techPills.map((pill) => (
+            <span
+              key={pill}
+              className="uppercase"
+              style={{
+                background: "#1f1f1f",
+                color: "#d4f53c",
+                fontSize: 11,
+                padding: "4px 12px",
+                borderRadius: 999,
+                border: "1px solid #2a2a2a",
+                letterSpacing: "0.04em",
+              }}
+            >
+              {pill}
+            </span>
+          ))}
+        </div>
+
+        {/* Description sections */}
+        <div className="mt-6 space-y-6">
+          <div>
+            <h4 className="font-semibold text-sm uppercase mb-2 text-primary">The Challenge</h4>
+            <p style={{ fontSize: 15, color: "#aaaaaa", lineHeight: 1.75 }}>{project.challenge}</p>
+          </div>
+          <div>
+            <h4 className="font-semibold text-sm uppercase mb-2 text-primary">The Solution</h4>
+            <ul className="space-y-2">
+              {project.solution.map((s, i) => (
+                <li key={i} style={{ fontSize: 15, color: "#aaaaaa", lineHeight: 1.75 }}>{s}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-semibold text-sm uppercase mb-2 text-primary">The Impact</h4>
+            <p style={{ fontSize: 15, color: "#aaaaaa", lineHeight: 1.75 }}>{project.result}</p>
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+};
+
+/* ───── Section ───── */
 const ProjectsSection = () => {
-  const [expandedProject, setExpandedProject] = useState<string | null>(null);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   return (
     <section id="projects" className="py-24 relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={stagger}
-          className="mb-12"
-        >
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={stagger} className="mb-12">
           <motion.div variants={fadeUp}><SectionLabel label="Projects" /></motion.div>
         </motion.div>
 
-        <motion.div
-          className="grid md:grid-cols-2 gap-4"
-          variants={stagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-        >
-          <AnimatePresence mode="popLayout">
-            {projects.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                isExpanded={expandedProject === project.id}
-                onClick={() => setExpandedProject(expandedProject === project.id ? null : project.id)}
-              />
-            ))}
-          </AnimatePresence>
+        <motion.div className="grid md:grid-cols-2 gap-4" variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }}>
+          {projects.map((project) => (
+            <ProjectCard key={project.id} project={project} onClick={() => setSelectedProject(project)} />
+          ))}
         </motion.div>
 
         <motion.div
@@ -280,6 +339,11 @@ const ProjectsSection = () => {
           </Button>
         </motion.div>
       </div>
+
+      {/* Modal */}
+      <AnimatePresence>
+        {selectedProject && <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />}
+      </AnimatePresence>
     </section>
   );
 };

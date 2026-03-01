@@ -159,7 +159,7 @@ const IconNode = ({
 /* ── Text Card ── */
 const TextCard = ({ step, isActive }: { step: Step; isActive: boolean }) => (
   <div
-    className={`group/card gradient-border-card relative p-6 rounded-xl bg-card/60 border backdrop-blur-sm text-center transform-gpu transition-all duration-200 ease-out w-full hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_14px_35px_hsl(0,0%,0%,0.55)] focus-visible:-translate-y-1 focus-visible:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+    className={`group/card gradient-border-card relative p-6 rounded-2xl bg-card/60 border backdrop-blur-sm text-center transform-gpu transition-all duration-200 ease-out w-full hover:-translate-y-1 hover:scale-[1.02] hover:border-primary hover:shadow-[0_14px_35px_hsl(0,0%,0%,0.55)] focus-visible:-translate-y-1 focus-visible:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
       isActive ? "border-primary/25 shadow-[0_0_24px_hsl(var(--primary)/0.08)]" : "border-border"
     }`}
   >

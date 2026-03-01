@@ -95,8 +95,8 @@ const IconNode = ({
   <div className="flex flex-col items-center gap-3 shrink-0 relative z-10">
     {/* STEP label */}
     <motion.div
-      className={`text-xs font-bold tracking-[0.2em] uppercase transition-colors duration-300 ${
-        isActive ? "text-primary" : "text-muted-foreground"
+      className={`text-xs font-bold tracking-[0.2em] uppercase transition-all duration-300 step-label ${
+        isActive ? "text-foreground step-label-active" : "text-foreground/70"
       }`}
       animate={isActive ? { scale: 1.05 } : { scale: 1 }}
       transition={{ duration: 0.2 }}

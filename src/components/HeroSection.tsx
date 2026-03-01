@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useEffect } from "react";
-import draePhoto from "@/assets/drae-about.png";
+import draePhoto from "@/assets/drae-about-2.png";
 
 const spring = { type: "spring" as const, stiffness: 80, damping: 20 };
 

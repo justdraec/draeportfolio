@@ -325,41 +325,68 @@
   border-color: #121212 !important;
 }
 
-/* ── Project cards (dark mode default) ── */
+/* ── Project cards (dark mode) ── */
 [data-theme="dark"] .project-card {
-  background: #121212 !important;
+  background-color: #D4F53C !important;
   border: 1.5px solid #D4F53C !important;
+  transition: all 0.25s ease !important;
 }
-[data-theme="dark"] .project-card:hover {
-  background: #D4F53C !important;
-  border-color: #121212 !important;
-}
-[data-theme="dark"] .project-card:hover svg {
+[data-theme="dark"] .project-card svg,
+[data-theme="dark"] .project-card .placeholder-icon {
+  color: #121212 !important;
   fill: #121212 !important;
   stroke: #121212 !important;
 }
+[data-theme="dark"] .project-card:hover {
+  background-color: #121212 !important;
+  border-color: #121212 !important;
+}
+[data-theme="dark"] .project-card:hover svg,
+[data-theme="dark"] .project-card:hover .placeholder-icon,
+[data-theme="dark"] .project-card:hover p,
+[data-theme="dark"] .project-card:hover span {
+  color: #FBFBF9 !important;
+  fill: #FBFBF9 !important;
+  stroke: #FBFBF9 !important;
+}
 [data-theme="dark"] .project-card-overlay {
-  background: #d4f53c;
+  background: #D4F53C;
 }
 [data-theme="dark"] .project-card:hover .project-card-overlay {
   opacity: 0 !important;
 }
-[data-theme="dark"] .project-card-label {
-  background: #D4F53C;
-  color: #121212;
+/* Label badge — default: dark bg, lime text */
+[data-theme="dark"] .project-card .project-card-label {
+  background-color: #121212 !important;
+  transition: all 0.25s ease !important;
 }
+[data-theme="dark"] .project-card .project-card-label-title {
+  color: #D4F53C !important;
+  transition: all 0.25s ease !important;
+}
+[data-theme="dark"] .project-card .project-card-label-stack {
+  color: #D4F53C !important;
+  transition: all 0.25s ease !important;
+}
+/* Label badge — hover: lime bg, dark text */
 [data-theme="dark"] .project-card:hover .project-card-label {
-  background: #121212;
-  color: #D4F53C;
+  background-color: #D4F53C !important;
+}
+[data-theme="dark"] .project-card:hover .project-card-label-title {
+  color: #121212 !important;
+}
+[data-theme="dark"] .project-card:hover .project-card-label-stack {
+  color: #121212 !important;
 }
 .project-card-label-title {
   color: inherit;
 }
-[data-theme="dark"] .project-card-label-stack {
-  color: #121212;
-}
-[data-theme="dark"] .project-card:hover .project-card-label-stack {
-  color: #D4F53C;
+/* Override any active/featured states */
+[data-theme="dark"] .project-card.active,
+[data-theme="dark"] .project-card.featured,
+[data-theme="dark"] .project-card[data-active="true"] {
+  background-color: #D4F53C !important;
+  border: 1.5px solid #D4F53C !important;
 }
 
 /* Light mode project cards — override dark mode inversions */

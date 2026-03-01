@@ -264,8 +264,8 @@ const ProcessNodesRow = () => {
               top: `${lineTop}px`,
               /* Start/end at icon edges: each column is 30% wide centered,
                  first icon center ≈ 15%, last ≈ 85%, half icon ≈ 4% */
-              left: "19%",
-              right: "19%",
+              left: "17%",
+              right: "17%",
               height: "2px",
               zIndex: 0,
             }}

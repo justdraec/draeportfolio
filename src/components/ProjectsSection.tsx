@@ -119,6 +119,7 @@ const toolFilters: { value: FilterType; label: string }[] = [
   { value: "make", label: "Make.com" },
 ];
 
+const spring = { type: "spring" as const, stiffness: 70, damping: 20 };
 const ease = [0.25, 0.1, 0.25, 1] as const;
 
 const expandContentVariants = {
@@ -132,10 +133,10 @@ const childVariants = {
   exit: { opacity: 0, y: 6, transition: { duration: 0.15 } },
 };
 
-const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.08 } } };
+const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } };
 const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
+  hidden: { opacity: 0, y: 40, filter: "blur(8px)" },
+  visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { ...spring } },
 };
 
 const ProjectsSection = () => {
@@ -165,7 +166,7 @@ const ProjectsSection = () => {
                   variant="outline"
                   size="sm"
                   onClick={() => setToolFilter(f.value)}
-                  className={`text-xs uppercase tracking-wider rounded-full ${
+                  className={`text-xs uppercase tracking-wider rounded-full transition-all duration-300 ${
                     toolFilter === f.value
                       ? "bg-primary text-primary-foreground border-primary hover:bg-[hsl(var(--neon-hover))]"
                       : "border-border text-muted-foreground hover:border-foreground hover:text-foreground"
@@ -194,11 +195,12 @@ const ProjectsSection = () => {
                   key={project.id}
                   layout
                   variants={fadeUp}
-                  transition={{ layout: { duration: 0.35, ease: [0.25, 0.1, 0.25, 1] } }}
+                  whileHover={!isExpanded ? { y: -6, scale: 1.01 } : undefined}
+                  transition={{ layout: { duration: 0.35, ease: [0.25, 0.1, 0.25, 1] }, type: "spring", stiffness: 300, damping: 20 }}
                   className={isExpanded ? "col-span-full" : ""}
                 >
                   <Card
-                    className={`group card-hover cursor-pointer bg-card border border-border shadow-none rounded-2xl overflow-hidden ${
+                    className={`group cursor-pointer bg-card border border-border shadow-none rounded-2xl overflow-hidden hover:border-primary/30 hover:shadow-[0_16px_50px_hsl(var(--primary)/0.08)] transition-colors duration-300 ${
                       isExpanded ? "ring-1 ring-primary/30" : ""
                     }`}
                     onClick={() => setExpandedProject(isExpanded ? null : project.id)}
@@ -210,7 +212,7 @@ const ProjectsSection = () => {
                           {project.badge}
                         </span>
                       )}
-                      <span className="text-[56px]">{project.emoji}</span>
+                      <span className="text-[56px] group-hover:scale-110 transition-transform duration-500">{project.emoji}</span>
                       <svg className="absolute inset-0 w-full h-full opacity-[0.04]" viewBox="0 0 400 220">
                         <circle cx="340" cy="40" r="60" fill="none" stroke="white" strokeWidth="1" />
                         <circle cx="60" cy="180" r="40" fill="none" stroke="white" strokeWidth="1" />
@@ -219,7 +221,7 @@ const ProjectsSection = () => {
 
                     <CardHeader className="p-7 pb-4">
                       <p className="text-[11px] uppercase tracking-wider text-muted-foreground mb-2">{project.tag}</p>
-                      <h3 className="font-heading text-xl font-semibold uppercase mb-2 group-hover:text-primary transition-colors">
+                      <h3 className="font-heading text-xl font-semibold uppercase mb-2 group-hover:text-primary transition-colors duration-300">
                         {project.title}
                       </h3>
                       <p className="text-[13px] text-muted-foreground leading-relaxed mb-4">
@@ -279,17 +281,23 @@ const ProjectsSection = () => {
           <div className="text-center py-12 text-muted-foreground">No projects match the selected filters.</div>
         )}
 
-        <div className="text-center mt-12">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ ...spring, delay: 0.3 }}
+          className="text-center mt-12"
+        >
           <Button
             variant="outline"
             size="lg"
             onClick={() => document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" })}
-            className="border-border text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all rounded-full"
+            className="border-border text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all rounded-full active:scale-95"
           >
             Discuss an Automation for Your Business
             <ArrowRight className="ml-2 w-4 h-4" />
           </Button>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

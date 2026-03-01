@@ -2,10 +2,12 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import SectionLabel from "./SectionLabel";
 
-const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.08 } } };
+const spring = { type: "spring" as const, stiffness: 70, damping: 20 };
+
+const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } };
 const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
+  hidden: { opacity: 0, y: 40, filter: "blur(8px)" },
+  visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { ...spring } },
 };
 
 const ContactSection = () => {
@@ -77,7 +79,7 @@ const ContactSection = () => {
                 placeholder="Your Name"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full bg-card border border-border rounded-xl px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:bg-[hsl(var(--primary)/0.03)] focus:outline-none transition-all"
+                className="w-full bg-card border border-border rounded-xl px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:bg-[hsl(var(--primary)/0.03)] focus:outline-none transition-all duration-300"
                 required
               />
               <input
@@ -85,7 +87,7 @@ const ContactSection = () => {
                 placeholder="Email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full bg-card border border-border rounded-xl px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:bg-[hsl(var(--primary)/0.03)] focus:outline-none transition-all"
+                className="w-full bg-card border border-border rounded-xl px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:bg-[hsl(var(--primary)/0.03)] focus:outline-none transition-all duration-300"
                 required
               />
             </motion.div>
@@ -94,17 +96,19 @@ const ContactSection = () => {
                 placeholder="Message..."
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                className="w-full min-h-[140px] bg-card border border-border rounded-xl px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:bg-[hsl(var(--primary)/0.03)] focus:outline-none transition-all resize-y"
+                className="w-full min-h-[140px] bg-card border border-border rounded-xl px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:bg-[hsl(var(--primary)/0.03)] focus:outline-none transition-all duration-300 resize-y"
                 required
               />
             </motion.div>
             <motion.div variants={fadeUp}>
-              <button
+              <motion.button
                 type="submit"
-                className="w-full bg-primary text-primary-foreground py-4 rounded-xl text-sm font-semibold uppercase tracking-[1px] hover:bg-[hsl(var(--neon-hover))] hover:shadow-[0_8px_24px_hsl(var(--primary)/0.3)] transition-all duration-300"
+                whileHover={{ scale: 1.02, y: -2 }}
+                whileTap={{ scale: 0.97 }}
+                className="w-full bg-primary text-primary-foreground py-4 rounded-xl text-sm font-semibold uppercase tracking-[1px] hover:bg-[hsl(var(--neon-hover))] hover:shadow-[0_12px_32px_hsl(var(--primary)/0.35)] transition-all duration-300"
               >
                 Send
-              </button>
+              </motion.button>
             </motion.div>
           </motion.form>
         </div>

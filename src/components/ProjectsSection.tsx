@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { ArrowRight, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -139,30 +139,15 @@ const ProjectCard = ({
   onClick: () => void;
 }) => {
   const Icon = iconMap[project.iconType];
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [pillPos, setPillPos] = useState({ x: 0, y: 0 });
-  const [hovered, setHovered] = useState(false);
-
-  const handleMouseMove = useCallback((e: React.MouseEvent) => {
-    const rect = cardRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    setPillPos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-  }, []);
 
   return (
     <motion.div variants={fadeUp} whileHover={{ y: -6, scale: 1.01 }} transition={{ type: "spring", stiffness: 300, damping: 20 }}>
       <div
-        ref={cardRef}
-        className="group relative cursor-pointer rounded-2xl overflow-hidden border border-border"
+        className="group relative cursor-pointer rounded-2xl overflow-hidden border border-border hover:shadow-[0_0_0_2px_#d4f53c,0_0_28px_rgba(212,245,60,0.12)] transition-shadow duration-300"
         style={{
           background: "radial-gradient(ellipse at 30% 70%, #1c1c1c 0%, #0d0d0d 100%)",
           aspectRatio: "16/10",
-          transition: "box-shadow 0.3s ease",
-          boxShadow: hovered ? "0 0 0 2px #d4f53c, 0 0 28px rgba(212,245,60,0.12)" : "none",
         }}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        onMouseMove={handleMouseMove}
         onClick={onClick}
       >
         {/* Preview image — always in DOM, opacity toggles */}
@@ -170,12 +155,8 @@ const ProjectCard = ({
           src={project.workflowImage}
           alt=""
           aria-hidden
-          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-          style={{
-            opacity: hovered ? 0.18 : 0,
-            transition: "opacity 0.4s ease",
-            zIndex: 1,
-          }}
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-0 group-hover:opacity-[0.18] transition-opacity duration-[400ms] ease-in-out"
+          style={{ zIndex: 1 }}
         />
 
         {/* Icon — always centered */}
@@ -183,27 +164,22 @@ const ProjectCard = ({
           <Icon />
         </div>
 
-        {/* Cursor-following pill */}
+        {/* Slide-up label from bottom-left */}
         <div
-          className="absolute pointer-events-none"
+          className="absolute bottom-5 left-5 pointer-events-none translate-y-[120%] opacity-0 group-hover:translate-y-0 group-hover:opacity-100"
           style={{
-            left: pillPos.x,
-            top: pillPos.y,
-            transform: "translate(-50%, -50%)",
-            opacity: hovered ? 1 : 0,
-            transition: "opacity 0.18s ease",
-            zIndex: 30,
+            zIndex: 20,
             background: "#d4f53c",
             color: "#0a0a0a",
-            borderRadius: 999,
-            padding: "10px 20px",
-            whiteSpace: "nowrap",
+            borderRadius: 8,
+            padding: "10px 18px 12px 18px",
+            transition: "transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease",
           }}
         >
-          <p style={{ fontWeight: 700, fontSize: 14, lineHeight: 1.3 }}>{project.title}</p>
-          <p style={{ fontSize: 10, textTransform: "uppercase", letterSpacing: "0.05em", color: "rgba(0,0,0,0.55)", lineHeight: 1.4 }}>
+          <span style={{ fontWeight: 700, fontSize: 14, lineHeight: 1.2, display: "block" }}>{project.title}</span>
+          <span style={{ fontSize: 10, fontWeight: 400, color: "rgba(0,0,0,0.55)", textTransform: "uppercase", letterSpacing: "0.06em", marginTop: 3, display: "block" }}>
             {project.techPills.join(" · ")}
-          </p>
+          </span>
         </div>
       </div>
     </motion.div>

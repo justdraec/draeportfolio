@@ -97,7 +97,7 @@ const HeroSection = () => {
           >
             AUTOMATION
             <br />
-            SPECIALIST
+            <span className="text-white">SPECIALIST</span>
           </h1>
         </motion.div>
 

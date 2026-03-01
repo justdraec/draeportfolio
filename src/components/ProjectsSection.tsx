@@ -9,15 +9,11 @@ import workflowVoiceAgent from "@/assets/workflow-voice-agent.png";
 import workflowMarketScraper from "@/assets/workflow-market-scraper.png";
 import workflowOpportunitySurfacer from "@/assets/workflow-opportunity-surfacer.png";
 
-type FilterType = "all" | "n8n" | "make";
-
 interface Project {
   id: string;
   tag: string;
   title: string;
   impact: string;
-  tools: FilterType[];
-  badge?: string;
   iconType: "funnel" | "mic" | "stack" | "sync";
   gradientBg: string;
   challenge: string;
@@ -33,8 +29,6 @@ const projects: Project[] = [
     tag: "Lead Gen · Recruitment",
     title: "Opportunity Surfacer RAG Agent",
     impact: "Hours of daily research → fully automated pipeline",
-    tools: ["n8n"],
-    badge: "Featured",
     iconType: "funnel",
     gradientBg: "radial-gradient(ellipse at 30% 70%, #1c1c1c 0%, #0d0d0d 100%)",
     workflowImage: workflowOpportunitySurfacer,
@@ -53,8 +47,6 @@ const projects: Project[] = [
     tag: "Lead Gen · Sales",
     title: "AI Lead Qualifier + Voice Caller",
     impact: "Eliminated the follow-up gap · 100% qualified pipeline",
-    tools: ["make"],
-    badge: "Live",
     iconType: "mic",
     gradientBg: "radial-gradient(ellipse at 30% 70%, #1c1c1c 0%, #0d0d0d 100%)",
     workflowImage: workflowVoiceAgent,
@@ -73,7 +65,6 @@ const projects: Project[] = [
     tag: "Operations · Communication",
     title: "Local RAG Agent",
     impact: "Fully offline AI document processing",
-    tools: ["n8n"],
     iconType: "stack",
     gradientBg: "radial-gradient(ellipse at 30% 70%, #1c1c1c 0%, #0d0d0d 100%)",
     workflowImage: workflowInboxManager,
@@ -91,7 +82,6 @@ const projects: Project[] = [
     tag: "Lead Gen · Data",
     title: "Business Website Scraper & Lead Engine",
     impact: "Manual prospecting → automated lead lists with enriched data",
-    tools: ["n8n"],
     iconType: "sync",
     gradientBg: "radial-gradient(ellipse at 30% 70%, #1c1c1c 0%, #0d0d0d 100%)",
     workflowImage: workflowMarketScraper,
@@ -139,12 +129,6 @@ const SyncIcon = () => (
 
 const iconMap = { funnel: FunnelIcon, mic: MicIcon, stack: StackIcon, sync: SyncIcon };
 
-const toolFilters: { value: FilterType; label: string }[] = [
-  { value: "all", label: "All Projects" },
-  { value: "n8n", label: "n8n" },
-  { value: "make", label: "Make.com" },
-];
-
 const spring = { type: "spring" as const, stiffness: 70, damping: 20 };
 const ease = [0.25, 0.1, 0.25, 1] as const;
 
@@ -165,24 +149,7 @@ const fadeUp = {
 };
 
 const ProjectCard = ({ project, isExpanded, onClick }: { project: Project; isExpanded: boolean; onClick: () => void }) => {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const pillRef = useRef<HTMLDivElement>(null);
   const Icon = iconMap[project.iconType];
-
-  const onMouseMove = useCallback((e: React.MouseEvent) => {
-    if (!cardRef.current || !pillRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    pillRef.current.style.left = (e.clientX - rect.left) + "px";
-    pillRef.current.style.top = (e.clientY - rect.top) + "px";
-  }, []);
-
-  const onMouseEnter = useCallback(() => {
-    if (pillRef.current) pillRef.current.style.opacity = "1";
-  }, []);
-
-  const onMouseLeave = useCallback(() => {
-    if (pillRef.current) pillRef.current.style.opacity = "0";
-  }, []);
 
   return (
     <motion.div
@@ -193,13 +160,9 @@ const ProjectCard = ({ project, isExpanded, onClick }: { project: Project; isExp
       className={isExpanded ? "col-span-full" : ""}
     >
       <Card
-        ref={cardRef}
-        className="group cursor-pointer border border-border shadow-none rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-[0_0_0_2px_hsl(var(--primary)),0_0_24px_hsl(var(--primary)/0.15)]"
+        className="group cursor-pointer border border-border shadow-none rounded-2xl overflow-hidden transition-all duration-300 hover:border-[#d4f53c] hover:shadow-[0_0_0_2px_#d4f53c,0_0_30px_rgba(212,245,60,0.2)]"
         style={{ background: "transparent" }}
         onClick={onClick}
-        onMouseMove={onMouseMove}
-        onMouseEnter={onMouseEnter}
-        onMouseLeave={onMouseLeave}
       >
         {/* Icon Area */}
         <div
@@ -207,10 +170,10 @@ const ProjectCard = ({ project, isExpanded, onClick }: { project: Project; isExp
           style={{ background: project.gradientBg, aspectRatio: isExpanded ? undefined : "16/10", minHeight: isExpanded ? 180 : undefined }}
         >
           <Icon />
-          {/* Pill */}
-          <div ref={pillRef} className="project-pill">
-            <span className="pill-title">{project.title}</span>
-            <span className="pill-stack">{project.techPills.join(" · ")}</span>
+          {/* Title + tech overlay on hover — slides up */}
+          <div className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out bg-gradient-to-t from-black/80 via-black/50 to-transparent p-5 pt-10">
+            <p className="font-semibold text-[15px] text-white leading-tight">{project.title}</p>
+            <p className="text-[11px] text-white/60 mt-1 uppercase tracking-wider">{project.techPills.join(" · ")}</p>
           </div>
         </div>
 
@@ -265,9 +228,7 @@ const ProjectCard = ({ project, isExpanded, onClick }: { project: Project; isExp
 };
 
 const ProjectsSection = () => {
-  const [toolFilter, setToolFilter] = useState<FilterType>("all");
   const [expandedProject, setExpandedProject] = useState<string | null>(null);
-  const filteredProjects = toolFilter === "all" ? projects : projects.filter((p) => p.tools.includes(toolFilter));
 
   return (
     <section id="projects" className="py-24 relative overflow-hidden">
@@ -277,41 +238,20 @@ const ProjectsSection = () => {
           whileInView="visible"
           viewport={{ once: true, amount: 0.3 }}
           variants={stagger}
-          className="flex flex-col md:flex-row md:items-end justify-between mb-12"
+          className="mb-12"
         >
-          <div className="flex-1">
-            <motion.div variants={fadeUp}><SectionLabel label="Projects" /></motion.div>
-          </div>
-          <motion.div variants={fadeUp} className="mt-4 md:mt-0">
-            <div className="flex gap-2">
-              {toolFilters.map((f) => (
-                <Button
-                  key={f.value}
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setToolFilter(f.value)}
-                  className={`text-xs uppercase tracking-wider rounded-full transition-all duration-300 ${
-                    toolFilter === f.value
-                      ? "bg-primary text-primary-foreground border-primary hover:bg-primary/90"
-                      : "border-border text-muted-foreground hover:border-foreground hover:text-foreground"
-                  }`}
-                >
-                  {f.label}
-                </Button>
-              ))}
-            </div>
-          </motion.div>
+          <motion.div variants={fadeUp}><SectionLabel label="Projects" /></motion.div>
         </motion.div>
 
         <motion.div
-          key={toolFilter}
           className="grid md:grid-cols-2 gap-4"
           variants={stagger}
           initial="hidden"
-          animate="visible"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
         >
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => (
+            {projects.map((project) => (
               <ProjectCard
                 key={project.id}
                 project={project}
@@ -321,10 +261,6 @@ const ProjectsSection = () => {
             ))}
           </AnimatePresence>
         </motion.div>
-
-        {filteredProjects.length === 0 && (
-          <div className="text-center py-12 text-muted-foreground">No projects match the selected filters.</div>
-        )}
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}

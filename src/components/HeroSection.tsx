@@ -77,7 +77,7 @@ const HeroSection = () => {
 
       {/* Layered hero */}
       <div className="relative w-full flex flex-col items-center">
-        {/* Giant background text */}
+        {/* Giant background text — BIGGER */}
         <motion.div
           initial={{ opacity: 0, scale: 0.85, filter: "blur(20px)" }}
           animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
@@ -87,13 +87,13 @@ const HeroSection = () => {
         >
           <h1
             className="font-display font-bold uppercase text-center leading-[0.85] tracking-[-2px] text-primary"
-            style={{ fontSize: "clamp(96px, 18vw, 200px)" }}
+            style={{ fontSize: "clamp(110px, 22vw, 240px)" }}
           >
             DRAE<br />CABATIT
           </h1>
         </motion.div>
 
-        {/* Photo cutout with mouse-follow wrapper */}
+        {/* Photo cutout — slightly smaller */}
         <motion.div
           initial={{ opacity: 0, y: 60, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -105,7 +105,7 @@ const HeroSection = () => {
             <img
               src={draePhoto}
               alt="Drae Cabatit — AI Automation Specialist"
-              className="h-[350px] md:h-[450px] lg:h-[520px] w-auto object-contain rounded-[40%_40%_35%_35%]"
+              className="h-[300px] md:h-[380px] lg:h-[440px] w-auto object-contain rounded-[40%_40%_35%_35%]"
               style={{
                 filter: "contrast(1.05) brightness(0.95)",
                 clipPath: "ellipse(45% 50% at 50% 50%)",

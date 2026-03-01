@@ -14,10 +14,11 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Space Grotesk", "system-ui", "sans-serif"],
+        sans: ["Inter", "system-ui", "sans-serif"],
         display: ["Bebas Neue", "system-ui", "sans-serif"],
         heading: ["Oswald", "system-ui", "sans-serif"],
-        body: ["Space Grotesk", "system-ui", "sans-serif"],
+        body: ["Inter", "system-ui", "sans-serif"],
+        signature: ["Caveat", "cursive"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -62,12 +63,6 @@ export default {
           "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
-        },
-        neon: {
-          DEFAULT: "hsl(var(--neon))",
-          hover: "hsl(var(--neon-hover))",
-          light: "hsl(var(--neon-light))",
-          bg: "hsl(var(--neon-bg) / 0.06)",
         },
         dark: "hsl(var(--dark))",
       },

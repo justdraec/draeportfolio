@@ -14,10 +14,12 @@ const logoNames: Record<TechStackKey, string> = {
   googledocs: "Docs", outlook: "Outlook", apify: "Apify",
 };
 
+const spring = { type: "spring" as const, stiffness: 70, damping: 20 };
+
 const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.08 } } };
 const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
+  hidden: { opacity: 0, y: 40, filter: "blur(8px)" },
+  visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { ...spring } },
 };
 
 const StackSection = () => (
@@ -36,17 +38,17 @@ const StackSection = () => (
       </motion.div>
 
       <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.6, delay: 0.1 }}
+        transition={{ ...spring, delay: 0.15 }}
       >
         <div className="marquee-container">
           <div className="marquee-track marquee-left">
             {[...row1, ...row1].map((tech, i) => (
               <div
                 key={`r1-${i}`}
-                className="flex-shrink-0 flex items-center gap-3 px-7 py-4 bg-card border border-border rounded-xl hover:border-primary hover:bg-[hsl(var(--primary)/0.04)] transition-all duration-300"
+                className="flex-shrink-0 flex items-center gap-3 px-7 py-4 bg-card border border-border rounded-xl hover:border-primary hover:bg-[hsl(var(--primary)/0.04)] hover:scale-105 transition-all duration-300"
               >
                 <TechStackLogos techs={[tech]} size="sm" tileMode />
                 <span className="text-sm font-medium text-foreground whitespace-nowrap">{logoNames[tech]}</span>

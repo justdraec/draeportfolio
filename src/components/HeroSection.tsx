@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import draePhoto from "@/assets/drae-about.png";
 
 const StarSVG = () => (
@@ -7,18 +8,33 @@ const StarSVG = () => (
   </svg>
 );
 
+const spring = { type: "spring" as const, stiffness: 80, damping: 20 };
+const springFast = { type: "spring" as const, stiffness: 120, damping: 18 };
+
 const HeroSection = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  // Parallax: photo moves slower than text
+  const photoY = useTransform(scrollYProgress, [0, 1], [0, 80]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, 150]);
+  const opacityFade = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
+
   const scrollTo = (id: string) => {
     document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center pt-[100px] pb-20 overflow-hidden">
+    <section ref={sectionRef} className="relative min-h-screen flex flex-col items-center justify-center pt-[100px] pb-20 overflow-hidden">
       {/* Small tagline above title */}
       <motion.p
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
+        initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
+        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+        transition={{ ...spring, delay: 0.1 }}
+        style={{ opacity: opacityFade }}
         className="text-muted-foreground text-xs md:text-sm uppercase tracking-[3px] mb-8 z-[4]"
       >
         Building Agentic AI Since — Y:2024
@@ -26,11 +42,12 @@ const HeroSection = () => {
 
       {/* Layered hero container */}
       <div className="relative w-full flex flex-col items-center">
-        {/* Giant background text (z-1) */}
+        {/* Giant background text (z-1) — parallax scroll */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
+          initial={{ opacity: 0, scale: 0.85, filter: "blur(20px)" }}
+          animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+          transition={{ ...spring, delay: 0.3 }}
+          style={{ y: textY }}
           className="absolute inset-0 flex items-center justify-center z-[1] pointer-events-none select-none px-[5%]"
         >
           <h1
@@ -41,11 +58,12 @@ const HeroSection = () => {
           </h1>
         </motion.div>
 
-        {/* Photo cutout (z-2) — rounded/oval mask like the reference */}
+        {/* Photo cutout (z-2) — slides up with parallax */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
+          initial={{ opacity: 0, y: 60, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ ...spring, delay: 0.5 }}
+          style={{ y: photoY }}
           className="relative z-[2] flex justify-center"
         >
           <div className="relative">
@@ -63,47 +81,56 @@ const HeroSection = () => {
         </motion.div>
       </div>
 
-      {/* Sparkle star */}
+      {/* Sparkle star — pops in with rotation */}
       <motion.div
-        initial={{ opacity: 0, scale: 0 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.4, delay: 0.6 }}
+        initial={{ opacity: 0, scale: 0, rotate: -90 }}
+        animate={{ opacity: 1, scale: 1, rotate: 0 }}
+        transition={{ ...springFast, delay: 0.9 }}
         className="relative z-[3] mt-6 sparkle-star"
       >
         <StarSVG />
       </motion.div>
 
-      {/* Content below photo (z-3) */}
+      {/* Content below photo (z-3) — staggered fade-up */}
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.5 }}
+        initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
+        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+        transition={{ ...spring, delay: 0.7 }}
+        style={{ opacity: opacityFade }}
         className="relative z-[3] mt-6 flex flex-col items-center text-center px-6"
       >
         <p className="text-[15px] md:text-[17px] text-muted-foreground leading-[1.65] max-w-[560px] mb-10">
           I'm Drae — an AI automation specialist building intelligent workflows and agentic systems that transform manual processes into scalable operations.
         </p>
-        <div className="flex flex-wrap justify-center gap-4">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ ...spring, delay: 0.95 }}
+          className="flex flex-wrap justify-center gap-4"
+        >
           <button
             onClick={() => scrollTo("#projects")}
-            className="bg-primary text-primary-foreground px-9 py-3.5 rounded-full text-sm font-semibold uppercase tracking-[1px] hover:bg-[hsl(var(--neon-hover))] hover:-translate-y-0.5 hover:shadow-[0_8px_24px_hsl(var(--primary)/0.3)] transition-all duration-300"
+            className="bg-primary text-primary-foreground px-9 py-3.5 rounded-full text-sm font-semibold uppercase tracking-[1px] hover:bg-[hsl(var(--neon-hover))] hover:-translate-y-1 hover:shadow-[0_12px_32px_hsl(var(--primary)/0.35)] active:scale-95 transition-all duration-300"
           >
             See My Work
           </button>
           <button
             onClick={() => scrollTo("#contact")}
-            className="px-9 py-3.5 rounded-full text-sm font-semibold uppercase tracking-[1px] border-2 border-border text-foreground bg-transparent hover:bg-foreground hover:text-background hover:border-foreground transition-all duration-300"
+            className="px-9 py-3.5 rounded-full text-sm font-semibold uppercase tracking-[1px] border-2 border-border text-foreground bg-transparent hover:bg-foreground hover:text-background hover:border-foreground hover:-translate-y-1 active:scale-95 transition-all duration-300"
           >
             Get In Touch
           </button>
-        </div>
+        </motion.div>
       </motion.div>
 
-      {/* Scroll indicator */}
+      {/* Scroll indicator — bouncing */}
       <motion.div
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2 }}
+        animate={{ opacity: 1, y: [0, 8, 0] }}
+        transition={{
+          opacity: { delay: 1.4, duration: 0.5 },
+          y: { delay: 1.6, duration: 1.5, repeat: Infinity, ease: "easeInOut" },
+        }}
         className="absolute bottom-8 text-muted-foreground text-xs uppercase tracking-[3px] z-[4]"
       >
         Scroll

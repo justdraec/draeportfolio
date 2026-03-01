@@ -9,13 +9,15 @@ const services = [
   { num: "04", icon: RefreshCw, title: "Workflow Automation", desc: "Data entry, scheduling, CRM updates, notifications — whatever you're doing manually, I can probably automate it." },
 ];
 
+const spring = { type: "spring" as const, stiffness: 70, damping: 20 };
+
 const stagger = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.08 } },
+  visible: { transition: { staggerChildren: 0.1 } },
 };
 const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
+  hidden: { opacity: 0, y: 40, filter: "blur(8px)" },
+  visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { ...spring } },
 };
 
 const ServicesSection = () => (
@@ -39,7 +41,7 @@ const ServicesSection = () => (
       <motion.div
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.15 }}
+        viewport={{ once: true, amount: 0.1 }}
         variants={stagger}
         className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"
       >
@@ -47,12 +49,14 @@ const ServicesSection = () => (
           <motion.div
             key={svc.num}
             variants={fadeUp}
-            className="group relative bg-card border border-border rounded-2xl p-8 pt-7 hover:border-primary/50 hover:-translate-y-1 hover:shadow-[0_12px_40px_hsl(var(--primary)/0.08)] transition-all duration-350"
+            whileHover={{ y: -6, scale: 1.02 }}
+            transition={{ type: "spring", stiffness: 300, damping: 20 }}
+            className="group relative bg-card border border-border rounded-2xl p-8 pt-7 hover:border-primary/50 hover:shadow-[0_16px_50px_hsl(var(--primary)/0.1)] transition-colors duration-300"
           >
             <div className="absolute top-5 right-6 font-display text-[48px] leading-none text-foreground/[0.05] select-none pointer-events-none">
               {svc.num}
             </div>
-            <div className="w-12 h-12 rounded-xl bg-[hsl(var(--primary)/0.12)] flex items-center justify-center mb-5">
+            <div className="w-12 h-12 rounded-xl bg-[hsl(var(--primary)/0.12)] flex items-center justify-center mb-5 group-hover:bg-[hsl(var(--primary)/0.2)] transition-colors duration-300">
               <svc.icon className="w-5 h-5 text-primary" />
             </div>
             <h3 className="font-heading text-lg font-semibold uppercase text-foreground mb-3">{svc.title}</h3>

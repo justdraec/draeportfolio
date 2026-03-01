@@ -69,10 +69,8 @@ const AboutSection = () => (
           <motion.div variants={fadeUp}>
             {/* Logo/signature above frame */}
             <div className="mb-[-16px] ml-2 z-10 relative">
-              <span className="font-display text-[28px] tracking-[3px] leading-none">
-                <span className="text-foreground">DR</span>
-                <span className="text-primary">A</span>
-                <span className="text-foreground">E</span>
+              <span className="font-brittany text-[36px] text-foreground leading-none select-none">
+                D
               </span>
             </div>
 

@@ -18,6 +18,7 @@ export default {
         display: ["Bebas Neue", "system-ui", "sans-serif"],
         heading: ["Oswald", "system-ui", "sans-serif"],
         body: ["Space Grotesk", "system-ui", "sans-serif"],
+        brittany: ["Dancing Script", "cursive"],
       },
       colors: {
         border: "hsl(var(--border))",

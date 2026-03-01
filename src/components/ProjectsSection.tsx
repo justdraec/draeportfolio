@@ -50,7 +50,7 @@ const projects: Project[] = [
     iconType: "mic",
     gradientBg: "radial-gradient(ellipse at 30% 70%, #1c1c1c 0%, #0d0d0d 100%)",
     workflowImage: workflowVoiceAgent,
-    techPills: ["n8n", "Gemini", "VAPI", "Sheets"],
+    techPills: ["Make", "Gemini", "VAPI", "Sheets"],
     challenge: "A service-based agency was losing speed-to-lead momentum.",
     solution: [
       "Instant Outbound Trigger — A Make.com scenario fires a Vapi outbound call within seconds.",
@@ -63,19 +63,19 @@ const projects: Project[] = [
   {
     id: "smart-inbox",
     tag: "Operations · Communication",
-    title: "Local RAG Agent",
-    impact: "Fully offline AI document processing",
+    title: "Smart Inbox Manager",
+    impact: "Automated email triage + AI-drafted responses",
     iconType: "stack",
     gradientBg: "radial-gradient(ellipse at 30% 70%, #1c1c1c 0%, #0d0d0d 100%)",
     workflowImage: workflowInboxManager,
-    techPills: ["LangflowAI", "Ollama", "ChromaDB", "RAG"],
-    challenge: "Processing PDFs with AI while keeping all data local and private.",
+    techPills: ["n8n", "Outlook", "OpenAI", "RAG"],
+    challenge: "Sorting through dozens of daily emails manually and drafting individual responses was consuming hours of productive time.",
     solution: [
-      "PDF processor using Ollama for embeddings and chat.",
-      "Everything runs locally — no cloud APIs, no data leaving the machine.",
-      "Vector storage with ChromaDB for fast retrieval.",
+      "Outlook RAG Agent — n8n monitors incoming Outlook emails and classifies them from high priority to low priority automatically.",
+      "AI-Powered Drafting — OpenAI analyzes the user's previous sent emails to match tone and personality, then auto-drafts contextual replies.",
+      "Priority Routing — High-priority emails surface immediately while low-priority ones are batched for later review.",
     ],
-    result: "Complete document processing pipeline that runs entirely on local hardware with zero data exposure.",
+    result: "Transformed chaotic inboxes into an organized, priority-sorted system with AI-drafted responses that match the user's communication style.",
   },
   {
     id: "website-scraper",
@@ -160,7 +160,7 @@ const ProjectCard = ({ project, isExpanded, onClick }: { project: Project; isExp
       className={isExpanded ? "col-span-full" : ""}
     >
       <Card
-        className="group cursor-pointer border border-border shadow-none rounded-2xl overflow-hidden transition-all duration-300 hover:border-[#d4f53c] hover:shadow-[0_0_0_2px_#d4f53c,0_0_30px_rgba(212,245,60,0.2)]"
+        className="group cursor-pointer border border-border shadow-none rounded-2xl overflow-hidden transition-all duration-300 hover:border-primary hover:bg-[hsl(72,89%,60%,0.08)] hover:shadow-[0_0_0_2px_hsl(var(--primary)),0_0_40px_rgba(212,245,60,0.25)]"
         style={{ background: "transparent" }}
         onClick={onClick}
       >

@@ -1,13 +1,10 @@
 import { motion } from "framer-motion";
 import ProcessNodesRow from "./ProcessNodesRow";
-import DotPatternCanvas from "./ui/dot-pattern-canvas";
 
 const HowWeWorkSection = () => {
   return (
     <section id="process" className="py-24 relative overflow-hidden">
       <div className="absolute inset-0 bg-background" />
-      <DotPatternCanvas className="absolute inset-0 z-[1]" baseOpacity={0.15} />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full bg-accent/30 blur-[120px]" />
 
       <div className="container mx-auto px-6 relative z-10">
         {/* Section heading */}

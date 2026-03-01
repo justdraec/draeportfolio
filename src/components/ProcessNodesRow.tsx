@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { MessageSquare, Wrench, CheckCircle, Check, type LucideIcon } from "lucide-react";
 
 /* ── Tunables ─────────────────────────────────────────────── */
-const LINE_COLOR = "hsl(150, 100%, 50%)";
+const LINE_COLOR = "hsl(var(--primary))";
 const NODE_SIZE = 72;
 const PULSE_DUR = 1.6;
 const PACKET_DUR = 2.5;
@@ -72,8 +72,8 @@ const PortDot = ({ side, isActive }: { side: "left" | "right"; isActive: boolean
     className="absolute top-1/2 -translate-y-1/2 w-3 h-3 rounded-full border-2 transition-all duration-300"
     style={{
       [side]: "-7px",
-      backgroundColor: isActive ? LINE_COLOR : "hsl(150, 10%, 14%)",
-      borderColor: isActive ? LINE_COLOR : "hsl(150, 10%, 22%)",
+      backgroundColor: isActive ? LINE_COLOR : "hsl(var(--muted))",
+      borderColor: isActive ? LINE_COLOR : "hsl(var(--border))",
       boxShadow: isActive ? `0 0 8px ${LINE_COLOR}` : "none",
       zIndex: 25,
     }}
@@ -96,7 +96,7 @@ const IconNode = ({
     {/* STEP label */}
     <motion.div
       className={`text-xs font-bold tracking-[0.2em] uppercase transition-colors duration-300 ${
-        isActive ? "text-[hsl(150,100%,50%)]" : "text-muted-foreground"
+        isActive ? "text-primary" : "text-muted-foreground"
       }`}
       animate={isActive ? { scale: 1.05 } : { scale: 1 }}
       transition={{ duration: 0.2 }}
@@ -109,26 +109,25 @@ const IconNode = ({
       <motion.div
         className={`relative flex items-center justify-center rounded-2xl border-2 transition-colors duration-300 cursor-default ${
           isActive
-            ? "border-[hsl(150,100%,50%)]/50"
+            ? "border-primary/50"
             : "border-border hover:border-muted-foreground/30"
         }`}
         style={{
           width: NODE_SIZE,
           height: NODE_SIZE,
-          /* Solid bg — masks the line passing behind */
-          backgroundColor: isActive ? "hsl(150, 15%, 12%)" : "hsl(var(--card))",
+          backgroundColor: isActive ? "hsl(var(--primary) / 0.08)" : "hsl(var(--card))",
         }}
         animate={
           isActive
             ? {
                 scale: [1, 1.05, 1],
                 boxShadow: [
-                  "0 0 15px hsla(150,100%,40%,0.1)",
-                  "0 0 30px hsla(150,100%,40%,0.25)",
-                  "0 0 15px hsla(150,100%,40%,0.1)",
+                  "0 0 15px hsl(var(--primary) / 0.1)",
+                  "0 0 30px hsl(var(--primary) / 0.25)",
+                  "0 0 15px hsl(var(--primary) / 0.1)",
                 ],
               }
-            : { scale: 1, boxShadow: "0 0 0px hsla(150,100%,40%,0)" }
+            : { scale: 1, boxShadow: "0 0 0px hsl(var(--primary) / 0)" }
         }
         transition={
           isActive
@@ -138,7 +137,7 @@ const IconNode = ({
       >
         <step.icon
           className={`w-8 h-8 transition-colors duration-300 ${
-            isActive ? "text-[hsl(150,100%,50%)]" : "text-muted-foreground"
+            isActive ? "text-primary" : "text-muted-foreground"
           }`}
         />
 
@@ -154,10 +153,10 @@ const IconNode = ({
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
             transition={{ type: "spring", stiffness: 500, damping: 25 }}
-            className="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-background border-2 border-[hsl(150,100%,50%)] flex items-center justify-center shadow-[0_0_12px_hsla(150,100%,50%,0.4)]"
+            className="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-background border-2 border-primary flex items-center justify-center shadow-[0_0_12px_hsl(var(--primary)/0.4)]"
             style={{ zIndex: 30 }}
           >
-            <Check className="w-3.5 h-3.5 text-[hsl(150,100%,50%)]" />
+            <Check className="w-3.5 h-3.5 text-primary" />
           </motion.div>
         )}
       </AnimatePresence>
@@ -168,14 +167,14 @@ const IconNode = ({
 /* ── Text Card ── */
 const TextCard = ({ step, isActive }: { step: Step; isActive: boolean }) => (
   <div
-    className={`group/card gradient-border-card relative p-6 rounded-xl bg-card/60 border backdrop-blur-sm text-center transform-gpu transition-all duration-200 ease-out w-full hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_14px_35px_hsl(0,0%,0%,0.55)] focus-visible:-translate-y-1 focus-visible:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(150,70%,45%)] ${
+  className={`group/card gradient-border-card relative p-6 rounded-xl bg-card/60 border backdrop-blur-sm text-center transform-gpu transition-all duration-200 ease-out w-full hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_14px_35px_hsl(0,0%,0%,0.55)] focus-visible:-translate-y-1 focus-visible:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
       isActive
-        ? "border-[hsla(150,100%,40%,0.25)] shadow-[0_0_24px_hsla(150,100%,40%,0.08)]"
+        ? "border-primary/25 shadow-[0_0_24px_hsl(var(--primary)/0.08)]"
         : "border-border"
     }`}
   >
-    <h3 className="text-lg font-semibold mb-2 text-foreground group-hover/card:text-[hsl(0,0%,98%)] transition-colors duration-200">{step.title}</h3>
-    <p className="text-sm text-muted-foreground leading-relaxed group-hover/card:text-[hsl(0,0%,65%)] transition-colors duration-200">{step.description}</p>
+    <h3 className="text-lg font-semibold mb-2 text-foreground group-hover/card:text-foreground transition-colors duration-200">{step.title}</h3>
+    <p className="text-sm text-muted-foreground leading-relaxed group-hover/card:text-muted-foreground transition-colors duration-200">{step.description}</p>
   </div>
 );
 
@@ -185,7 +184,7 @@ const VerticalConnector = ({ active, segIndex }: { active: boolean; segIndex: nu
     <div
       className="w-[2px] h-full rounded-full"
       style={{
-        backgroundImage: `repeating-linear-gradient(180deg, hsla(150,100%,50%,0.15) 0px, hsla(150,100%,50%,0.15) 6px, transparent 6px, transparent 10px)`,
+        backgroundImage: `repeating-linear-gradient(180deg, hsl(var(--primary) / 0.15) 0px, hsl(var(--primary) / 0.15) 6px, transparent 6px, transparent 10px)`,
       }}
     />
     <motion.div
@@ -199,7 +198,7 @@ const VerticalConnector = ({ active, segIndex }: { active: boolean; segIndex: nu
         className="w-[3.5px] h-full rounded-full"
         style={{
           background: LINE_COLOR,
-          boxShadow: `0 0 8px ${LINE_COLOR}, 0 0 16px hsla(150,100%,50%,0.3)`,
+          boxShadow: `0 0 8px ${LINE_COLOR}, 0 0 16px hsl(var(--primary) / 0.3)`,
         }}
       />
     </motion.div>
@@ -290,7 +289,7 @@ const ProcessNodesRow = () => {
             <motion.div
               className="absolute inset-0 rounded-full"
               style={{
-                backgroundImage: `repeating-linear-gradient(90deg, hsla(150,100%,50%,0.18) 0px, hsla(150,100%,50%,0.18) 6px, transparent 6px, transparent 12px)`,
+                backgroundImage: `repeating-linear-gradient(90deg, hsl(var(--primary) / 0.18) 0px, hsl(var(--primary) / 0.18) 6px, transparent 6px, transparent 12px)`,
                 transformOrigin: "left center",
               }}
               initial={{ scaleX: 0, opacity: 0 }}
@@ -308,7 +307,7 @@ const ProcessNodesRow = () => {
                   left: seg.left,
                   width: seg.width,
                   background: LINE_COLOR,
-                  boxShadow: `0 0 8px ${LINE_COLOR}, 0 0 16px hsla(150,100%,50%,0.3)`,
+                  boxShadow: `0 0 8px ${LINE_COLOR}, 0 0 16px hsl(var(--primary) / 0.3)`,
                   transformOrigin: "left center",
                 }}
                 initial={{ scaleX: 0, opacity: 0 }}

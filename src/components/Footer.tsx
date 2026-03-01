@@ -4,10 +4,8 @@ const Footer = () => (
       <p className="text-[12px] text-muted-foreground">
         © 2025 Drae Cabatit. All rights reserved.
       </p>
-      <span className="font-display text-[18px] tracking-[2px] leading-none">
-        <span className="text-foreground">DR</span>
-        <span className="text-primary">A</span>
-        <span className="text-foreground">E</span>
+      <span className="font-brittany text-[24px] text-foreground leading-none select-none">
+        D
       </span>
     </div>
   </footer>

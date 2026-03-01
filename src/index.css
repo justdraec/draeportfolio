@@ -180,6 +180,14 @@
   50% { opacity: 0.7; transform: scale(0.9); }
 }
 
+/* Hero blend text — screen on dark, multiply on light */
+.hero-blend-text {
+  mix-blend-mode: screen;
+}
+[data-theme="light"] .hero-blend-text {
+  mix-blend-mode: multiply;
+}
+
 /* Scroll reveal */
 .reveal {
   opacity: 0;

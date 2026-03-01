@@ -122,6 +122,25 @@ const HeroSection = () => {
             />
           </div>
         </motion.div>
+
+        {/* Foreground text layer — blends through photo */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.85, filter: "blur(20px)" }}
+          animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+          transition={{ ...spring, delay: 0.3 }}
+          style={{ y: textY }}
+          className="absolute inset-0 flex items-center justify-center z-[3] pointer-events-none select-none px-[5%]"
+        >
+          <h1
+            aria-hidden="true"
+            className="font-display font-bold uppercase text-center leading-[0.85] tracking-[-2px] text-primary opacity-50 hero-blend-text"
+            style={{ fontSize: "clamp(110px, 22vw, 240px)" }}
+          >
+            AUTOMATION
+            <br />
+            SPECIALIST
+          </h1>
+        </motion.div>
       </div>
 
       {/* Sparkle star */}

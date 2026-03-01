@@ -371,25 +371,25 @@
   color: #121212 !important;
 }
 
-/* Light mode: project cards — lime base, onyx hover */
-[data-theme="light"] .project-card-hover {
+/* Dark mode: project cards — lime base, onyx hover */
+[data-theme="dark"] .project-card-hover {
   background: #D4F53C !important;
-  border-color: rgba(18,18,18,0.15) !important;
+  border-color: rgba(212,245,60,0.2) !important;
 }
-[data-theme="light"] .project-card-hover svg {
+[data-theme="dark"] .project-card-hover svg {
   fill: #121212 !important;
   stroke: #121212 !important;
   opacity: 0.85 !important;
 }
-[data-theme="light"] .project-card-hover:hover {
+[data-theme="dark"] .project-card-hover:hover {
   background: #121212 !important;
-  box-shadow: 0 0 0 2px #121212, 0 0 32px rgba(18,18,18,0.15) !important;
+  box-shadow: 0 0 0 2px #121212, 0 0 32px rgba(18,18,18,0.3) !important;
 }
-[data-theme="light"] .project-card-hover:hover svg {
+[data-theme="dark"] .project-card-hover:hover svg {
   fill: white !important;
   stroke: white !important;
 }
-[data-theme="light"] .project-card-hover:hover .project-label-badge {
+[data-theme="dark"] .project-card-hover:hover .project-label-badge {
   background: #121212 !important;
   color: #ffffff !important;
 }

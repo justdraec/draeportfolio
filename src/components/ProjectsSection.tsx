@@ -145,9 +145,8 @@ const ProjectCard = ({
   return (
     <motion.div variants={fadeUp} whileHover={{ y: -6, scale: 1.01 }} transition={{ type: "spring", stiffness: 300, damping: 20 }}>
       <div
-        className="project-card-hover group relative cursor-pointer rounded-2xl overflow-hidden border border-border hover:shadow-[0_0_0_2px_#d4f53c,0_0_32px_rgba(212,245,60,0.15)] transition-shadow duration-300"
+        className="project-card-hover group relative cursor-pointer rounded-2xl overflow-hidden border border-border hover:shadow-[0_0_0_2px_#d4f53c,0_0_32px_rgba(212,245,60,0.15)] transition-all duration-300"
         style={{
-          background: "radial-gradient(ellipse at 30% 70%, #1c1c1c 0%, #0d0d0d 100%)",
           aspectRatio: "16/10",
         }}
         onClick={onClick}

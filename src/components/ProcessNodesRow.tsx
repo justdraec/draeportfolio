@@ -291,8 +291,6 @@ const ProcessNodesRow = () => {
               />
             ))}
 
-            {/* Traveling packet */}
-            <AnimatePresence>{packet && <TravelingPacket from={packet.from} to={packet.to} />}</AnimatePresence>
           </div>
 
           {/* ── Icons row (z-10, solid bg masks line) ── */}

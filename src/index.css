@@ -325,46 +325,47 @@
   border-color: #121212 !important;
 }
 
-/* ── Project cards ── */
-.project-card {
-  background: radial-gradient(ellipse at 30% 70%, #1c1c1c 0%, #0d0d0d 100%);
-  border: 1.5px solid hsl(var(--primary));
+/* ── Project cards (dark mode default) ── */
+[data-theme="dark"] .project-card {
+  background: #121212 !important;
+  border: 1.5px solid #D4F53C !important;
 }
-.project-card:hover {
-  background: hsl(var(--primary));
-  border-color: #121212;
+[data-theme="dark"] .project-card:hover {
+  background: #D4F53C !important;
+  border-color: #121212 !important;
 }
-.project-card:hover svg {
-  fill: #121212;
-  stroke: #121212;
+[data-theme="dark"] .project-card:hover svg {
+  fill: #121212 !important;
+  stroke: #121212 !important;
 }
-.project-card-overlay {
+[data-theme="dark"] .project-card-overlay {
   background: #d4f53c;
 }
-.project-card:hover .project-card-overlay {
+[data-theme="dark"] .project-card:hover .project-card-overlay {
   opacity: 0 !important;
 }
-.project-card-label {
-  background: hsl(var(--primary));
-  color: #0a0a0a;
+[data-theme="dark"] .project-card-label {
+  background: #D4F53C;
+  color: #121212;
 }
-.project-card:hover .project-card-label {
+[data-theme="dark"] .project-card:hover .project-card-label {
   background: #121212;
-  color: hsl(var(--primary));
+  color: #D4F53C;
 }
 .project-card-label-title {
   color: inherit;
 }
-.project-card-label-stack {
+[data-theme="dark"] .project-card-label-stack {
   color: #121212;
 }
-.project-card:hover .project-card-label-stack {
+[data-theme="dark"] .project-card:hover .project-card-label-stack {
   color: #D4F53C;
 }
 
 /* Light mode project cards — override dark mode inversions */
 [data-theme="light"] .project-card {
-  border-color: hsl(var(--border));
+  background: radial-gradient(ellipse at 30% 70%, #1c1c1c 0%, #0d0d0d 100%);
+  border: 1.5px solid hsl(var(--border));
 }
 [data-theme="light"] .project-card:hover {
   background: radial-gradient(ellipse at 30% 70%, #1c1c1c 0%, #0d0d0d 100%);

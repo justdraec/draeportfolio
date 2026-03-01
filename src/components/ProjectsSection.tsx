@@ -37,7 +37,8 @@ const projects: Project[] = [
       "AI-Powered Qualification — Each post is routed through an OpenAI-powered Lead Qualifier Agent.",
       "Qualified Lead Routing — Only leads passing AI qualification are stored.",
     ],
-    result: "Transformed hours-long daily research into a fully automated pipeline delivering only high-quality, pre-qualified opportunities.",
+    result:
+      "Transformed hours-long daily research into a fully automated pipeline delivering only high-quality, pre-qualified opportunities.",
   },
   {
     id: "voice-agent",
@@ -64,13 +65,15 @@ const projects: Project[] = [
     iconType: "stack",
     workflowImage: workflowInboxManager,
     techPills: ["n8n", "Outlook", "OpenAI", "RAG"],
-    challenge: "Sorting through dozens of daily emails manually and drafting individual responses was consuming hours of productive time.",
+    challenge:
+      "Sorting through dozens of daily emails manually and drafting individual responses was consuming hours of productive time.",
     solution: [
       "Outlook RAG Agent — n8n monitors incoming Outlook emails and classifies them from high priority to low priority automatically.",
       "AI-Powered Drafting — OpenAI analyzes the user's previous sent emails to match tone and personality, then auto-drafts contextual replies.",
       "Priority Routing — High-priority emails surface immediately while low-priority ones are batched for later review.",
     ],
-    result: "Transformed chaotic inboxes into an organized, priority-sorted system with AI-drafted responses that match the user's communication style.",
+    result:
+      "Transformed chaotic inboxes into an organized, priority-sorted system with AI-drafted responses that match the user's communication style.",
   },
   {
     id: "website-scraper",
@@ -80,14 +83,16 @@ const projects: Project[] = [
     iconType: "sync",
     workflowImage: workflowMarketScraper,
     techPills: ["n8n", "Apify", "OpenAI", "Sheets"],
-    challenge: "Building targeted prospect lists from business websites required hours of manual research and data entry.",
+    challenge:
+      "Building targeted prospect lists from business websites required hours of manual research and data entry.",
     solution: [
       "Automated Web Scraping — n8n triggers Apify actors to crawl target business directories and websites.",
       "Data Extraction & Enrichment — Key business info (name, email, industry, size) is extracted and normalized.",
       "AI-Powered Qualification — OpenAI scores each lead based on ideal customer profile criteria.",
       "Pipeline Delivery — Qualified leads are pushed to Google Sheets with full context for the sales team.",
     ],
-    result: "Replaced hours of manual prospecting with an automated pipeline delivering enriched, qualified leads daily.",
+    result:
+      "Replaced hours of manual prospecting with an automated pipeline delivering enriched, qualified leads daily.",
   },
 ];
 
@@ -100,11 +105,11 @@ const FunnelIcon = () => (
   </svg>
 );
 const MicIcon = () => (
-  <svg width={iconSize} height={iconSize} viewBox="0 0 80 80" fill="white" opacity={0.85}>
+  <svg width={iconSize} height={iconSize} viewBox="0 0 80 80" fill="currentColor" opacity={0.85}>
     <rect x="30" y="12" width="20" height="36" rx="10" />
-    <path d="M22 40c0 10 8 18 18 18s18-8 18-18" fill="none" stroke="white" strokeWidth="3" opacity={0.85} />
-    <line x1="40" y1="58" x2="40" y2="68" stroke="white" strokeWidth="3" opacity={0.85} />
-    <line x1="30" y1="68" x2="50" y2="68" stroke="white" strokeWidth="3" strokeLinecap="round" opacity={0.85} />
+    <path d="M22 40c0 10 8 18 18 18s18-8 18-18" fill="none" stroke="currentColor" strokeWidth="3" opacity={0.85} />
+    <line x1="40" y1="58" x2="40" y2="68" stroke="currentColor" strokeWidth="3" opacity={0.85} />
+    <line x1="30" y1="68" x2="50" y2="68" stroke="currentColor" strokeWidth="3" strokeLinecap="round" opacity={0.85} />
   </svg>
 );
 const StackIcon = () => (
@@ -115,7 +120,15 @@ const StackIcon = () => (
   </svg>
 );
 const SyncIcon = () => (
-  <svg width={iconSize} height={iconSize} viewBox="0 0 80 80" fill="none" stroke="white" strokeWidth="3.5" opacity={0.85}>
+  <svg
+    width={iconSize}
+    height={iconSize}
+    viewBox="0 0 80 80"
+    fill="none"
+    stroke="white"
+    strokeWidth="3.5"
+    opacity={0.85}
+  >
     <path d="M54 30A16 16 0 0 0 26 30" />
     <path d="M26 50A16 16 0 0 0 54 50" />
     <polyline points="54,22 54,30 46,30" fill="none" />
@@ -133,20 +146,19 @@ const fadeUp = {
 };
 
 /* ───── Project Card ───── */
-const ProjectCard = ({
-  project,
-  onClick,
-}: {
-  project: Project;
-  onClick: () => void;
-}) => {
+const ProjectCard = ({ project, onClick }: { project: Project; onClick: () => void }) => {
   const Icon = iconMap[project.iconType];
 
   return (
-    <motion.div variants={fadeUp} whileHover={{ y: -6, scale: 1.01 }} transition={{ type: "spring", stiffness: 300, damping: 20 }}>
+    <motion.div
+      variants={fadeUp}
+      whileHover={{ y: -6, scale: 1.01 }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+    >
       <div
-        className="group relative cursor-pointer rounded-2xl overflow-hidden project-card transition-all duration-[250ms] ease-out"
+        className="group relative cursor-pointer rounded-2xl overflow-hidden border border-border hover:shadow-[0_0_0_2px_#d4f53c,0_0_32px_rgba(212,245,60,0.15)] transition-shadow duration-300"
         style={{
+          background: "radial-gradient(ellipse at 30% 70%, #1c1c1c 0%, #0d0d0d 100%)",
           aspectRatio: "16/10",
         }}
         onClick={onClick}
@@ -160,10 +172,10 @@ const ProjectCard = ({
           style={{ zIndex: 1 }}
         />
 
-        {/* Overlay — z:10 */}
+        {/* Neon green overlay — z:10 */}
         <div
-          className="absolute inset-0 pointer-events-none project-card-overlay transition-opacity duration-[350ms] ease-in-out opacity-0 group-hover:opacity-[0.13]"
-          style={{ zIndex: 10 }}
+          className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-[0.13] transition-opacity duration-[350ms] ease-in-out"
+          style={{ zIndex: 10, background: "#d4f53c" }}
         />
 
         {/* Icon — z:20, clickable with hover scale */}
@@ -172,7 +184,10 @@ const ProjectCard = ({
             type="button"
             className="cursor-pointer transition-transform duration-[250ms] hover:scale-110"
             style={{ background: "none", border: "none", padding: 0 }}
-            onClick={(e) => { e.stopPropagation(); onClick(); }}
+            onClick={(e) => {
+              e.stopPropagation();
+              onClick();
+            }}
             aria-label={`View ${project.title}`}
           >
             <Icon />
@@ -181,17 +196,29 @@ const ProjectCard = ({
 
         {/* Slide-up label — z:30 */}
         <div
-          className="absolute pointer-events-none project-label-slide project-card-label"
+          className="absolute pointer-events-none project-label-slide"
           style={{
             bottom: 20,
             left: 20,
             zIndex: 30,
+            background: "#d4f53c",
+            color: "#0a0a0a",
             borderRadius: 10,
             padding: "10px 20px 12px 18px",
           }}
         >
-          <span className="project-card-label-title" style={{ fontWeight: 700, fontSize: 14, lineHeight: 1.2, display: "block" }}>{project.title}</span>
-          <span className="project-card-label-stack" style={{ fontSize: 10, fontWeight: 500, textTransform: "uppercase", letterSpacing: "0.07em", marginTop: 4, display: "block" }}>
+          <span style={{ fontWeight: 700, fontSize: 14, lineHeight: 1.2, display: "block" }}>{project.title}</span>
+          <span
+            style={{
+              fontSize: 10,
+              fontWeight: 500,
+              color: "rgba(0,0,0,0.5)",
+              textTransform: "uppercase",
+              letterSpacing: "0.07em",
+              marginTop: 4,
+              display: "block",
+            }}
+          >
             {project.techPills.join(" · ")}
           </span>
         </div>
@@ -203,7 +230,9 @@ const ProjectCard = ({
 /* ───── Project Modal ───── */
 const ProjectModal = ({ project, onClose }: { project: Project; onClose: () => void }) => {
   useEffect(() => {
-    const handler = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
     document.addEventListener("keydown", handler);
     document.body.style.overflow = "hidden";
     return () => {
@@ -232,7 +261,11 @@ const ProjectModal = ({ project, onClose }: { project: Project; onClose: () => v
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close */}
-        <button onClick={onClose} className="absolute top-5 right-6 text-white hover:text-primary transition-colors" style={{ zIndex: 10 }}>
+        <button
+          onClick={onClose}
+          className="absolute top-5 right-6 text-white hover:text-primary transition-colors"
+          style={{ zIndex: 10 }}
+        >
           <X size={28} />
         </button>
 
@@ -245,7 +278,10 @@ const ProjectModal = ({ project, onClose }: { project: Project; onClose: () => v
         />
 
         {/* Title */}
-        <h3 className="font-bold text-white mt-7" style={{ fontSize: 42, fontFamily: "'Bebas Neue', sans-serif", lineHeight: 1.1 }}>
+        <h3
+          className="font-bold text-white mt-7"
+          style={{ fontSize: 42, fontFamily: "'Bebas Neue', sans-serif", lineHeight: 1.1 }}
+        >
           {project.title}
         </h3>
 
@@ -280,7 +316,9 @@ const ProjectModal = ({ project, onClose }: { project: Project; onClose: () => v
             <h4 className="font-semibold text-sm uppercase mb-2 text-primary">The Solution</h4>
             <ul className="space-y-2">
               {project.solution.map((s, i) => (
-                <li key={i} style={{ fontSize: 15, color: "#aaaaaa", lineHeight: 1.75 }}>{s}</li>
+                <li key={i} style={{ fontSize: 15, color: "#aaaaaa", lineHeight: 1.75 }}>
+                  {s}
+                </li>
               ))}
             </ul>
           </div>
@@ -301,11 +339,25 @@ const ProjectsSection = () => {
   return (
     <section id="projects" className="py-24 relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10">
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={stagger} className="mb-12">
-          <motion.div variants={fadeUp}><SectionLabel label="Projects" /></motion.div>
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={stagger}
+          className="mb-12"
+        >
+          <motion.div variants={fadeUp}>
+            <SectionLabel label="Projects" />
+          </motion.div>
         </motion.div>
 
-        <motion.div className="grid md:grid-cols-2 gap-4" variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }}>
+        <motion.div
+          className="grid md:grid-cols-2 gap-4"
+          variants={stagger}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+        >
           {projects.map((project) => (
             <ProjectCard key={project.id} project={project} onClick={() => setSelectedProject(project)} />
           ))}

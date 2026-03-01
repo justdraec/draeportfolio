@@ -10,9 +10,6 @@ const fadeUp = {
   visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { ...spring } },
 };
 
-const inputClasses =
-  "w-full bg-card border border-border rounded-lg px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:shadow-[0_0_0_2px_hsl(var(--primary)/0.15)] transition-all duration-300";
-
 const ContactSection = () => {
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
 
@@ -82,7 +79,7 @@ const ContactSection = () => {
                 placeholder="Your Name"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className={inputClasses}
+                className="w-full bg-card border border-border rounded-xl px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:bg-[hsl(var(--primary)/0.03)] focus:outline-none transition-all duration-300"
                 required
               />
               <input
@@ -90,7 +87,7 @@ const ContactSection = () => {
                 placeholder="Email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className={inputClasses}
+                className="w-full bg-card border border-border rounded-xl px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:bg-[hsl(var(--primary)/0.03)] focus:outline-none transition-all duration-300"
                 required
               />
             </motion.div>
@@ -99,7 +96,7 @@ const ContactSection = () => {
                 placeholder="Message..."
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                className={`${inputClasses} min-h-[140px] resize-y`}
+                className="w-full min-h-[140px] bg-card border border-border rounded-xl px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:bg-[hsl(var(--primary)/0.03)] focus:outline-none transition-all duration-300 resize-y"
                 required
               />
             </motion.div>
@@ -108,7 +105,7 @@ const ContactSection = () => {
                 type="submit"
                 whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.97 }}
-                className="w-full bg-primary text-primary-foreground py-4 rounded-lg text-sm font-semibold uppercase tracking-[0.08em] hover:bg-[hsl(var(--orange-hover))] hover:shadow-[0_12px_32px_hsl(var(--primary)/0.35)] transition-all duration-300"
+                className="w-full bg-primary text-primary-foreground py-4 rounded-xl text-sm font-semibold uppercase tracking-[1px] hover:bg-[hsl(var(--neon-hover))] hover:shadow-[0_12px_32px_hsl(var(--primary)/0.35)] transition-all duration-300"
               >
                 Send
               </motion.button>

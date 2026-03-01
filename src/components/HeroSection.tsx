@@ -1,53 +1,27 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef, useEffect } from "react";
-import draePhoto from "@/assets/drae-about-2.png";
+import { useRef } from "react";
+import draePhoto from "@/assets/drae-about.png";
+
+const StarSVG = () => (
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" className="text-primary">
+    <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
+  </svg>
+);
 
 const spring = { type: "spring" as const, stiffness: 80, damping: 20 };
+const springFast = { type: "spring" as const, stiffness: 120, damping: 18 };
 
 const HeroSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const heroRef = useRef<HTMLDivElement>(null);
-  const imageRef = useRef<HTMLImageElement>(null);
-
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
   });
 
+  // Parallax: photo moves slower than text
+  const photoY = useTransform(scrollYProgress, [0, 1], [0, 80]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, 150]);
   const opacityFade = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
-
-  useEffect(() => {
-    if (window.matchMedia("(pointer: coarse)").matches) return;
-
-    let currentX = 0, currentY = 0;
-    let targetX = 0, targetY = 0;
-    const hero = heroRef.current;
-    if (!hero) return;
-
-    const handleMouseMove = (e: MouseEvent) => {
-      const rect = hero.getBoundingClientRect();
-      targetX = e.clientX - rect.left - rect.width / 2;
-      targetY = e.clientY - rect.top - rect.height / 2;
-    };
-
-    hero.addEventListener("mousemove", handleMouseMove);
-
-    let rafId: number;
-    const animate = () => {
-      currentX += (targetX - currentX) * 0.08;
-      currentY += (targetY - currentY) * 0.08;
-      if (imageRef.current) {
-        imageRef.current.style.transform = `translate(calc(-50% + ${currentX * 0.3}px), calc(-50% + ${currentY * 0.3}px))`;
-      }
-      rafId = requestAnimationFrame(animate);
-    };
-    rafId = requestAnimationFrame(animate);
-
-    return () => {
-      hero.removeEventListener("mousemove", handleMouseMove);
-      cancelAnimationFrame(rafId);
-    };
-  }, []);
 
   const scrollTo = (id: string) => {
     document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
@@ -55,64 +29,69 @@ const HeroSection = () => {
 
   return (
     <section ref={sectionRef} className="relative min-h-screen flex flex-col items-center justify-center pt-[100px] pb-20 overflow-hidden">
-      {/* Small top label */}
+      {/* Small tagline above title */}
       <motion.p
         initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
         animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
         transition={{ ...spring, delay: 0.1 }}
         style={{ opacity: opacityFade }}
-        className="text-muted-foreground text-[11px] uppercase tracking-[0.3em] mb-10 z-[4]"
+        className="text-muted-foreground text-xs md:text-sm uppercase tracking-[3px] mb-8 z-[4]"
       >
-        AI Automation Specialist — Since Y:2025
+        Building Agentic AI Since — Y:2024
       </motion.p>
 
-      {/* Hero container with mouse tracking */}
-      <div ref={heroRef} className="relative w-full flex flex-col items-center">
-        {/* Giant name text */}
+      {/* Layered hero container */}
+      <div className="relative w-full flex flex-col items-center">
+        {/* Giant background text (z-1) — parallax scroll */}
         <motion.div
           initial={{ opacity: 0, scale: 0.85, filter: "blur(20px)" }}
           animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
           transition={{ ...spring, delay: 0.3 }}
-          className="relative z-[1] flex items-center justify-center px-[5%] select-none"
+          style={{ y: textY }}
+          className="absolute inset-0 flex items-center justify-center z-[1] pointer-events-none select-none px-[5%]"
         >
           <h1
             className="font-display font-bold uppercase text-center leading-[0.85] tracking-[-2px] text-primary"
-            style={{ fontSize: "clamp(96px, 18vw, 200px)" }}
+            style={{ fontSize: "clamp(60px, 14vw, 200px)" }}
           >
-            DRAE<br />CABATIT
+            BUILDING<br />THE FUTURE
           </h1>
         </motion.div>
 
-        {/* Portrait photo — centered over text, follows mouse */}
-        <motion.img
-          ref={imageRef}
-          src={draePhoto}
-          alt="Drae Cabatit — AI Automation Specialist"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
+        {/* Photo cutout (z-2) — slides up with parallax */}
+        <motion.div
+          initial={{ opacity: 0, y: 60, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ ...spring, delay: 0.5 }}
-          className="absolute top-1/2 left-1/2 z-[10] rounded-full object-cover"
-          style={{
-            width: "clamp(180px, 20vw, 240px)",
-            height: "clamp(180px, 20vw, 240px)",
-            transform: "translate(-50%, -50%)",
-            filter: "contrast(1.05) brightness(0.95)",
-          }}
-          loading="eager"
-        />
+          style={{ y: photoY }}
+          className="relative z-[2] flex justify-center"
+        >
+          <div className="relative">
+            <img
+              src={draePhoto}
+              alt="Drae Cabatit — AI Automation Specialist"
+              className="h-[350px] md:h-[450px] lg:h-[520px] w-auto object-contain rounded-[40%_40%_35%_35%]"
+              style={{
+                filter: "contrast(1.05) brightness(0.95)",
+                clipPath: "ellipse(45% 50% at 50% 50%)",
+              }}
+              loading="eager"
+            />
+          </div>
+        </motion.div>
       </div>
 
-      {/* 4-pointed star */}
+      {/* Sparkle star — pops in with rotation */}
       <motion.div
         initial={{ opacity: 0, scale: 0, rotate: -90 }}
         animate={{ opacity: 1, scale: 1, rotate: 0 }}
-        transition={{ type: "spring", stiffness: 120, damping: 18, delay: 0.9 }}
-        className="relative z-[3] mt-8 text-primary text-[28px]"
+        transition={{ ...springFast, delay: 0.9 }}
+        className="relative z-[3] mt-6 sparkle-star"
       >
-        ✦
+        <StarSVG />
       </motion.div>
 
-      {/* Tagline + CTAs */}
+      {/* Content below photo (z-3) — staggered fade-up */}
       <motion.div
         initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
         animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -131,7 +110,7 @@ const HeroSection = () => {
         >
           <button
             onClick={() => scrollTo("#projects")}
-            className="bg-primary text-primary-foreground px-9 py-3.5 rounded-full text-sm font-semibold uppercase tracking-[1px] hover:opacity-90 hover:-translate-y-1 hover:shadow-[0_12px_32px_hsl(var(--primary)/0.35)] active:scale-95 transition-all duration-300"
+            className="bg-primary text-primary-foreground px-9 py-3.5 rounded-full text-sm font-semibold uppercase tracking-[1px] hover:bg-[hsl(var(--neon-hover))] hover:-translate-y-1 hover:shadow-[0_12px_32px_hsl(var(--primary)/0.35)] active:scale-95 transition-all duration-300"
           >
             See My Work
           </button>
@@ -144,17 +123,17 @@ const HeroSection = () => {
         </motion.div>
       </motion.div>
 
-      {/* Scroll indicator */}
+      {/* Scroll indicator — bouncing */}
       <motion.div
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.4, duration: 0.5 }}
-        className="absolute bottom-8 flex flex-col items-center gap-3 z-[4]"
+        animate={{ opacity: 1, y: [0, 8, 0] }}
+        transition={{
+          opacity: { delay: 1.4, duration: 0.5 },
+          y: { delay: 1.6, duration: 1.5, repeat: Infinity, ease: "easeInOut" },
+        }}
+        className="absolute bottom-8 text-muted-foreground text-xs uppercase tracking-[3px] z-[4]"
       >
-        <div className="w-[2px] h-[40px] bg-primary scroll-line-bounce" />
-        <span className="text-muted-foreground text-[10px] uppercase tracking-[0.3em]">
-          Scroll
-        </span>
+        Scroll
       </motion.div>
     </section>
   );

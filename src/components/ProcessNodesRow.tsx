@@ -175,12 +175,6 @@ const TextCard = ({ step, isActive }: { step: Step; isActive: boolean }) => (
 /* ── Mobile vertical connector ── */
 const VerticalConnector = ({ active, segIndex }: { active: boolean; segIndex: number }) => (
   <div className="flex justify-center relative h-10">
-    <div
-      className="w-[2px] h-full rounded-full"
-      style={{
-        backgroundImage: `repeating-linear-gradient(180deg, hsl(var(--primary) / 0.15) 0px, hsl(var(--primary) / 0.15) 6px, transparent 6px, transparent 10px)`,
-      }}
-    />
     <motion.div
       className="absolute inset-x-0 top-0 flex justify-center pointer-events-none h-full"
       style={{ transformOrigin: "top center" }}
@@ -276,19 +270,6 @@ const ProcessNodesRow = () => {
               zIndex: 0,
             }}
           >
-            {/* Idle dashed line */}
-            <motion.div
-              className="absolute inset-0 rounded-full"
-              style={{
-                backgroundImage: `repeating-linear-gradient(90deg, hsl(var(--primary) / 0.18) 0px, hsl(var(--primary) / 0.18) 6px, transparent 6px, transparent 12px)`,
-                transformOrigin: "left center",
-              }}
-              initial={{ scaleX: 0, opacity: 0 }}
-              whileInView={{ scaleX: 1, opacity: 1 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-            />
-
             {/* Active glow segments */}
             {glowSegments.map((seg, i) => (
               <motion.div

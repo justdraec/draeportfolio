@@ -38,9 +38,42 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Send email notification via Supabase Auth admin API (uses built-in SMTP)
-    // For now, we log the notification. Email sending requires a provider like Resend.
-    console.log(`New contact message from ${name} (${email}): ${subject || "No subject"}`);
+    // Send email notification via Resend
+    const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
+    if (RESEND_API_KEY) {
+      try {
+        const emailRes = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${RESEND_API_KEY}`,
+          },
+          body: JSON.stringify({
+            from: "Contact Form <onboarding@resend.dev>",
+            to: ["draecabatit@gmail.com"],
+            subject: `New Contact: ${subject || "No subject"} — from ${name}`,
+            html: `
+              <h2>New Contact Form Submission</h2>
+              <p><strong>Name:</strong> ${name}</p>
+              <p><strong>Email:</strong> ${email}</p>
+              <p><strong>Subject:</strong> ${subject || "N/A"}</p>
+              <p><strong>Message:</strong></p>
+              <p>${message}</p>
+            `,
+          }),
+        });
+        if (!emailRes.ok) {
+          const errBody = await emailRes.text();
+          console.error("Resend error:", errBody);
+        } else {
+          console.log("Email notification sent successfully");
+        }
+      } catch (emailErr) {
+        console.error("Failed to send email:", emailErr);
+      }
+    } else {
+      console.warn("RESEND_API_KEY not set, skipping email notification");
+    }
 
     return new Response(
       JSON.stringify({ success: true, message: "Message sent successfully" }),

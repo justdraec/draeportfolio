@@ -32,7 +32,10 @@ const HeroSection = () => {
     const img = imgRef.current;
     if (!section || !img) return;
 
-    let curX = 0, curY = 0, tgtX = 0, tgtY = 0;
+    let curX = 0,
+      curY = 0,
+      tgtX = 0,
+      tgtY = 0;
 
     const onMove = (e: MouseEvent) => {
       const r = section.getBoundingClientRect();
@@ -63,7 +66,10 @@ const HeroSection = () => {
   };
 
   return (
-    <section ref={sectionRef} className="relative min-h-screen flex flex-col items-center justify-center pt-[100px] pb-20 overflow-hidden">
+    <section
+      ref={sectionRef}
+      className="relative min-h-screen flex flex-col items-center justify-center pt-[100px] pb-20 overflow-hidden"
+    >
       {/* Tagline */}
       <motion.p
         initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
@@ -89,7 +95,9 @@ const HeroSection = () => {
             className="font-display font-bold uppercase text-center leading-[0.85] tracking-[-2px] text-primary"
             style={{ fontSize: "clamp(110px, 22vw, 240px)" }}
           >
-            DRAE<br />CABATIT
+            AI AUTOMATION
+            <br />
+            SPECIALIST
           </h1>
         </motion.div>
 
@@ -135,7 +143,8 @@ const HeroSection = () => {
         className="relative z-[3] mt-6 flex flex-col items-center text-center px-6"
       >
         <p className="text-[15px] md:text-[17px] text-muted-foreground leading-[1.65] max-w-[560px] mb-10">
-          I'm Drae — an AI automation specialist building intelligent workflows and agentic systems that transform manual processes into scalable operations.
+          I'm Drae Cabatit— an AI automation specialist building intelligent workflows and agentic systems that
+          transform manual processes into scalable operations.
         </p>
         <motion.div
           initial={{ opacity: 0, y: 20 }}

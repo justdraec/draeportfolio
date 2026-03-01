@@ -360,3 +360,36 @@
 [data-theme="light"] .theme-toggle-track {
   background: #121212 !important;
 }
+
+/* Light mode: sparkle star */
+[data-theme="light"] .sparkle-star {
+  color: #121212;
+}
+
+/* Light mode: active step labels match node glow */
+[data-theme="light"] .process-step-label-active {
+  color: #121212 !important;
+}
+
+/* Light mode: project cards — lime base, onyx hover */
+[data-theme="light"] .project-card-hover {
+  background: #D4F53C !important;
+  border-color: rgba(18,18,18,0.15) !important;
+}
+[data-theme="light"] .project-card-hover svg {
+  fill: #121212 !important;
+  stroke: #121212 !important;
+  opacity: 0.85 !important;
+}
+[data-theme="light"] .project-card-hover:hover {
+  background: #121212 !important;
+  box-shadow: 0 0 0 2px #121212, 0 0 32px rgba(18,18,18,0.15) !important;
+}
+[data-theme="light"] .project-card-hover:hover svg {
+  fill: white !important;
+  stroke: white !important;
+}
+[data-theme="light"] .project-card-hover:hover .project-label-badge {
+  background: #121212 !important;
+  color: #ffffff !important;
+}

@@ -96,7 +96,7 @@ const IconNode = ({
     {/* STEP label */}
     <motion.div
       className={`text-xs font-bold tracking-[0.2em] uppercase transition-colors duration-300 ${
-        isActive ? "text-primary" : "text-muted-foreground"
+        isActive ? "text-primary process-step-label-active" : "text-muted-foreground"
       }`}
       animate={isActive ? { scale: 1.05 } : { scale: 1 }}
       transition={{ duration: 0.2 }}

@@ -48,7 +48,7 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="py-24 px-6 relative overflow-hidden">
+    <section id="contact" className="contact-section py-24 px-6 relative overflow-hidden">
       <div className="container mx-auto relative z-10">
         <motion.div
           initial="hidden"
@@ -70,14 +70,14 @@ const ContactSection = () => {
             </motion.p>
             <motion.div variants={fadeUp} className="space-y-3">
               <p className="text-muted-foreground text-sm">Manila, Philippines</p>
-              <a href="mailto:draecabatit@gmail.com" className="block text-primary text-sm font-medium hover:underline">
+              <a href="mailto:draecabatit@gmail.com" className="contact-email-link block text-primary text-sm font-medium hover:underline">
                 draecabatit@gmail.com
               </a>
               <a
                 href="https://www.linkedin.com/in/audrey-james-cabatit-252453240/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-primary text-sm font-medium hover:underline"
+                className="contact-linkedin-link block text-primary text-sm font-medium hover:underline"
               >
                 linkedin.com/in/drae
               </a>
@@ -126,7 +126,7 @@ const ContactSection = () => {
                 disabled={submitting}
                 whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.97 }}
-                className="w-full bg-primary text-primary-foreground py-4 rounded-lg text-sm font-semibold uppercase tracking-[2px] hover:bg-[hsl(var(--neon-hover))] hover:shadow-[0_12px_32px_hsl(var(--primary)/0.35)] transition-all duration-300 disabled:opacity-50"
+                className="contact-send-button w-full bg-primary text-primary-foreground py-4 rounded-lg text-sm font-semibold uppercase tracking-[2px] hover:bg-[hsl(var(--neon-hover))] hover:shadow-[0_12px_32px_hsl(var(--primary)/0.35)] transition-all duration-300 disabled:opacity-50"
               >
                 {submitting ? "Sending..." : "Send"}
               </motion.button>

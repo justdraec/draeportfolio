@@ -390,3 +390,26 @@
 [data-theme="light"] .project-card:hover .project-card-label-stack {
   color: rgba(0,0,0,0.5);
 }
+
+/* ── Light mode contact section overrides ── */
+[data-theme="light"] .contact-email-link,
+[data-theme="light"] .contact-linkedin-link {
+  color: #121212 !important;
+}
+[data-theme="light"] .contact-email-link:hover,
+[data-theme="light"] .contact-linkedin-link:hover {
+  color: #121212 !important;
+  text-decoration: underline !important;
+}
+[data-theme="light"] .contact-send-button {
+  background-color: #121212 !important;
+  color: #FBFBF9 !important;
+}
+[data-theme="light"] .contact-send-button:hover {
+  background-color: #2a2a2a !important;
+  box-shadow: 0 12px 32px rgba(18,18,18,0.25) !important;
+}
+[data-theme="light"] .contact-section input:focus,
+[data-theme="light"] .contact-section textarea:focus {
+  border-color: #121212 !important;
+}

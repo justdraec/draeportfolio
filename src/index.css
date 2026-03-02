@@ -399,9 +399,14 @@
   border-color: hsl(var(--border));
   box-shadow: 0 0 0 2px hsl(215 16% 47%), 0 0 32px rgba(100,116,139,0.15);
 }
+[data-theme="light"] .project-card svg {
+  fill: white !important;
+  stroke: white !important;
+  transition: all 0.25s ease;
+}
 [data-theme="light"] .project-card:hover svg {
-  fill: white;
-  stroke: white;
+  fill: #D4F53C !important;
+  stroke: #D4F53C !important;
 }
 [data-theme="light"] .project-card:hover .project-card-overlay {
   opacity: 0.13 !important;

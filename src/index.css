@@ -370,7 +370,7 @@
 }
 /* Label badge — hover: lime bg, dark text */
 [data-theme="dark"] .project-card:hover .project-card-label {
-  background-color: #D4F53C !important;
+  background-color: #FBFBF9 !important;
 }
 [data-theme="dark"] .project-card:hover .project-card-label-title {
   color: #121212 !important;

@@ -267,7 +267,7 @@ const ProjectModal = ({ project, onClose }: { project: Project; onClose: () => v
               className="uppercase"
               style={{
                 background: isLight ? "#e8e8e8" : "#1f1f1f",
-                color: "#d4f53c",
+                color: isLight ? "#b4d10d" : "#d4f53c",
                 fontSize: 11,
                 padding: "4px 12px",
                 borderRadius: 999,
@@ -283,11 +283,11 @@ const ProjectModal = ({ project, onClose }: { project: Project; onClose: () => v
         {/* Description sections */}
         <div className="mt-6 space-y-6">
           <div>
-            <h4 className="font-semibold text-sm uppercase mb-2 text-primary">The Challenge</h4>
+            <h4 className="font-semibold text-sm uppercase mb-2" style={{ color: isLight ? "#b4d10d" : "#d4f53c" }}>The Challenge</h4>
             <p style={{ fontSize: 15, color: isLight ? "#121212" : "#aaaaaa", lineHeight: 1.75 }}>{project.challenge}</p>
           </div>
           <div>
-            <h4 className="font-semibold text-sm uppercase mb-2 text-primary">The Solution</h4>
+            <h4 className="font-semibold text-sm uppercase mb-2" style={{ color: isLight ? "#b4d10d" : "#d4f53c" }}>The Solution</h4>
             <ul className="space-y-2">
               {project.solution.map((s, i) => (
                 <li key={i} style={{ fontSize: 15, color: isLight ? "#121212" : "#aaaaaa", lineHeight: 1.75 }}>{s}</li>
@@ -295,7 +295,7 @@ const ProjectModal = ({ project, onClose }: { project: Project; onClose: () => v
             </ul>
           </div>
           <div>
-            <h4 className="font-semibold text-sm uppercase mb-2 text-primary">The Impact</h4>
+            <h4 className="font-semibold text-sm uppercase mb-2" style={{ color: isLight ? "#b4d10d" : "#d4f53c" }}>The Impact</h4>
             <p style={{ fontSize: 15, color: isLight ? "#121212" : "#aaaaaa", lineHeight: 1.75 }}>{project.result}</p>
           </div>
         </div>

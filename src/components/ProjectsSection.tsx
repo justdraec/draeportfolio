@@ -202,6 +202,16 @@ const ProjectCard = ({
 
 /* ───── Project Modal ───── */
 const ProjectModal = ({ project, onClose }: { project: Project; onClose: () => void }) => {
+  const [isLight, setIsLight] = useState(document.documentElement.getAttribute("data-theme") === "light");
+
+  useEffect(() => {
+    const observer = new MutationObserver(() => {
+      setIsLight(document.documentElement.getAttribute("data-theme") === "light");
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     const handler = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
     document.addEventListener("keydown", handler);
@@ -215,7 +225,7 @@ const ProjectModal = ({ project, onClose }: { project: Project; onClose: () => v
   return (
     <motion.div
       className="fixed inset-0 flex items-center justify-center p-4"
-      style={{ zIndex: 500, background: "rgba(0,0,0,0.92)", backdropFilter: "blur(8px)" }}
+      style={{ zIndex: 500, background: isLight ? "rgba(0,0,0,0.6)" : "rgba(0,0,0,0.92)", backdropFilter: "blur(8px)" }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -224,7 +234,7 @@ const ProjectModal = ({ project, onClose }: { project: Project; onClose: () => v
     >
       <motion.div
         className="relative w-full overflow-y-auto"
-        style={{ maxWidth: 900, maxHeight: "90vh", background: "#141414", borderRadius: 16, padding: 48 }}
+        style={{ maxWidth: 900, maxHeight: "90vh", background: isLight ? "hsl(43, 33%, 95%)" : "#141414", borderRadius: 16, padding: 48 }}
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 40 }}
@@ -232,7 +242,7 @@ const ProjectModal = ({ project, onClose }: { project: Project; onClose: () => v
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close */}
-        <button onClick={onClose} className="absolute top-5 right-6 text-white hover:text-primary transition-colors" style={{ zIndex: 10 }}>
+        <button onClick={onClose} className={`absolute top-5 right-6 hover:text-primary transition-colors ${isLight ? "text-[#121212]" : "text-white"}`} style={{ zIndex: 10 }}>
           <X size={28} />
         </button>
 
@@ -245,7 +255,7 @@ const ProjectModal = ({ project, onClose }: { project: Project; onClose: () => v
         />
 
         {/* Title */}
-        <h3 className="font-bold text-white mt-7" style={{ fontSize: 42, fontFamily: "'Bebas Neue', sans-serif", lineHeight: 1.1 }}>
+        <h3 className="font-bold mt-7" style={{ fontSize: 42, fontFamily: "'Bebas Neue', sans-serif", lineHeight: 1.1, color: isLight ? "#121212" : "white" }}>
           {project.title}
         </h3>
 
@@ -256,12 +266,12 @@ const ProjectModal = ({ project, onClose }: { project: Project; onClose: () => v
               key={pill}
               className="uppercase"
               style={{
-                background: "#1f1f1f",
+                background: isLight ? "#e8e8e8" : "#1f1f1f",
                 color: "#d4f53c",
                 fontSize: 11,
                 padding: "4px 12px",
                 borderRadius: 999,
-                border: "1px solid #2a2a2a",
+                border: isLight ? "1px solid #d0d0d0" : "1px solid #2a2a2a",
                 letterSpacing: "0.04em",
               }}
             >
@@ -274,19 +284,19 @@ const ProjectModal = ({ project, onClose }: { project: Project; onClose: () => v
         <div className="mt-6 space-y-6">
           <div>
             <h4 className="font-semibold text-sm uppercase mb-2 text-primary">The Challenge</h4>
-            <p style={{ fontSize: 15, color: "#aaaaaa", lineHeight: 1.75 }}>{project.challenge}</p>
+            <p style={{ fontSize: 15, color: isLight ? "#121212" : "#aaaaaa", lineHeight: 1.75 }}>{project.challenge}</p>
           </div>
           <div>
             <h4 className="font-semibold text-sm uppercase mb-2 text-primary">The Solution</h4>
             <ul className="space-y-2">
               {project.solution.map((s, i) => (
-                <li key={i} style={{ fontSize: 15, color: "#aaaaaa", lineHeight: 1.75 }}>{s}</li>
+                <li key={i} style={{ fontSize: 15, color: isLight ? "#121212" : "#aaaaaa", lineHeight: 1.75 }}>{s}</li>
               ))}
             </ul>
           </div>
           <div>
             <h4 className="font-semibold text-sm uppercase mb-2 text-primary">The Impact</h4>
-            <p style={{ fontSize: 15, color: "#aaaaaa", lineHeight: 1.75 }}>{project.result}</p>
+            <p style={{ fontSize: 15, color: isLight ? "#121212" : "#aaaaaa", lineHeight: 1.75 }}>{project.result}</p>
           </div>
         </div>
       </motion.div>

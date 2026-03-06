@@ -268,6 +268,11 @@ const ProjectModal = ({ project, onClose }: { project: Project; onClose: () => v
           {project.title}
         </h3>
 
+        {/* Client */}
+        <p className="mt-3" style={{ fontSize: 14, color: isLight ? "#b4d10d" : "#d4f53c", lineHeight: 1.6, fontWeight: 600 }}>
+          {project.client}
+        </p>
+
         {/* Tech pills */}
         <div className="flex flex-wrap gap-2 mt-4">
           {project.techPills.map((pill) => (

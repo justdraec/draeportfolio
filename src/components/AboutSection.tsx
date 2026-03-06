@@ -45,6 +45,82 @@ const SocialBar = () => (
   </div>
 );
 
+const fullAboutSections = [
+  {
+    heading: "How It Started",
+    text: "I didn't come from engineering. I studied Human Resource Management and spent years in social media management — scheduling posts, sorting inboxes, qualifying leads manually, tracking everything in spreadsheets. I was good at it, but I kept thinking: there has to be a better way to do this.\n\nThen I stumbled into AI automation. I don't even remember exactly what I watched or read first — but the moment I saw a workflow automate something I used to spend hours doing, I couldn't stop. I stayed up late just figuring out how things connected. Not because I had to. Because I wanted to.",
+  },
+  {
+    heading: "How I Learned",
+    text: "I didn't take a course and follow a curriculum. I learned by building. My first real project was a mess — broken connections, bad JSON, logic that only made sense in my head. But I fixed it. And when it finally ran, I understood things no tutorial could teach me.\n\nI rebuilt workflows from scratch whenever I got stuck. I debugged until 3 AM. I documented my failures so I could avoid them the next time. Every project I built added a new layer to what I knew — Apify for scraping, Pinecone for vector storage, OpenAI for reasoning, VAPI for voice, Supabase for data. Piece by piece, I built a real skill set out of real problems.",
+  },
+  {
+    heading: "Why I Love This",
+    text: "What got me hooked wasn't the tech — it was the outcome. Watching a business owner tell me they saved 25 hours a week because of something I built. Seeing a workflow qualify 100 leads overnight without a single human touching it. That feeling of building something that actually works, that runs in the background while people sleep — that's what keeps me going.\n\nI'm still learning. My memory isn't perfect, and I have to look things up constantly. But I've learned that what matters isn't memorizing syntax — it's knowing how to think through a problem and knowing where to find the answer. That's what makes a builder, not a memorizer.",
+  },
+  {
+    heading: "What I'm Building Toward",
+    text: "I want to be the person small and mid-sized businesses call when they're drowning in manual work and don't know where to start with AI. Not a consultant who gives advice — a builder who delivers systems. Every project I take on is another proof point that this works, that I can deliver, and that AI automation isn't just a buzzword — it's a real solution.",
+  },
+];
+
+const AboutText = () => {
+  const [expanded, setExpanded] = useState(false);
+
+  return (
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.2 }}
+      variants={stagger}
+      className="flex flex-col justify-center"
+    >
+      <motion.p variants={fadeUp} className="text-[18px] text-muted-foreground leading-[1.8]">
+        I came from HR and social media — two worlds built entirely on repetitive, manual tasks. When I discovered I could automate those same tasks with AI, I stopped just doing the work and started building the systems that do it. Now I wire up n8n workflows, connect AI APIs, and ship automation that actually runs in production for real businesses.
+      </motion.p>
+
+      <motion.div variants={fadeUp} className="mt-6">
+        <button
+          onClick={() => setExpanded(!expanded)}
+          className="flex items-center gap-2 text-primary hover:opacity-80 transition-opacity text-sm font-semibold uppercase tracking-wider"
+        >
+          {expanded ? "Read Less" : "Read More"}
+          <motion.span animate={{ rotate: expanded ? 180 : 0 }} transition={{ duration: 0.3 }}>
+            <ChevronDown size={16} />
+          </motion.span>
+        </button>
+      </motion.div>
+
+      <AnimatePresence>
+        {expanded && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="overflow-hidden"
+          >
+            <div className="mt-6 space-y-8">
+              {fullAboutSections.map((section) => (
+                <div key={section.heading}>
+                  <h4 className="text-primary font-semibold text-sm uppercase tracking-wider mb-3">
+                    {section.heading}
+                  </h4>
+                  {section.text.split("\n\n").map((paragraph, i) => (
+                    <p key={i} className="text-[15px] text-muted-foreground leading-[1.8] mt-3 first:mt-0">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+};
+
 const AboutSection = () => (
   <section id="about" className="py-24 relative overflow-hidden">
     <div className="container mx-auto px-6 relative z-10">

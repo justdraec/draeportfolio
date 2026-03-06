@@ -12,34 +12,57 @@ const fadeUp = {
 };
 
 const SocialBar = () => (
-  <div className="flex items-center justify-between gap-4 bg-primary px-5 py-3.5 rounded-b" style={{ borderRadius: "0 0 4px 4px" }}>
+  <div
+    className="flex items-center justify-between gap-4 bg-primary px-5 py-3.5 rounded-b"
+    style={{ borderRadius: "0 0 4px 4px" }}
+  >
     {/* Instagram */}
-    <a href="#" target="_blank" rel="noopener noreferrer" className="text-primary-foreground hover:opacity-60 transition-opacity">
+    <a
+      href="#"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-primary-foreground hover:opacity-60 transition-opacity"
+    >
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <rect x="2" y="2" width="20" height="20" rx="5"/>
-        <circle cx="12" cy="12" r="5"/>
-        <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+        <rect x="2" y="2" width="20" height="20" rx="5" />
+        <circle cx="12" cy="12" r="5" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
       </svg>
     </a>
     {/* LinkedIn */}
-    <a href="https://www.linkedin.com/in/audrey-james-cabatit-252453240/" target="_blank" rel="noopener noreferrer" className="text-primary-foreground hover:opacity-60 transition-opacity">
+    <a
+      href="https://www.linkedin.com/in/audrey-james-cabatit-252453240/"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-primary-foreground hover:opacity-60 transition-opacity"
+    >
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <rect x="2" y="2" width="20" height="20" rx="3"/>
-        <line x1="8" y1="11" x2="8" y2="16"/>
-        <line x1="8" y1="8" x2="8" y2="8.5" strokeLinecap="round" strokeWidth="2.5"/>
-        <path d="M12 16v-5m0 0c0-1.5 1-2 2.5-2S17 10 17 11.5V16"/>
+        <rect x="2" y="2" width="20" height="20" rx="3" />
+        <line x1="8" y1="11" x2="8" y2="16" />
+        <line x1="8" y1="8" x2="8" y2="8.5" strokeLinecap="round" strokeWidth="2.5" />
+        <path d="M12 16v-5m0 0c0-1.5 1-2 2.5-2S17 10 17 11.5V16" />
       </svg>
     </a>
     {/* GitHub */}
-    <a href="#" target="_blank" rel="noopener noreferrer" className="text-primary-foreground hover:opacity-60 transition-opacity">
+    <a
+      href="#"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-primary-foreground hover:opacity-60 transition-opacity"
+    >
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77A5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77A5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
       </svg>
     </a>
     {/* Upwork */}
-    <a href="#" target="_blank" rel="noopener noreferrer" className="text-primary-foreground hover:opacity-60 transition-opacity">
+    <a
+      href="#"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-primary-foreground hover:opacity-60 transition-opacity"
+    >
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <path d="M18.5 7c-1.8 3.2-3 5.3-5.5 7.2C10.5 12.3 9.3 10.1 8 7H5.5v8.5c0 1.4 1.1 2.5 2.5 2.5s2.5-1.1 2.5-2.5V13c.8 1 2 1.7 3 1.7 2.8 0 5-2.4 5-5.3V7h-2z"/>
+        <path d="M18.5 7c-1.8 3.2-3 5.3-5.5 7.2C10.5 12.3 9.3 10.1 8 7H5.5v8.5c0 1.4 1.1 2.5 2.5 2.5s2.5-1.1 2.5-2.5V13c.8 1 2 1.7 3 1.7 2.8 0 5-2.4 5-5.3V7h-2z" />
       </svg>
     </a>
   </div>
@@ -48,19 +71,19 @@ const SocialBar = () => (
 const fullAboutSections = [
   {
     heading: "How It Started",
-    text: "I didn't come from engineering. I studied Human Resource Management and spent years in social media management, scheduling posts, sorting inboxes, qualifying leads by hand, tracking everything in spreadsheets. I was good at it, but I kept thinking: there has to be a better way to do this.\n\nThen I stumbled into AI automation. I don't even remember exactly what I watched or read first, but the moment I saw a workflow automate something I used to spend hours doing, I couldn't stop. I stayed up late just figuring out how things connected. Not because I had to. Because I wanted to.",
+    text: "I didn't come from engineering. I studied Human Resource Management and briefly did social media management after. Both repetitive work if you're doing them the traditional way. I was good at it, but I kept thinking: there has to be a better way to do this.\n\nThen I stumbled into AI automation. I don't even remember exactly what I watched or read first — but the moment I saw a workflow automate something I used to spend hours doing, I couldn't stop. I stayed up late just figuring out how things connected. Not because I had to. Because I wanted to.",
   },
   {
     heading: "How I Learned",
-    text: "I didn't take a course and follow a curriculum. I learned by building. My first real project was a mess: broken connections, bad JSON, logic that only made sense in my head. But I fixed it. And when it finally ran, I understood things no tutorial could teach me.\n\nI rebuilt workflows from scratch whenever I got stuck. I debugged until 3 AM. I documented my failures so I could avoid them the next time. Every project I built added a new layer to what I knew: Apify for scraping, Pinecone for vector storage, OpenAI for reasoning, VAPI for voice, Supabase for data. Piece by piece, I built a real skill set out of real problems.",
+    text: "I didn't take a course and follow a curriculum. I learned by building. My first real project was a mess — broken connections, bad JSON, logic that only made sense in my head. But I fixed it. And when it finally ran, I understood things no tutorial could teach me.\n\nI rebuilt workflows from scratch whenever I got stuck. I debugged until 3 AM. I documented my failures so I could avoid them the next time. Every project I built added a new layer to what I knew — Apify for scraping, Pinecone for vector storage, OpenAI for reasoning, VAPI for voice, Supabase for data. Piece by piece, I built a real skill set out of real problems.",
   },
   {
     heading: "Why I Love This",
-    text: "What got me hooked wasn't the tech. It was the outcome. Watching a business owner tell me they saved 25 hours a week because of something I built. Seeing a workflow qualify 100 leads overnight without a single human touching it. That feeling of building something that actually works, that runs in the background while people sleep. That's what keeps me going.\n\nI'm still learning. My memory isn't perfect, and I have to look things up constantly. But I've learned that what matters isn't memorizing syntax. It's knowing how to think through a problem and knowing where to find the answer. That's what makes a builder, not a memorizer.",
+    text: "What got me hooked wasn't the tech — it was the outcome. Watching a business owner tell me they saved 25 hours a week because of something I built. Seeing a workflow qualify 100 leads overnight without a single human touching it. That feeling of building something that actually works, that runs in the background while people sleep — that's what keeps me going.\n\nI'm still learning. My memory isn't perfect, and I have to look things up constantly. But I've learned that what matters isn't memorizing syntax — it's knowing how to think through a problem and knowing where to find the answer. That's what makes a builder, not a memorizer.",
   },
   {
     heading: "What I'm Building Toward",
-    text: "I want to be the person small and mid-sized businesses call when they're drowning in manual work and don't know where to start with AI. Not a consultant who gives advice, but a builder who delivers systems. Every project I take on is another proof point that this works, that I can deliver, and that AI automation isn't just a buzzword. It's a real solution.",
+    text: "I want to be the person small and mid-sized businesses call when they're drowning in manual work and don't know where to start with AI. Not a consultant who gives advice — a builder who delivers systems. Every project I take on is another proof point that this works, that I can deliver, and that AI automation isn't just a buzzword — it's a real solution.",
   },
 ];
 
@@ -76,7 +99,10 @@ const AboutText = () => {
       className="flex flex-col justify-center"
     >
       <motion.p variants={fadeUp} className="text-[18px] text-muted-foreground leading-[1.8]">
-        I came from HR and social media, two worlds built entirely on repetitive, manual tasks. When I discovered I could automate those same tasks with AI, I stopped just doing the work and started building the systems that do it. Now I wire up n8n workflows, connect AI APIs, and ship automation that actually runs in production for real businesses.
+        I came from HR and social media — two worlds built entirely on repetitive, manual tasks. When I discovered I
+        could automate those same tasks with AI, I stopped just doing the work and started building the systems that do
+        it. Now I wire up n8n workflows, connect AI APIs, and ship automation that actually runs in production for real
+        businesses.
       </motion.p>
 
       <motion.div variants={fadeUp} className="mt-6">
@@ -124,12 +150,7 @@ const AboutText = () => {
 const AboutSection = () => (
   <section id="about" className="py-24 relative overflow-hidden">
     <div className="container mx-auto px-6 relative z-10">
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={stagger}
-      >
+      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={stagger}>
         <motion.div variants={fadeUp}>
           <SectionLabel label="About" />
         </motion.div>
@@ -147,13 +168,14 @@ const AboutSection = () => (
           <motion.div variants={fadeUp}>
             {/* Logo/signature above frame */}
             <div className="mb-[-16px] ml-2 z-10 relative">
-              <span className="font-brittany text-[36px] text-foreground leading-none select-none">
-                D
-              </span>
+              <span className="font-brittany text-[36px] text-foreground leading-none select-none">D</span>
             </div>
 
             {/* Photo frame */}
-            <div className="w-[340px] max-w-full" style={{ border: "1px solid hsl(var(--border))", borderRadius: "4px 4px 0 0" }}>
+            <div
+              className="w-[340px] max-w-full"
+              style={{ border: "1px solid hsl(var(--border))", borderRadius: "4px 4px 0 0" }}
+            >
               <img
                 src={draePhoto}
                 alt="Drae Cabatit"

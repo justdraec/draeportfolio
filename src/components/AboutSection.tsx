@@ -1,4 +1,6 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronDown } from "lucide-react";
 import SectionLabel from "./SectionLabel";
 import draePhoto from "@/assets/drae-about-3.png";
 
@@ -92,20 +94,7 @@ const AboutSection = () => (
         </motion.div>
 
         {/* RIGHT — About Text */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={stagger}
-          className="flex flex-col justify-center"
-        >
-          <motion.p variants={fadeUp} className="text-[18px] text-muted-foreground leading-[1.8]">
-            My passion lies in the intersection of automation and AI, creating intelligent workflows that transform how businesses operate and elevating operational efficiency.
-          </motion.p>
-          <motion.p variants={fadeUp} className="text-[15px] text-muted-foreground leading-[1.8] mt-7">
-            I studied Human Resource Management, worked in social media — then discovered I could build systems that do in seconds what used to take people hours. Now I spend my days wiring up n8n workflows, connecting AI APIs, and building automation that actually runs in production.
-          </motion.p>
-        </motion.div>
+        <AboutText />
       </div>
     </div>
   </section>

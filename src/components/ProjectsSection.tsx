@@ -14,6 +14,7 @@ interface Project {
   title: string;
   impact: string;
   iconType: "funnel" | "mic" | "stack" | "sync";
+  client: string;
   challenge: string;
   solution: string[];
   result: string;
@@ -30,14 +31,35 @@ const projects: Project[] = [
     iconType: "funnel",
     workflowImage: workflowOpportunitySurfacer,
     techPills: ["n8n", "Apify", "Pinecone", "OpenAI", "Sheets"],
-    challenge: "Finding job posts that match a client's target title and salary range is a tedious manual process.",
+    client: "Style Driven — a creative staffing and talent agency connecting brands with top-tier creative professionals across design, marketing, and content.",
+    challenge: "Style Driven's team was spending hours every day manually browsing LinkedIn and job boards, filtering through hundreds of irrelevant posts to find the handful of roles that matched their niche: creative industry positions with the right title, seniority, and salary range. It was slow, inconsistent, and completely unsustainable as their pipeline grew. The real cost wasn't just time — it was missed opportunities. Quality leads were slipping through because no one had the bandwidth to check every source, every day, without fail.",
     solution: [
-      "Daily Automated Scraping — n8n triggers Apify's LinkedIn Job Scraper on a daily schedule.",
-      "High-Value Filtering — n8n normalizes and deduplicates scraped data.",
-      "AI-Powered Qualification — Each post is routed through an OpenAI-powered Lead Qualifier Agent.",
-      "Qualified Lead Routing — Only leads passing AI qualification are stored.",
+      "Automated Daily Scraping — n8n triggers Apify's LinkedIn Job Scraper on a scheduled run, pulling fresh job posts from LinkedIn across targeted creative industry categories every single day.",
+      "Data Normalization & Deduplication — Raw scraped data is cleaned, normalized, and checked against previous entries to ensure no duplicate leads pollute the pipeline.",
+      "AI-Powered Qualification — Each job post is passed through an OpenAI-powered Lead Qualifier Agent with a custom qualification prompt. The agent evaluates the post against Style Driven's criteria: job title relevance, seniority level, salary range, and creative industry alignment. Only posts that pass all criteria move forward.",
+      "RAG Memory Layer — Pinecone vector storage acts as the agent's long-term memory, storing past qualified and rejected posts so the AI gets smarter over time — learning which opportunities are actually worth surfacing and avoiding repeat evaluations of the same content.",
+      "CRM Delivery — Qualified leads are automatically pushed into a structured Google Sheets CRM with full context: job title, company, salary, URL, qualification score, and reasoning. The team opens their CRM each morning to a pre-filtered list of actionable leads.",
     ],
-    result: "Transformed hours-long daily research into a fully automated pipeline delivering only high-quality, pre-qualified opportunities.",
+    result: "Style Driven went from spending 3–4 hours daily on manual job board research to zero. Every morning, a fresh set of pre-qualified, high-relevance leads is waiting in their CRM — sourced, filtered, and scored by AI overnight. The team now spends their time where it matters: placing talent, not hunting for leads.",
+  },
+  {
+    id: "smart-inbox",
+    tag: "Operations · Communication",
+    title: "Smart Inbox Manager",
+    impact: "3+ hrs/day → under 30 min · 25 hrs/week saved",
+    iconType: "stack",
+    workflowImage: workflowInboxManager,
+    techPills: ["n8n", "Outlook", "OpenAI", "RAG"],
+    client: "ScottGrowthStrategies — a consultancy specializing in fixing broken go-to-market systems for Managed Service Providers (MSPs), IT firms, and SaaS companies.",
+    challenge: "Scott's inbox was receiving 160+ emails per day — a mix of potential client inquiries, existing client updates, vendor noise, newsletters, and internal threads. He was spending over 3 hours daily just sorting through emails to identify what needed his attention, what could wait, and what needed a reply. The deeper problem: important prospects were getting buried. By the time Scott found and responded to a high-value inquiry, the momentum was gone. He needed a system that could act fast on what mattered — without him having to be in the inbox all day.",
+    solution: [
+      "Real-Time Inbox Monitoring — n8n watches Scott's Outlook inbox continuously. The moment a new email arrives, it enters the pipeline.",
+      "AI Classification Engine — An OpenAI-powered agent reads each email and classifies it across a 4-tier priority system: High Priority (potential clients, urgent matters), Medium Priority (existing clients, active deals), Low Priority (follow-ups, general inquiries), and No Action Required (newsletters, notifications, vendor spam). Each email is automatically moved to its corresponding folder in Outlook.",
+      "RAG Memory for Learning — A vector database stores records of every previously classified email. Before making a classification decision, the AI retrieves similar past emails and uses them as context — making the system genuinely smart over time.",
+      "AI-Drafted Replies (In Scott's Voice) — For every High Priority email, the agent drafts a reply trained on Scott's actual Sent folder, analyzing his writing style, tone, typical response structure, and language patterns. Every AI-drafted reply sounds like Scott wrote it.",
+      "Priority Surface — High-priority emails are flagged and surfaced in a dedicated folder Scott checks twice a day. Everything else is organized and waiting when he has time.",
+    ],
+    result: "Scott went from spending 3+ hours a day managing his inbox to under 30 minutes. The system saves him 25 hours per week — time he now spends on client strategy and business development instead of email triage. More importantly, no high-value prospect goes unanswered. The AI catches them first, drafts a reply, and surfaces it for Scott's quick review — keeping response time fast and tone consistent.",
   },
   {
     id: "voice-agent",
@@ -46,31 +68,17 @@ const projects: Project[] = [
     impact: "Eliminated the follow-up gap · 100% qualified pipeline",
     iconType: "mic",
     workflowImage: workflowVoiceAgent,
-    techPills: ["Make", "Gemini", "VAPI", "Sheets"],
-    challenge: "A service-based agency was losing speed-to-lead momentum.",
+    techPills: ["Make", "Gemini", "VAPI", "Sheets", "Airtable"],
+    client: "Personal Project — Built as a proof-of-concept to demonstrate AI voice agent automation for service-based businesses running inbound lead qualification.",
+    challenge: "Service-based businesses lose deals in the gap between a lead filling out a form and a sales rep actually reaching them. The average response time for inbound leads is over 5 hours — by which point most prospects have already moved on. And when sales reps do reach out, they spend the first half of every call just gathering basic qualification data before they can have a real conversation.",
     solution: [
-      "Instant Outbound Trigger — A Make.com scenario fires a Vapi outbound call within seconds.",
-      "Automated Qualification & Recording — The AI agent screens leads against custom criteria.",
-      "Post-Call Intelligence — An OpenAI module analyzes the transcript.",
-      "CRM & Sales Notification — Qualified leads are automatically pushed into the CRM.",
+      "Instant Trigger — The moment a prospect fills out an inquiry or booking form, Make.com detects the submission and immediately initiates the workflow.",
+      "AI Voice Call via VAPI — Within seconds, VAPI's voice agent calls the prospect's submitted phone number. The agent introduces itself as a representative, confirms their interest, and moves into a scripted but natural-sounding qualification conversation.",
+      "Structured Qualification Conversation — The AI agent probes three key areas: Pain Points (what challenges are they facing?), Scope of Work (what outcomes are they looking for?), and Budget (do they have a realistic budget aligned with the service?). The agent listens, adapts follow-ups, and handles common objections naturally.",
+      "Post-Call Intelligence — Once the call ends, the full transcript is passed through an OpenAI module that extracts structured data, scores the lead against the qualification criteria, and generates a concise call summary with key takeaways.",
+      "CRM Routing & Notification — The lead is saved to an Airtable database with a Qualified or Not Qualified tag, full call transcript, extracted data points, and AI-generated summary. The sales team receives an instant notification with everything they need to take action.",
     ],
-    result: "Eliminated the follow-up gap entirely. The sales team now spends time exclusively on pre-qualified leads.",
-  },
-  {
-    id: "smart-inbox",
-    tag: "Operations · Communication",
-    title: "Smart Inbox Manager",
-    impact: "Automated email triage + AI-drafted responses",
-    iconType: "stack",
-    workflowImage: workflowInboxManager,
-    techPills: ["n8n", "Outlook", "OpenAI", "RAG"],
-    challenge: "Sorting through dozens of daily emails manually and drafting individual responses was consuming hours of productive time.",
-    solution: [
-      "Outlook RAG Agent — n8n monitors incoming Outlook emails and classifies them from high priority to low priority automatically.",
-      "AI-Powered Drafting — OpenAI analyzes the user's previous sent emails to match tone and personality, then auto-drafts contextual replies.",
-      "Priority Routing — High-priority emails surface immediately while low-priority ones are batched for later review.",
-    ],
-    result: "Transformed chaotic inboxes into an organized, priority-sorted system with AI-drafted responses that match the user's communication style.",
+    result: "This system eliminates the follow-up gap entirely. Every new inquiry gets a call within seconds, gets qualified on the spot, and arrives in the CRM pre-scored and pre-summarized. Sales teams stop spending time on dead-end calls and start every conversation with context, intent data, and a clear signal on whether to move forward.",
   },
   {
     id: "website-scraper",
@@ -80,14 +88,15 @@ const projects: Project[] = [
     iconType: "sync",
     workflowImage: workflowMarketScraper,
     techPills: ["n8n", "Apify", "OpenAI", "Sheets"],
-    challenge: "Building targeted prospect lists from business websites required hours of manual research and data entry.",
+    client: "Personal Project / Prospecting Tool — Built to identify and qualify cold outreach targets in the home remodeling industry with no existing AI or automation infrastructure.",
+    challenge: "Finding businesses that needed AI automation at scale — without spending hours manually browsing directories and business listings. The target: home remodeling businesses — contractors, renovation firms, interior design studios — operating without any visible AI integration or automation tooling, running entirely on referrals, manual follow-ups, and spreadsheets.",
     solution: [
-      "Automated Web Scraping — n8n triggers Apify actors to crawl target business directories and websites.",
-      "Data Extraction & Enrichment — Key business info (name, email, industry, size) is extracted and normalized.",
-      "AI-Powered Qualification — OpenAI scores each lead based on ideal customer profile criteria.",
-      "Pipeline Delivery — Qualified leads are pushed to Google Sheets with full context for the sales team.",
+      "Automated Web Scraping — n8n triggers Apify actors to crawl Google Maps listings, business directories, and contractor websites targeting the home remodeling vertical by geography and category.",
+      "Data Extraction & Enrichment — For each business found, the system extracts structured data: business name, website, email, phone number, industry category, and business size signals. Apify handles the heavy crawling; n8n normalizes everything into a consistent schema.",
+      "AI-Powered Qualification — Each scraped business profile is passed to an OpenAI agent that scores it against a custom Ideal Customer Profile rubric, evaluating website presence, CRM/automation/AI tool usage, and service volume signals. Businesses with no AI integration and high service volume get the highest scores.",
+      "Pipeline Delivery — Qualified prospects are pushed to Google Sheets with full enriched context: contact info, qualification score, reasoning notes, and a suggested outreach angle based on the specific gaps the AI identified in their business profile.",
     ],
-    result: "Replaced hours of manual prospecting with an automated pipeline delivering enriched, qualified leads daily.",
+    result: "What used to take a full day of manual research — browsing directories, visiting websites one by one, copy-pasting contact info into a spreadsheet — now runs automatically every 15 minutes and delivers an enriched, pre-scored prospect list. This pipeline became the foundation for outbound outreach strategy, and the workflow architecture is directly transferable to any service-based business that needs a scalable prospecting system without a sales team.",
   },
 ];
 

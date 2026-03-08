@@ -12,6 +12,14 @@ const fadeUp = {
   visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { ...spring } },
 };
 
+// Validates phone: allows digits, spaces, dashes, parentheses, plus sign. Min 7 digits.
+const isValidPhone = (phone: string): boolean => {
+  if (!phone.trim()) return true; // Optional field
+  const digitsOnly = phone.replace(/\D/g, "");
+  if (digitsOnly.length < 7 || digitsOnly.length > 15) return false;
+  return /^[+\d\s\-()]+$/.test(phone);
+};
+
 const ContactSection = () => {
   const [formData, setFormData] = useState({ name: "", email: "", phone: "", message: "" });
   const [submitting, setSubmitting] = useState(false);
@@ -21,7 +29,12 @@ const ContactSection = () => {
     e.preventDefault();
 
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
-      toast({ title: "Error", description: "Please fill in all fields.", variant: "destructive" });
+      toast({ title: "Error", description: "Please fill in all required fields.", variant: "destructive" });
+      return;
+    }
+
+    if (formData.phone.trim() && !isValidPhone(formData.phone)) {
+      toast({ title: "Invalid phone number", description: "Please enter a valid phone number (7-15 digits).", variant: "destructive" });
       return;
     }
 

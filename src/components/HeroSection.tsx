@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useEffect } from "react";
-import draePhoto from "@/assets/drae-about.png";
+import draePhotoStatic from "@/assets/drae-about.png";
 import { useSiteContent } from "@/hooks/useSiteContent";
 
 const StarSVG = () => (

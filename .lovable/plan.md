@@ -1,17 +1,41 @@
 
 
-## Fix: Update subtitle color in light mode project modal
+## Plan: Fix n8n Webhook Not Receiving Data
 
-In `src/components/ProjectsSection.tsx`, the section headings ("The Challenge", "The Solution", "The Impact") use `text-primary` which maps to the lime green `#D4F53C` — too bright on the light background.
+### Problem
 
-### Change
+The contact form sends data to n8n via a **direct browser-side `fetch()`** call to `https://justdraec5.app.n8n.cloud/webhook/portfolio-contact`. This is likely failing silently due to **CORS restrictions** — the n8n cloud webhook doesn't return the right CORS headers for browser requests, so the fetch is blocked. The error is caught and only logged as a `console.warn`, making it invisible.
 
-Update the three `<h4>` subtitle elements to use a conditional color: `#b4d10d` in light mode, keep `text-primary` in dark mode.
+### Solution
 
-**File: `src/components/ProjectsSection.tsx`**
+Move the n8n webhook call **server-side** into the `send-contact-notification` edge function, where CORS is not an issue. This is more reliable and keeps the n8n URL out of client-side code.
 
-Replace the three `<h4>` tags that have `text-primary`:
-- Instead of `className="... text-primary"`, use inline `style={{ color: isLight ? "#b4d10d" : "#d4f53c" }}` alongside the existing classes (removing `text-primary`).
+### Changes
 
-This affects lines ~284, ~289, ~296 (the Challenge, Solution, Impact headings). Also apply to tech pills text color: change from `#d4f53c` to `#b4d10d` in light mode.
+| File | Action |
+|------|--------|
+| `supabase/functions/send-contact-notification/index.ts` | Add n8n webhook POST call after emails are sent (server-side, no CORS issues) |
+| `src/components/ContactSection.tsx` | Remove the client-side n8n fetch block (lines 69-84) |
+
+### Detail
+
+In the edge function, after the email notifications, add:
+
+```typescript
+// Forward to n8n webhook (non-blocking)
+const N8N_WEBHOOK_URL = "https://justdraec5.app.n8n.cloud/webhook/portfolio-contact";
+try {
+  const n8nRes = await fetch(N8N_WEBHOOK_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, email, phone, message, company, service: subject }),
+  });
+  if (!n8nRes.ok) console.error("n8n webhook error:", await n8nRes.text());
+  else console.log("n8n webhook sent");
+} catch (e) {
+  console.error("n8n webhook failed:", e);
+}
+```
+
+The `company` and `services` fields also need to be passed through from the client to the edge function (they're already being sent but not destructured).
 

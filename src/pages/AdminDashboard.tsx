@@ -131,7 +131,10 @@ const AdminDashboard = () => {
       <header className="border-b border-border px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-4">
           <img src={iconnbg} alt="Logo" className="h-8 w-auto" />
-          <h1 className="font-display text-2xl tracking-[3px] uppercase text-primary">
+          <h1
+            className="text-2xl tracking-[3px] uppercase text-primary"
+            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+          >
             Admin CRM
           </h1>
         </div>
@@ -187,7 +190,7 @@ const AdminDashboard = () => {
               ].map((stat) => (
                 <div key={stat.label} className="bg-card border border-border rounded-xl p-5">
                   <p className="text-muted-foreground text-xs uppercase tracking-wider mb-1">{stat.label}</p>
-                  <p className="font-display text-3xl text-foreground">{stat.value}</p>
+                  <p className="text-3xl font-bold text-foreground" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{stat.value}</p>
                 </div>
               ))}
             </div>

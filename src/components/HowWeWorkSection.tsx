@@ -21,7 +21,7 @@ const HowWeWorkSection = () => {
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="text-center mb-16"
         >
-          <h2 className="font-display text-5xl md:text-7xl uppercase tracking-wide mb-4 text-foreground">
+          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-foreground">
             {heading}
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">

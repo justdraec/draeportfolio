@@ -279,7 +279,7 @@ const ProjectModal = ({ project, onClose }: { project: Project; onClose: () => v
         />
 
         {/* Title */}
-        <h3 className="font-display mt-7 uppercase tracking-wide" style={{ fontSize: 42, lineHeight: 1.1, color: isLight ? "#121212" : "white" }}>
+        <h3 className="font-bold mt-7" style={{ fontSize: 42, fontFamily: "'Bebas Neue', sans-serif", lineHeight: 1.1, color: isLight ? "#121212" : "white" }}>
           {project.title}
         </h3>
 

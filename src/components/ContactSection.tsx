@@ -113,6 +113,15 @@ const ContactSection = () => {
               />
             </motion.div>
             <motion.div variants={fadeUp}>
+              <input
+                type="tel"
+                placeholder="Contact Number (optional)"
+                value={formData.phone}
+                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                className="w-full bg-background border border-border rounded-lg px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-colors duration-300"
+              />
+            </motion.div>
+            <motion.div variants={fadeUp}>
               <textarea
                 placeholder="Message..."
                 value={formData.message}

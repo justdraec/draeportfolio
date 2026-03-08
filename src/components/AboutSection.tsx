@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import SectionLabel from "./SectionLabel";
 import draePhotoStatic from "@/assets/drae-about-3.png";
+import styleDrivenLogo from "@/assets/logos/style-driven.svg";
 import { useSiteContent } from "@/hooks/useSiteContent";
 
 const spring = { type: "spring" as const, stiffness: 70, damping: 20 };
@@ -165,6 +166,10 @@ const AboutSection = () => {
               <div className="w-[340px] max-w-full">
                 <SocialBar links={socialLinks} />
               </div>
+            </motion.div>
+            <motion.div variants={fadeUp} className="mt-8 flex flex-col items-center lg:items-start">
+              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">Powered By</span>
+              <img src={styleDrivenLogo} alt="Style Driven" className="w-[200px] h-auto" />
             </motion.div>
           </motion.div>
 

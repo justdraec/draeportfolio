@@ -114,6 +114,7 @@ const AdminLogin = () => {
                 {sendingReset ? "Sending..." : "Forgot password?"}
               </button>
             )}
+          </div>
         </div>
       </div>
     </div>

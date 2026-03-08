@@ -33,7 +33,7 @@ const ContactSection = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim() || !formData.phone.trim() || !formData.subject.trim()) {
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim() || !formData.phone.trim() || !formData.subject.trim() || !formData.company.trim()) {
       toast({ title: "Error", description: "Please fill in all required fields.", variant: "destructive" });
       return;
     }
@@ -138,7 +138,7 @@ const ContactSection = () => {
               <div className="space-y-1">
                 <input
                   type="tel"
-                  placeholder="Contact Number *"
+                  placeholder="Contact Number"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   onBlur={() => setPhoneTouched(true)}
@@ -153,7 +153,7 @@ const ContactSection = () => {
               </div>
               <input
                 type="text"
-                placeholder="Subject *"
+                placeholder="Subject"
                 value={formData.subject}
                 onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                 className="w-full bg-background border border-border rounded-lg px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-colors duration-300"
@@ -163,10 +163,11 @@ const ContactSection = () => {
             <motion.div variants={fadeUp} className="grid grid-cols-2 gap-4">
               <input
                 type="text"
-                placeholder="Company (optional)"
+                placeholder="Company"
                 value={formData.company}
                 onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                 className="w-full bg-background border border-border rounded-lg px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-colors duration-300"
+                required
               />
               <div className="relative">
                 <select

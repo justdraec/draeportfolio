@@ -163,10 +163,11 @@ const ContactSection = () => {
             <motion.div variants={fadeUp} className="grid grid-cols-2 gap-4">
               <input
                 type="text"
-                placeholder="Company (optional)"
+                placeholder="Company"
                 value={formData.company}
                 onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                 className="w-full bg-background border border-border rounded-lg px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-colors duration-300"
+                required
               />
               <div className="relative">
                 <select

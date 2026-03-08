@@ -1,17 +1,36 @@
 
 
-## Fix: Update subtitle color in light mode project modal
+## Plan: Add Country Code Selector to Phone Input
 
-In `src/components/ProjectsSection.tsx`, the section headings ("The Challenge", "The Solution", "The Impact") use `text-primary` which maps to the lime green `#D4F53C` — too bright on the light background.
+Add a dropdown prefix selector next to the phone input field, defaulting to PH (+63), with a curated list of common country codes.
 
-### Change
+### Changes
 
-Update the three `<h4>` subtitle elements to use a conditional color: `#b4d10d` in light mode, keep `text-primary` in dark mode.
+**File: `src/components/ContactSection.tsx`**
 
-**File: `src/components/ProjectsSection.tsx`**
+1. Add a `countryCode` state (default `"+63"`) and a country codes array:
+   ```typescript
+   const countryCodes = [
+     { code: "+63", label: "PH +63" },
+     { code: "+1", label: "US +1" },
+     { code: "+44", label: "UK +44" },
+     { code: "+61", label: "AU +61" },
+     { code: "+65", label: "SG +65" },
+     { code: "+81", label: "JP +81" },
+     { code: "+82", label: "KR +82" },
+     { code: "+91", label: "IN +91" },
+     { code: "+971", label: "AE +971" },
+     { code: "+49", label: "DE +49" },
+   ];
+   ```
 
-Replace the three `<h4>` tags that have `text-primary`:
-- Instead of `className="... text-primary"`, use inline `style={{ color: isLight ? "#b4d10d" : "#d4f53c" }}` alongside the existing classes (removing `text-primary`).
+2. Replace the phone `<input>` with a flex row containing:
+   - A styled `<select>` for the country code (narrow, matching input height/style)
+   - The existing phone number `<input>` (without needing to type the country code)
 
-This affects lines ~284, ~289, ~296 (the Challenge, Solution, Impact headings). Also apply to tech pills text color: change from `#d4f53c` to `#b4d10d` in light mode.
+3. On form submit, concatenate `countryCode + phone` before sending to the edge function.
+
+4. Update phone validation to validate only the local number (without the country code prefix).
+
+The styling will match the existing dark input theme (bg-background, border-border, rounded-lg, text-sm).
 

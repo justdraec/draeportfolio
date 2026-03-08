@@ -28,7 +28,7 @@ const ContactSection = () => {
   const [submitting, setSubmitting] = useState(false);
   const { toast } = useToast();
 
-  const phoneError = phoneTouched && formData.phone.trim() && !isValidPhone(formData.phone);
+  const phoneError = phoneTouched && !isValidPhone(formData.phone);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

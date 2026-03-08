@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import SectionLabel from "./SectionLabel";
-import draePhoto from "@/assets/drae-about-3.png";
+import draePhotoStatic from "@/assets/drae-about-3.png";
 import { useSiteContent } from "@/hooks/useSiteContent";
 
 const spring = { type: "spring" as const, stiffness: 70, damping: 20 };

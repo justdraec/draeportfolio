@@ -70,7 +70,7 @@ const ContactSection = () => {
         body: {
           name: formData.name.trim(),
           email: formData.email.trim(),
-          phone: formData.phone.trim(),
+          phone: `${countryCode}${formData.phone.trim()}`,
           subject: formData.subject.trim(),
           company: formData.company.trim() || null,
           services: formData.services.length > 0 ? formData.services : null,

@@ -68,6 +68,36 @@ Deno.serve(async (req) => {
         } else {
           console.log("Email notification sent successfully");
         }
+
+        // Send auto-reply confirmation to the client
+        try {
+          const autoReplyRes = await fetch("https://api.resend.com/emails", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${RESEND_API_KEY}`,
+            },
+            body: JSON.stringify({
+              from: "Drae <onboarding@resend.dev>",
+              to: [email],
+              subject: "Thanks for reaching out!",
+              html: `
+                <h2>Hey ${name}!</h2>
+                <p>Thanks for getting in touch. I've received your message and will get back to you as soon as I can, usually within 24-48 hours.</p>
+                <p>In the meantime, feel free to check out my work at <a href="https://drae.pro">drae.pro</a>.</p>
+                <p>Talk soon,<br/>Drae</p>
+              `,
+            }),
+          });
+          if (!autoReplyRes.ok) {
+            const errBody = await autoReplyRes.text();
+            console.error("Auto-reply error:", errBody);
+          } else {
+            console.log("Auto-reply sent successfully to:", email);
+          }
+        } catch (autoReplyErr) {
+          console.error("Failed to send auto-reply:", autoReplyErr);
+        }
       } catch (emailErr) {
         console.error("Failed to send email:", emailErr);
       }

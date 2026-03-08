@@ -99,7 +99,7 @@ const AdminLogin = () => {
                   setSendingReset(true);
                   setError("");
                   const { error } = await supabase.auth.resetPasswordForEmail(email, {
-                    redirectTo: `${window.location.origin}/reset-password`,
+                    redirectTo: `https://draeportfolio.lovable.app/reset-password`,
                   });
                   setSendingReset(false);
                   if (error) {

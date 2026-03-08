@@ -10,21 +10,39 @@ const ResetPassword = () => {
   const [success, setSuccess] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [isRecovery, setIsRecovery] = useState(false);
+  const [checking, setChecking] = useState(true);
   const navigate = useNavigate();
 
   useEffect(() => {
+    // Check hash params (Supabase default)
     const hashParams = new URLSearchParams(window.location.hash.substring(1));
     if (hashParams.get("type") === "recovery") {
       setIsRecovery(true);
+      setChecking(false);
     }
 
+    // Check query params (fallback)
+    const queryParams = new URLSearchParams(window.location.search);
+    if (queryParams.get("type") === "recovery") {
+      setIsRecovery(true);
+      setChecking(false);
+    }
+
+    // Listen for PASSWORD_RECOVERY event from Supabase auth
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
       if (event === "PASSWORD_RECOVERY") {
         setIsRecovery(true);
+        setChecking(false);
       }
     });
 
-    return () => subscription.unsubscribe();
+    // Give a few seconds for the auth event to fire before showing "invalid link"
+    const timeout = setTimeout(() => setChecking(false), 3000);
+
+    return () => {
+      subscription.unsubscribe();
+      clearTimeout(timeout);
+    };
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -51,6 +69,19 @@ const ResetPassword = () => {
       setTimeout(() => navigate("/admin", { replace: true }), 2000);
     }
   };
+
+  if (checking) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center px-4" style={{ cursor: "auto" }}>
+        <div className="w-full max-w-sm text-center">
+          <div className="bg-card border border-border rounded-2xl p-8 space-y-4">
+            <img src={iconnbg} alt="Logo" className="h-12 w-auto mx-auto" />
+            <p className="text-muted-foreground text-sm">Verifying reset link...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (!isRecovery) {
     return (

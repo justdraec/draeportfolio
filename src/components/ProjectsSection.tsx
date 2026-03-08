@@ -7,6 +7,7 @@ import workflowInboxManager from "@/assets/workflow-inbox-manager.png";
 import workflowVoiceAgent from "@/assets/workflow-voice-agent.png";
 import workflowMarketScraper from "@/assets/workflow-market-scraper.png";
 import workflowOpportunitySurfacer from "@/assets/workflow-opportunity-surfacer.png";
+import { useSiteContent } from "@/hooks/useSiteContent";
 
 interface Project {
   id: string;

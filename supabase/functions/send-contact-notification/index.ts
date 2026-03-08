@@ -211,6 +211,21 @@ Deno.serve(async (req) => {
       console.warn("RESEND_API_KEY not set, skipping email notification");
     }
 
+    // Forward to n8n webhook (server-side, no CORS issues)
+    const N8N_WEBHOOK_URL = "https://justdraec5.app.n8n.cloud/webhook/portfolio-contact";
+    try {
+      const serviceValue = services && services.length > 0 ? services.join(", ") : (subject || "");
+      const n8nRes = await fetch(N8N_WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, phone, message, company: company || "", service: serviceValue }),
+      });
+      if (!n8nRes.ok) console.error("n8n webhook error:", await n8nRes.text());
+      else console.log("n8n webhook sent");
+    } catch (e) {
+      console.error("n8n webhook failed:", e);
+    }
+
     return new Response(
       JSON.stringify({ success: true, message: "Message sent successfully" }),
       { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }

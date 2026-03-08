@@ -66,23 +66,6 @@ const ContactSection = () => {
 
       if (error) throw error;
 
-      // Send to n8n webhook (non-blocking)
-      try {
-        await fetch("https://justdraec5.app.n8n.cloud/webhook/portfolio-contact", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: formData.name.trim(),
-            email: formData.email.trim(),
-            phone: formData.phone.trim(),
-            message: formData.message.trim(),
-            company: formData.company.trim() || "",
-            service: formData.services.length > 0 ? formData.services.join(", ") : formData.subject.trim(),
-          }),
-        });
-      } catch (n8nErr) {
-        console.warn("n8n webhook failed (non-blocking):", n8nErr);
-      }
 
       toast({ title: "Message sent!", description: "Thank you for reaching out. I'll get back to you soon." });
       setFormData({ name: "", email: "", phone: "", subject: "", company: "", services: [], message: "" });

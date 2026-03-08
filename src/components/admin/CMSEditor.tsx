@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useSiteContent, useUpsertContent } from "@/hooks/useSiteContent";
 import { useToast } from "@/hooks/use-toast";
 import { ChevronDown, Save, Loader2 } from "lucide-react";
+import ImageUpload from "./ImageUpload";
 
 /* ── Section wrapper with collapsible ── */
 const CMSSection = ({

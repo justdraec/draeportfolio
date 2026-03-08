@@ -13,7 +13,7 @@ const fadeUp = {
 };
 
 const ContactSection = () => {
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [formData, setFormData] = useState({ name: "", email: "", phone: "", message: "" });
   const [submitting, setSubmitting] = useState(false);
   const { toast } = useToast();
 
@@ -32,6 +32,7 @@ const ContactSection = () => {
         body: {
           name: formData.name.trim(),
           email: formData.email.trim(),
+          phone: formData.phone.trim() || null,
           message: formData.message.trim(),
         },
       });
@@ -39,7 +40,7 @@ const ContactSection = () => {
       if (error) throw error;
 
       toast({ title: "Message sent!", description: "Thank you for reaching out. I'll get back to you soon." });
-      setFormData({ name: "", email: "", message: "" });
+      setFormData({ name: "", email: "", phone: "", message: "" });
     } catch {
       toast({ title: "Error", description: "Failed to send message. Please try again.", variant: "destructive" });
     } finally {
@@ -109,6 +110,15 @@ const ContactSection = () => {
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 className="w-full bg-background border border-border rounded-lg px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-colors duration-300"
                 required
+              />
+            </motion.div>
+            <motion.div variants={fadeUp}>
+              <input
+                type="tel"
+                placeholder="Contact Number (optional)"
+                value={formData.phone}
+                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                className="w-full bg-background border border-border rounded-lg px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-colors duration-300"
               />
             </motion.div>
             <motion.div variants={fadeUp}>

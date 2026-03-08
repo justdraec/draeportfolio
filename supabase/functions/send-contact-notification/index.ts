@@ -12,7 +12,7 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const { name, email, subject, message } = await req.json();
+    const { name, email, phone, subject, message } = await req.json();
 
     if (!name || !email || !message) {
       return new Response(JSON.stringify({ error: "Missing required fields" }), {
@@ -28,7 +28,7 @@ Deno.serve(async (req) => {
     // Insert into contact_messages
     const { error: insertError } = await supabase
       .from("contact_messages")
-      .insert({ name, email, subject: subject || null, message });
+      .insert({ name, email, phone: phone || null, subject: subject || null, message });
 
     if (insertError) {
       console.error("Insert error:", insertError);
@@ -56,6 +56,7 @@ Deno.serve(async (req) => {
               <h2>New Contact Form Submission</h2>
               <p><strong>Name:</strong> ${name}</p>
               <p><strong>Email:</strong> ${email}</p>
+              <p><strong>Phone:</strong> ${phone || "N/A"}</p>
               <p><strong>Subject:</strong> ${subject || "N/A"}</p>
               <p><strong>Message:</strong></p>
               <p>${message}</p>

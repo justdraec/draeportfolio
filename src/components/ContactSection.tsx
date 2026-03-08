@@ -153,7 +153,7 @@ const ContactSection = () => {
               </div>
               <input
                 type="text"
-                placeholder="Subject *"
+                placeholder="Subject"
                 value={formData.subject}
                 onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                 className="w-full bg-background border border-border rounded-lg px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-colors duration-300"

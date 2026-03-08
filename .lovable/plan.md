@@ -1,17 +1,21 @@
 
 
-## Fix: Update subtitle color in light mode project modal
+## Plan: Add "Powered By" Subsection to About Section
 
-In `src/components/ProjectsSection.tsx`, the section headings ("The Challenge", "The Solution", "The Impact") use `text-primary` which maps to the lime green `#D4F53C` — too bright on the light background.
+### What
+Add a "Powered By" label with the Style Driven SVG logo below the photo + social bar in the left column of the About section.
 
-### Change
+### Changes
 
-Update the three `<h4>` subtitle elements to use a conditional color: `#b4d10d` in light mode, keep `text-primary` in dark mode.
+| Action | File |
+|--------|------|
+| Copy | `user-uploads://style-driven-logo-2026-2.svg` → `src/assets/logos/style-driven.svg` (overwrite existing) |
+| Edit | `src/components/AboutSection.tsx` — add a "Powered By" block below the `SocialBar` inside the left column's `motion.div` |
 
-**File: `src/components/ProjectsSection.tsx`**
-
-Replace the three `<h4>` tags that have `text-primary`:
-- Instead of `className="... text-primary"`, use inline `style={{ color: isLight ? "#b4d10d" : "#d4f53c" }}` alongside the existing classes (removing `text-primary`).
-
-This affects lines ~284, ~289, ~296 (the Challenge, Solution, Impact headings). Also apply to tech pills text color: change from `#d4f53c` to `#b4d10d` in light mode.
+### Layout
+Below the social bar, add a small animated block:
+- Muted uppercase label "Powered By" (same style as other section labels — `text-muted-foreground`, small, tracking-wider)
+- The Style Driven SVG logo imported as a component/image, sized to ~200px width
+- Wrapped in the same `fadeUp` animation variant for consistency
+- Subtle top margin (`mt-8`) to separate from the social bar
 

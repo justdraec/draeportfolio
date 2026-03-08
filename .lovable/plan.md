@@ -1,17 +1,20 @@
 
 
-## Fix: Update subtitle color in light mode project modal
+## Plan: Create Admin Account for draecabatit@gmail.com
 
-In `src/components/ProjectsSection.tsx`, the section headings ("The Challenge", "The Solution", "The Impact") use `text-primary` which maps to the lime green `#D4F53C` — too bright on the light background.
+### Approach
+Same method used previously — deploy a temporary edge function using the `service_role` key to create the user (since public signups are disabled), then delete it after.
 
-### Change
+### Steps
 
-Update the three `<h4>` subtitle elements to use a conditional color: `#b4d10d` in light mode, keep `text-primary` in dark mode.
+1. **Deploy temporary edge function** (`create-admin-user`) that uses `SUPABASE_SERVICE_ROLE_KEY` to call `supabase.auth.admin.createUser()` with:
+   - Email: `draecabatit@gmail.com`
+   - Password: `DraeTmp2025!`
+   - `email_confirm: true` (skip verification)
 
-**File: `src/components/ProjectsSection.tsx`**
+2. **Invoke the function** to create the account
 
-Replace the three `<h4>` tags that have `text-primary`:
-- Instead of `className="... text-primary"`, use inline `style={{ color: isLight ? "#b4d10d" : "#d4f53c" }}` alongside the existing classes (removing `text-primary`).
+3. **Delete the edge function** immediately after — it's single-use
 
-This affects lines ~284, ~289, ~296 (the Challenge, Solution, Impact headings). Also apply to tech pills text color: change from `#d4f53c` to `#b4d10d` in light mode.
+4. **Result**: You log in at `/admin/login` with `draecabatit@gmail.com` / `DraeTmp2025!`, then use "Forgot password?" to reset to your real password. No signup page needed.
 

@@ -289,6 +289,7 @@ const AboutEditor = () => {
         { section: "about", key: "short_bio", value: shortBio },
         { section: "about", key: "sections", value: sections },
         { section: "about", key: "social_links", value: socialLinks },
+        { section: "about", key: "photo_url", value: photoUrl },
       ],
       { onSuccess: () => toast({ title: "Saved", description: "About content updated." }) }
     );

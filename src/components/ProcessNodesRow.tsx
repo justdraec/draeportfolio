@@ -216,6 +216,16 @@ const MobileStepNode = ({
 
 /* ── ProcessNodesRow ─────────────────────────────────────── */
 const ProcessNodesRow = () => {
+  const { getContent } = useSiteContent();
+  const cmsSteps = getContent("process", "steps", defaultSteps);
+  
+  const steps: Step[] = cmsSteps.map((s: { title: string; description: string }, i: number) => ({
+    icon: stepIcons[i] || CheckCircle,
+    number: stepNumbers[i] || String(i + 1).padStart(2, "0"),
+    title: s.title,
+    description: s.description,
+  }));
+
   const [activeStep, setActiveStep] = useState<number | null>(null);
 
   const segActive = (i: number): boolean => {

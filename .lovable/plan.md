@@ -1,15 +1,17 @@
 
 
-## Plan: Update Style Driven Light Mode Logo
+## Fix: Update subtitle color in light mode project modal
 
-The current `style-driven-dark.svg` file already has dark (#0A0A0A) fills, which should be visible on light backgrounds. However, looking at the code on line 176, it shows `poweredByLogo || styleDrivenLogoDark` for light mode — this logic is correct.
+In `src/components/ProjectsSection.tsx`, the section headings ("The Challenge", "The Solution", "The Impact") use `text-primary` which maps to the lime green `#D4F53C` — too bright on the light background.
 
-The issue is likely that the user uploaded a new logo file (`Group_2_5.svg`) that should replace the existing `style-driven-dark.svg`. The current dark SVG is small (160x28) and may not match the user's intended design.
+### Change
 
-### Changes
+Update the three `<h4>` subtitle elements to use a conditional color: `#b4d10d` in light mode, keep `text-primary` in dark mode.
 
-**File: `src/assets/logos/style-driven-dark.svg`**
-- Replace the file contents with the user's uploaded SVG (`Group_2_5.svg`).
+**File: `src/components/ProjectsSection.tsx`**
 
-This is a single file replacement — the imports and conditional rendering in `AboutSection.tsx` are already correct (`dark:hidden` for the dark logo in light mode, `hidden dark:block` for the light logo in dark mode).
+Replace the three `<h4>` tags that have `text-primary`:
+- Instead of `className="... text-primary"`, use inline `style={{ color: isLight ? "#b4d10d" : "#d4f53c" }}` alongside the existing classes (removing `text-primary`).
+
+This affects lines ~284, ~289, ~296 (the Challenge, Solution, Impact headings). Also apply to tech pills text color: change from `#d4f53c` to `#b4d10d` in light mode.
 

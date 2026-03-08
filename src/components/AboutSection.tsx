@@ -105,7 +105,7 @@ const AboutText = ({ shortBio, sections }: { shortBio: string; sections: { headi
             <div className="mt-6 space-y-8">
               {sections.map((section) => (
                 <div key={section.heading}>
-                  <h4 className="text-primary font-semibold text-sm uppercase tracking-wider mb-3">
+                  <h4 className="text-foreground dark:text-primary font-semibold text-sm uppercase tracking-wider mb-3">
                     {section.heading}
                   </h4>
                   {section.text.split("\n\n").map((paragraph, i) => (

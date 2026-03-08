@@ -32,6 +32,7 @@ const ContactSection = () => {
         body: {
           name: formData.name.trim(),
           email: formData.email.trim(),
+          phone: formData.phone.trim() || null,
           message: formData.message.trim(),
         },
       });

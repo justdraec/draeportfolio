@@ -154,7 +154,7 @@ const ContactSection = () => {
                 {formData.services.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 mt-2">
                     {formData.services.map((s) => (
-                      <span key={s} className="inline-flex items-center gap-1 bg-primary/10 text-primary text-xs px-2.5 py-1 rounded-md">
+                      <span key={s} className="inline-flex items-center gap-1 bg-foreground/10 text-foreground dark:bg-primary/10 dark:text-primary text-xs px-2.5 py-1 rounded-md">
                         {s}
                         <button type="button" onClick={() => setFormData({ ...formData, services: formData.services.filter((x) => x !== s) })} className="hover:text-destructive transition-colors">×</button>
                       </span>

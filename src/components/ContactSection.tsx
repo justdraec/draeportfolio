@@ -21,7 +21,7 @@ const isValidPhone = (phone: string): boolean => {
 };
 
 const ContactSection = () => {
-  const [formData, setFormData] = useState({ name: "", email: "", phone: "", message: "" });
+  const [formData, setFormData] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
   const [phoneTouched, setPhoneTouched] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const { toast } = useToast();
@@ -49,6 +49,7 @@ const ContactSection = () => {
           name: formData.name.trim(),
           email: formData.email.trim(),
           phone: formData.phone.trim() || null,
+          subject: formData.subject.trim() || null,
           message: formData.message.trim(),
         },
       });
@@ -56,7 +57,7 @@ const ContactSection = () => {
       if (error) throw error;
 
       toast({ title: "Message sent!", description: "Thank you for reaching out. I'll get back to you soon." });
-      setFormData({ name: "", email: "", phone: "", message: "" });
+      setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
     } catch {
       toast({ title: "Error", description: "Failed to send message. Please try again.", variant: "destructive" });
     } finally {
@@ -128,20 +129,29 @@ const ContactSection = () => {
                 required
               />
             </motion.div>
-            <motion.div variants={fadeUp} className="space-y-1">
+            <motion.div variants={fadeUp} className="grid grid-cols-2 gap-4">
+              <div className="space-y-1">
+                <input
+                  type="tel"
+                  placeholder="Contact Number (optional)"
+                  value={formData.phone}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  onBlur={() => setPhoneTouched(true)}
+                  className={`w-full bg-background border rounded-lg px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none transition-colors duration-300 ${
+                    phoneError ? "border-destructive focus:border-destructive" : "border-border focus:border-primary"
+                  }`}
+                />
+                {phoneError && (
+                  <p className="text-destructive text-xs pl-1">Please enter a valid phone number (7-15 digits)</p>
+                )}
+              </div>
               <input
-                type="tel"
-                placeholder="Contact Number (optional)"
-                value={formData.phone}
-                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                onBlur={() => setPhoneTouched(true)}
-                className={`w-full bg-background border rounded-lg px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none transition-colors duration-300 ${
-                  phoneError ? "border-destructive focus:border-destructive" : "border-border focus:border-primary"
-                }`}
+                type="text"
+                placeholder="Subject (optional)"
+                value={formData.subject}
+                onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                className="w-full bg-background border border-border rounded-lg px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-colors duration-300"
               />
-              {phoneError && (
-                <p className="text-destructive text-xs pl-1">Please enter a valid phone number (7-15 digits)</p>
-              )}
             </motion.div>
             <motion.div variants={fadeUp}>
               <textarea

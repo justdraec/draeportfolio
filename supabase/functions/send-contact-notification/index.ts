@@ -49,7 +49,7 @@ Deno.serve(async (req) => {
             Authorization: `Bearer ${RESEND_API_KEY}`,
           },
           body: JSON.stringify({
-            from: "Contact Form <onboarding@resend.dev>",
+            from: "Contact Form <hello@drae.pro>",
             to: ["draecabatit@gmail.com"],
             subject: `New Contact: ${subject || "No subject"} — from ${name}`,
             html: `
@@ -79,7 +79,7 @@ Deno.serve(async (req) => {
               Authorization: `Bearer ${RESEND_API_KEY}`,
             },
             body: JSON.stringify({
-              from: "Drae <onboarding@resend.dev>",
+              from: "Drae <hello@drae.pro>",
               to: [email],
               subject: "Thanks for reaching out!",
               html: `

@@ -138,13 +138,14 @@ const ContactSection = () => {
               <div className="space-y-1">
                 <input
                   type="tel"
-                  placeholder="Contact Number (optional)"
+                  placeholder="Contact Number *"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   onBlur={() => setPhoneTouched(true)}
                   className={`w-full bg-background border rounded-lg px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none transition-colors duration-300 ${
                     phoneError ? "border-destructive focus:border-destructive" : "border-border focus:border-primary"
                   }`}
+                  required
                 />
                 {phoneError && (
                   <p className="text-destructive text-xs pl-1">Please enter a valid phone number (7-15 digits)</p>
@@ -152,11 +153,57 @@ const ContactSection = () => {
               </div>
               <input
                 type="text"
-                placeholder="Subject (optional)"
+                placeholder="Subject *"
                 value={formData.subject}
                 onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                 className="w-full bg-background border border-border rounded-lg px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-colors duration-300"
+                required
               />
+            </motion.div>
+            <motion.div variants={fadeUp} className="grid grid-cols-2 gap-4">
+              <input
+                type="text"
+                placeholder="Company (optional)"
+                value={formData.company}
+                onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                className="w-full bg-background border border-border rounded-lg px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-colors duration-300"
+              />
+              <div className="relative">
+                <select
+                  value=""
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    if (val && !formData.services.includes(val)) {
+                      setFormData({ ...formData, services: [...formData.services, val] });
+                    }
+                  }}
+                  className="w-full bg-background border border-border rounded-lg px-5 py-4 text-sm text-foreground focus:border-primary focus:outline-none transition-colors duration-300 appearance-none cursor-pointer"
+                >
+                  <option value="" disabled className="text-muted-foreground">Services (optional)</option>
+                  {serviceOptions.map((s) => (
+                    <option key={s} value={s} disabled={formData.services.includes(s)}>{s}</option>
+                  ))}
+                </select>
+                {formData.services.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 mt-2">
+                    {formData.services.map((s) => (
+                      <span
+                        key={s}
+                        className="inline-flex items-center gap-1 bg-primary/10 text-primary text-xs px-2.5 py-1 rounded-md"
+                      >
+                        {s}
+                        <button
+                          type="button"
+                          onClick={() => setFormData({ ...formData, services: formData.services.filter((x) => x !== s) })}
+                          className="hover:text-destructive transition-colors"
+                        >
+                          ×
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
             </motion.div>
             <motion.div variants={fadeUp}>
               <textarea

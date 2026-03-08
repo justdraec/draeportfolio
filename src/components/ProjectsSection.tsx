@@ -336,6 +336,20 @@ const ProjectModal = ({ project, onClose }: { project: Project; onClose: () => v
 /* ───── Section ───── */
 const ProjectsSection = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const { getContent } = useSiteContent();
+
+  // Merge CMS data with static defaults (images + icons stay static)
+  const cmsProjects = getContent("projects", "list", null as any);
+  const projects: Project[] = defaultProjects.map((dp, i) => {
+    const cms = cmsProjects && Array.isArray(cmsProjects) ? cmsProjects[i] : null;
+    if (!cms) return dp;
+    return {
+      ...dp,
+      ...cms,
+      workflowImage: workflowImages[dp.id] || dp.workflowImage,
+      iconType: iconTypes[dp.id] || dp.iconType,
+    };
+  });
 
   return (
     <section id="projects" className="py-24 relative overflow-hidden">

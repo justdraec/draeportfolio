@@ -194,11 +194,13 @@ const MobileStepNode = ({
   index,
   isActive,
   onHover,
+  totalSteps,
 }: {
   step: Step;
   index: number;
   isActive: boolean;
   onHover: () => void;
+  totalSteps: number;
 }) => (
   <motion.div
     className="flex flex-col items-center gap-4 w-full"
@@ -209,7 +211,7 @@ const MobileStepNode = ({
     viewport={{ once: true, amount: 0.2 }}
     transition={{ duration: 0.45, ease: "easeOut", delay: index * 0.12 }}
   >
-    <IconNode step={step} isActive={isActive} isFirst={index === 0} isLast={index === steps.length - 1} />
+    <IconNode step={step} isActive={isActive} isFirst={index === 0} isLast={index === totalSteps - 1} />
     <TextCard step={step} isActive={isActive} />
   </motion.div>
 );

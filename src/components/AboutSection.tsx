@@ -130,17 +130,20 @@ const AboutSection = () => {
   const socialLinks = getContent("about", "social_links", { instagram: "#", linkedin: "https://www.linkedin.com/in/audrey-james-cabatit-252453240/", github: "#", upwork: "#" });
   const photoUrl = getContent("about", "photo_url", "");
   const draePhoto = photoUrl || draePhotoStatic;
+  const poweredByLabel = getContent("about", "powered_by_label", "Powered By");
+  const poweredByLogoUrl = getContent("about", "powered_by_logo_url", "");
+  const poweredByLogo = poweredByLogoUrl || styleDrivenLogo;
 
   return (
     <section id="about" className="py-24 relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10">
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={stagger}>
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={stagger} className="mb-12">
           <motion.div variants={fadeUp}>
             <SectionLabel label="About" />
           </motion.div>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-16 mt-8 items-center">
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -168,8 +171,8 @@ const AboutSection = () => {
               </div>
             </motion.div>
             <motion.div variants={fadeUp} className="mt-8 flex flex-col items-center lg:items-start">
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">Powered By</span>
-              <img src={styleDrivenLogo} alt="Style Driven" className="w-[200px] h-auto" />
+              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">{poweredByLabel}</span>
+              <img src={poweredByLogo} alt="Style Driven" className="w-[200px] h-auto" />
             </motion.div>
           </motion.div>
 

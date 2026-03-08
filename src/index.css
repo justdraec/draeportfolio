@@ -452,3 +452,32 @@
 [data-theme="light"] .contact-section textarea:focus {
   border-color: #121212 !important;
 }
+
+/* ── Branded Scrollbar ── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--primary)) transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary));
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--neon-hover, var(--primary)));
+}
+[data-theme="light"] * {
+  scrollbar-color: #121212 transparent;
+}
+[data-theme="light"] *::-webkit-scrollbar-thumb {
+  background: #121212;
+}
+[data-theme="light"] *::-webkit-scrollbar-thumb:hover {
+  background: #2a2a2a;
+}

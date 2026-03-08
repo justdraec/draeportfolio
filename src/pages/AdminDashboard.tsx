@@ -187,7 +187,7 @@ const AdminDashboard = () => {
               ].map((stat) => (
                 <div key={stat.label} className="bg-card border border-border rounded-xl p-5">
                   <p className="text-muted-foreground text-xs uppercase tracking-wider mb-1">{stat.label}</p>
-                  <p className="text-3xl font-bold text-foreground" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{stat.value}</p>
+                  <p className="font-display text-3xl text-foreground">{stat.value}</p>
                 </div>
               ))}
             </div>

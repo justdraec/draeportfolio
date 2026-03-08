@@ -84,9 +84,15 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1;
     cursor: none;
+  }
+  h1, h2, h3 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+  .font-display, [class*="font-display"] {
+    font-family: 'Bebas Neue', system-ui, sans-serif;
   }
   html {
     scroll-behavior: smooth;

@@ -43,10 +43,6 @@ const ContactSection = () => {
       return;
     }
 
-    if (formData.phone.trim() && !isValidPhone(formData.phone)) {
-      toast({ title: "Invalid phone number", description: "Please enter a valid phone number (7-15 digits).", variant: "destructive" });
-      return;
-    }
 
     setSubmitting(true);
 

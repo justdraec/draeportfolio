@@ -346,7 +346,7 @@ const ProjectsSection = () => {
     return {
       ...dp,
       ...cms,
-      workflowImage: workflowImages[dp.id] || dp.workflowImage,
+      workflowImage: (cms?.workflowImage && cms.workflowImage.startsWith("http")) ? cms.workflowImage : (workflowImages[dp.id] || dp.workflowImage),
       iconType: iconTypes[dp.id] || dp.iconType,
     };
   });

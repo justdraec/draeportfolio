@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useEffect } from "react";
-import draePhoto from "@/assets/drae-about.png";
+import draePhotoStatic from "@/assets/drae-about.png";
 import { useSiteContent } from "@/hooks/useSiteContent";
 
 const StarSVG = () => (
@@ -22,6 +22,8 @@ const HeroSection = () => {
   const bio = getContent("hero", "bio", "I'm Drae Cabatit - an AI automation specialist building intelligent workflows and agentic systems that transform manual processes into scalable operations.");
   const cta1 = getContent("hero", "cta1", "See My Work");
   const cta2 = getContent("hero", "cta2", "Get In Touch");
+  const photoUrl = getContent("hero", "photo_url", "");
+  const draePhoto = photoUrl || draePhotoStatic;
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,

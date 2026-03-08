@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useSiteContent, useUpsertContent } from "@/hooks/useSiteContent";
 import { useToast } from "@/hooks/use-toast";
 import { ChevronDown, Save, Loader2 } from "lucide-react";
+import ImageUpload from "./ImageUpload";
 
 /* ── Section wrapper with collapsible ── */
 const CMSSection = ({
@@ -81,6 +82,7 @@ const HeroEditor = () => {
   const [bio, setBio] = useState("");
   const [cta1, setCta1] = useState("");
   const [cta2, setCta2] = useState("");
+  const [photoUrl, setPhotoUrl] = useState("");
 
   useEffect(() => {
     setTagline(getContent("hero", "tagline", "Building Automation Workflows Since — Y:2025"));
@@ -89,6 +91,7 @@ const HeroEditor = () => {
     setBio(getContent("hero", "bio", "I'm Drae Cabatit - an AI automation specialist building intelligent workflows and agentic systems that transform manual processes into scalable operations."));
     setCta1(getContent("hero", "cta1", "See My Work"));
     setCta2(getContent("hero", "cta2", "Get In Touch"));
+    setPhotoUrl(getContent("hero", "photo_url", ""));
   }, [getContent]);
 
   const save = () => {
@@ -100,6 +103,7 @@ const HeroEditor = () => {
         { section: "hero", key: "bio", value: bio },
         { section: "hero", key: "cta1", value: cta1 },
         { section: "hero", key: "cta2", value: cta2 },
+        { section: "hero", key: "photo_url", value: photoUrl },
       ],
       { onSuccess: () => toast({ title: "Saved", description: "Hero content updated." }) }
     );
@@ -107,6 +111,7 @@ const HeroEditor = () => {
 
   return (
     <CMSSection title="Hero" defaultOpen>
+      <ImageUpload label="Profile Photo" value={photoUrl} onChange={setPhotoUrl} storagePath="hero/photo" />
       <Field label="Tagline" value={tagline} onChange={setTagline} />
       <Field label="Title Line 1" value={titleLine1} onChange={setTitleLine1} />
       <Field label="Title Line 2" value={titleLine2} onChange={setTitleLine2} />
@@ -184,10 +189,10 @@ const ProjectsEditor = () => {
   const { toast } = useToast();
 
   const defaultProjects = [
-    { id: "opportunity-surfacer", tag: "Lead Gen · Recruitment", title: "Opportunity Surfacer RAG Agent", impact: "Hours of daily research → fully automated pipeline", client: "", challenge: "", solution: [] as string[], result: "", techPills: ["n8n", "Apify", "Pinecone", "OpenAI", "Sheets"] },
-    { id: "smart-inbox", tag: "Operations · Communication", title: "Smart Inbox Manager", impact: "3+ hrs/day → under 30 min · 25 hrs/week saved", client: "", challenge: "", solution: [] as string[], result: "", techPills: ["n8n", "Outlook", "OpenAI", "RAG"] },
-    { id: "voice-agent", tag: "Lead Gen · Sales", title: "AI Lead Qualifier + Voice Caller", impact: "Eliminated the follow-up gap · 100% qualified pipeline", client: "", challenge: "", solution: [] as string[], result: "", techPills: ["Make", "Gemini", "VAPI", "Sheets", "Airtable"] },
-    { id: "website-scraper", tag: "Lead Gen · Data", title: "Business Website Scraper & Lead Engine", impact: "Manual prospecting → automated lead lists with enriched data", client: "", challenge: "", solution: [] as string[], result: "", techPills: ["n8n", "Apify", "OpenAI", "Sheets"] },
+    { id: "opportunity-surfacer", tag: "Lead Gen · Recruitment", title: "Opportunity Surfacer RAG Agent", impact: "Hours of daily research → fully automated pipeline", client: "", challenge: "", solution: [] as string[], result: "", techPills: ["n8n", "Apify", "Pinecone", "OpenAI", "Sheets"], workflowImage: "" },
+    { id: "smart-inbox", tag: "Operations · Communication", title: "Smart Inbox Manager", impact: "3+ hrs/day → under 30 min · 25 hrs/week saved", client: "", challenge: "", solution: [] as string[], result: "", techPills: ["n8n", "Outlook", "OpenAI", "RAG"], workflowImage: "" },
+    { id: "voice-agent", tag: "Lead Gen · Sales", title: "AI Lead Qualifier + Voice Caller", impact: "Eliminated the follow-up gap · 100% qualified pipeline", client: "", challenge: "", solution: [] as string[], result: "", techPills: ["Make", "Gemini", "VAPI", "Sheets", "Airtable"], workflowImage: "" },
+    { id: "website-scraper", tag: "Lead Gen · Data", title: "Business Website Scraper & Lead Engine", impact: "Manual prospecting → automated lead lists with enriched data", client: "", challenge: "", solution: [] as string[], result: "", techPills: ["n8n", "Apify", "OpenAI", "Sheets"], workflowImage: "" },
   ];
 
   const [projects, setProjects] = useState(defaultProjects);
@@ -222,6 +227,7 @@ const ProjectsEditor = () => {
           </button>
           {expanded === i && (
             <div className="p-4 space-y-3">
+              <ImageUpload label="Workflow Image" value={p.workflowImage || ""} onChange={(v) => update(i, "workflowImage", v)} storagePath={`projects/${p.id}`} />
               <Field label="Title" value={p.title} onChange={(v) => update(i, "title", v)} />
               <Field label="Tag" value={p.tag} onChange={(v) => update(i, "tag", v)} />
               <Field label="Impact" value={p.impact} onChange={(v) => update(i, "impact", v)} />
@@ -256,6 +262,7 @@ const AboutEditor = () => {
   const [shortBio, setShortBio] = useState("");
   const [sections, setSections] = useState<{ heading: string; text: string }[]>([]);
   const [socialLinks, setSocialLinks] = useState({ instagram: "", linkedin: "", github: "", upwork: "" });
+  const [photoUrl, setPhotoUrl] = useState("");
 
   useEffect(() => {
     setShortBio(getContent("about", "short_bio", "I came from HR and social media, two worlds built entirely on repetitive, manual tasks. When I discovered I could automate those same tasks with AI, I stopped just doing the work and started building the systems that do it. Now I wire up n8n workflows, connect AI APIs, and ship automation that actually runs in production for real businesses."));
@@ -270,6 +277,7 @@ const AboutEditor = () => {
     setSocialLinks(
       getContent("about", "social_links", { instagram: "#", linkedin: "https://www.linkedin.com/in/audrey-james-cabatit-252453240/", github: "#", upwork: "#" })
     );
+    setPhotoUrl(getContent("about", "photo_url", ""));
   }, [getContent]);
 
   const updateSection = (i: number, field: "heading" | "text", val: string) => {
@@ -282,6 +290,7 @@ const AboutEditor = () => {
         { section: "about", key: "short_bio", value: shortBio },
         { section: "about", key: "sections", value: sections },
         { section: "about", key: "social_links", value: socialLinks },
+        { section: "about", key: "photo_url", value: photoUrl },
       ],
       { onSuccess: () => toast({ title: "Saved", description: "About content updated." }) }
     );
@@ -289,6 +298,7 @@ const AboutEditor = () => {
 
   return (
     <CMSSection title="About">
+      <ImageUpload label="About Photo" value={photoUrl} onChange={setPhotoUrl} storagePath="about/photo" />
       <Field label="Short Bio" value={shortBio} onChange={setShortBio} multiline />
       {sections.map((s, i) => (
         <div key={i} className="border border-border/50 rounded-lg p-4 space-y-3">

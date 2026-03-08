@@ -21,8 +21,22 @@ const isValidPhone = (phone: string): boolean => {
 
 const serviceOptions = ["AI Automation", "Lead Automation", "Email Automation"];
 
+const countryCodes = [
+  { code: "+63", label: "PH +63" },
+  { code: "+1", label: "US +1" },
+  { code: "+44", label: "UK +44" },
+  { code: "+61", label: "AU +61" },
+  { code: "+65", label: "SG +65" },
+  { code: "+81", label: "JP +81" },
+  { code: "+82", label: "KR +82" },
+  { code: "+91", label: "IN +91" },
+  { code: "+971", label: "AE +971" },
+  { code: "+49", label: "DE +49" },
+];
+
 const ContactSection = () => {
   const [formData, setFormData] = useState({ name: "", email: "", phone: "", subject: "", company: "", services: [] as string[], message: "" });
+  const [countryCode, setCountryCode] = useState("+63");
   const [phoneTouched, setPhoneTouched] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const { toast } = useToast();

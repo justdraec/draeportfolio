@@ -84,7 +84,7 @@ const AboutText = ({ shortBio, sections }: { shortBio: string; sections: { headi
       <motion.div variants={fadeUp} className="mt-6">
         <button
           onClick={() => setExpanded(!expanded)}
-          className="flex items-center gap-2 text-primary hover:opacity-80 transition-opacity text-sm font-semibold uppercase tracking-wider"
+          className="flex items-center gap-2 text-foreground dark:text-primary hover:opacity-80 transition-opacity text-sm font-semibold uppercase tracking-wider"
         >
           {expanded ? "Read Less" : "Read More"}
           <motion.span animate={{ rotate: expanded ? 180 : 0 }} transition={{ duration: 0.3 }}>

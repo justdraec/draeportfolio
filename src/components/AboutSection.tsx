@@ -171,8 +171,8 @@ const AboutSection = () => {
               </div>
             </motion.div>
             <motion.div variants={fadeUp} className="mt-8 flex flex-col items-center lg:items-start">
-              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">Powered By</span>
-              <img src={styleDrivenLogo} alt="Style Driven" className="w-[200px] h-auto" />
+              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">{poweredByLabel}</span>
+              <img src={poweredByLogo} alt="Style Driven" className="w-[200px] h-auto" />
             </motion.div>
           </motion.div>
 

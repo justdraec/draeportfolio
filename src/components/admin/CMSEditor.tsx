@@ -319,6 +319,12 @@ const AboutEditor = () => {
         <Field label="GitHub URL" value={socialLinks.github} onChange={(v) => setSocialLinks({ ...socialLinks, github: v })} />
         <Field label="Upwork URL" value={socialLinks.upwork} onChange={(v) => setSocialLinks({ ...socialLinks, upwork: v })} />
       </div>
+      <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Powered By</p>
+      <div className="grid grid-cols-2 gap-4">
+        <Field label="Label" value={poweredByLabel} onChange={setPoweredByLabel} />
+        <Field label="Logo URL (leave blank for default)" value={poweredByLogoUrl} onChange={setPoweredByLogoUrl} />
+      </div>
+      <ImageUpload label="Powered By Logo" value={poweredByLogoUrl} onChange={setPoweredByLogoUrl} storagePath="about/powered-by-logo" />
       <SaveButton onClick={save} saving={upsert.isPending} />
     </CMSSection>
   );

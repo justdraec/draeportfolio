@@ -1,17 +1,27 @@
 
 
-## Fix: Update subtitle color in light mode project modal
+## Auto-Reply Email to Clients
 
-In `src/components/ProjectsSection.tsx`, the section headings ("The Challenge", "The Solution", "The Impact") use `text-primary` which maps to the lime green `#D4F53C` — too bright on the light background.
+Currently, the `send-contact-notification` edge function sends an email to **you** when someone submits the contact form. The user wants to also send a confirmation email to the **client** who submitted the message, so they know their inquiry was received.
 
-### Change
+### Implementation
 
-Update the three `<h4>` subtitle elements to use a conditional color: `#b4d10d` in light mode, keep `text-primary` in dark mode.
+**File:** `supabase/functions/send-contact-notification/index.ts`
 
-**File: `src/components/ProjectsSection.tsx`**
+Add a second email send (after the existing one) that goes to the client's email address:
 
-Replace the three `<h4>` tags that have `text-primary`:
-- Instead of `className="... text-primary"`, use inline `style={{ color: isLight ? "#b4d10d" : "#d4f53c" }}` alongside the existing classes (removing `text-primary`).
+1. After successfully sending the notification to you, send a confirmation email to the client using their submitted `email`
+2. Use a professional, friendly confirmation message thanking them for reaching out
+3. Include their name in the greeting for personalization
+4. Keep the same Resend API integration already in place
 
-This affects lines ~284, ~289, ~296 (the Challenge, Solution, Impact headings). Also apply to tech pills text color: change from `#d4f53c` to `#b4d10d` in light mode.
+### Email Content Structure
+- **To:** Client's submitted email
+- **Subject:** "Thanks for reaching out!"
+- **Body:** Friendly acknowledgment that their message was received, you'll get back to them soon
+
+### Technical Details
+- Both emails use the same `RESEND_API_KEY` (already configured)
+- The confirmation email is sent independently, so if it fails, it won't affect the main notification flow
+- Error handling logs any issues without breaking the response
 

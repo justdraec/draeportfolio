@@ -20,8 +20,10 @@ const isValidPhone = (phone: string): boolean => {
   return /^[+\d\s\-()]+$/.test(phone);
 };
 
+const serviceOptions = ["AI Automation", "Lead Automation", "Email Automation"];
+
 const ContactSection = () => {
-  const [formData, setFormData] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
+  const [formData, setFormData] = useState({ name: "", email: "", phone: "", subject: "", company: "", services: [] as string[], message: "" });
   const [phoneTouched, setPhoneTouched] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const { toast } = useToast();

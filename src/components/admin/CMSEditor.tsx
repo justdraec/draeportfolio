@@ -263,6 +263,8 @@ const AboutEditor = () => {
   const [sections, setSections] = useState<{ heading: string; text: string }[]>([]);
   const [socialLinks, setSocialLinks] = useState({ instagram: "", linkedin: "", github: "", upwork: "" });
   const [photoUrl, setPhotoUrl] = useState("");
+  const [poweredByLabel, setPoweredByLabel] = useState("");
+  const [poweredByLogoUrl, setPoweredByLogoUrl] = useState("");
 
   useEffect(() => {
     setShortBio(getContent("about", "short_bio", "I came from HR and social media, two worlds built entirely on repetitive, manual tasks. When I discovered I could automate those same tasks with AI, I stopped just doing the work and started building the systems that do it. Now I wire up n8n workflows, connect AI APIs, and ship automation that actually runs in production for real businesses."));
@@ -278,6 +280,8 @@ const AboutEditor = () => {
       getContent("about", "social_links", { instagram: "#", linkedin: "https://www.linkedin.com/in/audrey-james-cabatit-252453240/", github: "#", upwork: "#" })
     );
     setPhotoUrl(getContent("about", "photo_url", ""));
+    setPoweredByLabel(getContent("about", "powered_by_label", "Powered By"));
+    setPoweredByLogoUrl(getContent("about", "powered_by_logo_url", ""));
   }, [getContent]);
 
   const updateSection = (i: number, field: "heading" | "text", val: string) => {
@@ -291,6 +295,8 @@ const AboutEditor = () => {
         { section: "about", key: "sections", value: sections },
         { section: "about", key: "social_links", value: socialLinks },
         { section: "about", key: "photo_url", value: photoUrl },
+        { section: "about", key: "powered_by_label", value: poweredByLabel },
+        { section: "about", key: "powered_by_logo_url", value: poweredByLogoUrl },
       ],
       { onSuccess: () => toast({ title: "Saved", description: "About content updated." }) }
     );

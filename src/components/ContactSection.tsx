@@ -138,7 +138,7 @@ const ContactSection = () => {
               <div className="space-y-1">
                 <input
                   type="tel"
-                  placeholder="Contact Number *"
+                  placeholder="Contact Number"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   onBlur={() => setPhoneTouched(true)}

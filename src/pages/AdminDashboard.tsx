@@ -87,6 +87,18 @@ const AdminDashboard = () => {
     navigate("/admin/login", { replace: true });
   };
 
+  const handleResetPassword = async () => {
+    if (!user?.email) return;
+    const { error } = await supabase.auth.resetPasswordForEmail(user.email, {
+      redirectTo: `https://draeportfolio.lovable.app/reset-password`,
+    });
+    if (error) {
+      toast({ title: "Error", description: error.message, variant: "destructive" });
+    } else {
+      toast({ title: "Reset email sent", description: "Check your inbox for the password reset link." });
+    }
+  };
+
   const filtered = messages.filter((m) => {
     const matchesSearch =
       !search ||

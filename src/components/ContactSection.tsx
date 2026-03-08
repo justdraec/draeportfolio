@@ -22,8 +22,11 @@ const isValidPhone = (phone: string): boolean => {
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({ name: "", email: "", phone: "", message: "" });
+  const [phoneTouched, setPhoneTouched] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const { toast } = useToast();
+
+  const phoneError = phoneTouched && formData.phone.trim() && !isValidPhone(formData.phone);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

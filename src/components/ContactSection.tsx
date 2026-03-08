@@ -128,14 +128,20 @@ const ContactSection = () => {
                 required
               />
             </motion.div>
-            <motion.div variants={fadeUp}>
+            <motion.div variants={fadeUp} className="space-y-1">
               <input
                 type="tel"
                 placeholder="Contact Number (optional)"
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                className="w-full bg-background border border-border rounded-lg px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-colors duration-300"
+                onBlur={() => setPhoneTouched(true)}
+                className={`w-full bg-background border rounded-lg px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none transition-colors duration-300 ${
+                  phoneError ? "border-destructive focus:border-destructive" : "border-border focus:border-primary"
+                }`}
               />
+              {phoneError && (
+                <p className="text-destructive text-xs pl-1">Please enter a valid phone number (7-15 digits)</p>
+              )}
             </motion.div>
             <motion.div variants={fadeUp}>
               <textarea

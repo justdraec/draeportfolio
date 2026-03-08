@@ -14,7 +14,7 @@ const fadeUp = {
 
 // Validates phone: allows digits, spaces, dashes, parentheses, plus sign. Min 7 digits.
 const isValidPhone = (phone: string): boolean => {
-  if (!phone.trim()) return true; // Optional field
+  if (!phone.trim()) return false;
   const digitsOnly = phone.replace(/\D/g, "");
   if (digitsOnly.length < 7 || digitsOnly.length > 15) return false;
   return /^[+\d\s\-()]+$/.test(phone);

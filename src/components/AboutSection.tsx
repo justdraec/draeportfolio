@@ -4,6 +4,7 @@ import { ChevronDown } from "lucide-react";
 import SectionLabel from "./SectionLabel";
 import draePhotoStatic from "@/assets/drae-about-3.png";
 import styleDrivenLogo from "@/assets/logos/style-driven.svg";
+import styleDrivenLogoDark from "@/assets/logos/style-driven-dark.svg";
 import { useSiteContent } from "@/hooks/useSiteContent";
 
 const spring = { type: "spring" as const, stiffness: 70, damping: 20 };

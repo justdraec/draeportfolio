@@ -297,6 +297,7 @@ const AboutEditor = () => {
 
   return (
     <CMSSection title="About">
+      <ImageUpload label="About Photo" value={photoUrl} onChange={setPhotoUrl} storagePath="about/photo" />
       <Field label="Short Bio" value={shortBio} onChange={setShortBio} multiline />
       {sections.map((s, i) => (
         <div key={i} className="border border-border/50 rounded-lg p-4 space-y-3">

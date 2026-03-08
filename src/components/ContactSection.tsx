@@ -33,7 +33,7 @@ const ContactSection = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim() || !formData.phone.trim() || !formData.subject.trim()) {
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim() || !formData.phone.trim() || !formData.subject.trim() || !formData.company.trim()) {
       toast({ title: "Error", description: "Please fill in all required fields.", variant: "destructive" });
       return;
     }

@@ -36,7 +36,7 @@ const countryCodes = [
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({ name: "", email: "", phone: "", subject: "", company: "", services: [] as string[], message: "" });
-  const [countryCode, setCountryCode] = useState("+63");
+  const [countryCode, setCountryCode] = useState("+1");
   const [phoneTouched, setPhoneTouched] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const { toast } = useToast();

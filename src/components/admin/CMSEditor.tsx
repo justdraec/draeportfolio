@@ -227,6 +227,7 @@ const ProjectsEditor = () => {
           </button>
           {expanded === i && (
             <div className="p-4 space-y-3">
+              <ImageUpload label="Workflow Image" value={p.workflowImage || ""} onChange={(v) => update(i, "workflowImage", v)} storagePath={`projects/${p.id}`} />
               <Field label="Title" value={p.title} onChange={(v) => update(i, "title", v)} />
               <Field label="Tag" value={p.tag} onChange={(v) => update(i, "tag", v)} />
               <Field label="Impact" value={p.impact} onChange={(v) => update(i, "impact", v)} />

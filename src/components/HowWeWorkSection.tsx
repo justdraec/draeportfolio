@@ -1,13 +1,19 @@
 import { motion } from "framer-motion";
 import ProcessNodesRow from "./ProcessNodesRow";
+import { useSiteContent } from "@/hooks/useSiteContent";
 
 const HowWeWorkSection = () => {
+  const { getContent } = useSiteContent();
+
+  const heading = getContent("process", "heading", "Done-for-You Automation in 3 Steps");
+  const subtitle = getContent("process", "subtitle", "A straightforward process designed for busy SMB owners who want results, not complexity.");
+  const deliverables = getContent("process", "deliverables", "Workflow diagram · Scenario/flow documentation · Loom walkthrough · Clear next steps");
+
   return (
     <section id="process" className="py-24 relative overflow-hidden">
       <div className="absolute inset-0 bg-background" />
 
       <div className="container mx-auto px-6 relative z-10">
-        {/* Section heading */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -16,16 +22,15 @@ const HowWeWorkSection = () => {
           className="text-center mb-16"
         >
           <h2 className="text-3xl md:text-5xl font-bold mb-4 text-foreground">
-            Done-for-You Automation in 3 Steps
+            {heading}
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            A straightforward process designed for busy SMB owners who want results, not complexity.
+            {subtitle}
           </p>
         </motion.div>
 
         <ProcessNodesRow />
 
-        {/* Deliverables footer */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -35,7 +40,7 @@ const HowWeWorkSection = () => {
         >
           <p className="text-sm text-muted-foreground">
             <span className="font-medium text-foreground/70">Deliverables included:</span>{" "}
-            Workflow diagram · Scenario/flow documentation · Loom walkthrough · Clear next steps
+            {deliverables}
           </p>
         </motion.div>
       </div>

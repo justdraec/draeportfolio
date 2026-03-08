@@ -189,10 +189,10 @@ const ProjectsEditor = () => {
   const { toast } = useToast();
 
   const defaultProjects = [
-    { id: "opportunity-surfacer", tag: "Lead Gen · Recruitment", title: "Opportunity Surfacer RAG Agent", impact: "Hours of daily research → fully automated pipeline", client: "", challenge: "", solution: [] as string[], result: "", techPills: ["n8n", "Apify", "Pinecone", "OpenAI", "Sheets"] },
-    { id: "smart-inbox", tag: "Operations · Communication", title: "Smart Inbox Manager", impact: "3+ hrs/day → under 30 min · 25 hrs/week saved", client: "", challenge: "", solution: [] as string[], result: "", techPills: ["n8n", "Outlook", "OpenAI", "RAG"] },
-    { id: "voice-agent", tag: "Lead Gen · Sales", title: "AI Lead Qualifier + Voice Caller", impact: "Eliminated the follow-up gap · 100% qualified pipeline", client: "", challenge: "", solution: [] as string[], result: "", techPills: ["Make", "Gemini", "VAPI", "Sheets", "Airtable"] },
-    { id: "website-scraper", tag: "Lead Gen · Data", title: "Business Website Scraper & Lead Engine", impact: "Manual prospecting → automated lead lists with enriched data", client: "", challenge: "", solution: [] as string[], result: "", techPills: ["n8n", "Apify", "OpenAI", "Sheets"] },
+    { id: "opportunity-surfacer", tag: "Lead Gen · Recruitment", title: "Opportunity Surfacer RAG Agent", impact: "Hours of daily research → fully automated pipeline", client: "", challenge: "", solution: [] as string[], result: "", techPills: ["n8n", "Apify", "Pinecone", "OpenAI", "Sheets"], workflowImage: "" },
+    { id: "smart-inbox", tag: "Operations · Communication", title: "Smart Inbox Manager", impact: "3+ hrs/day → under 30 min · 25 hrs/week saved", client: "", challenge: "", solution: [] as string[], result: "", techPills: ["n8n", "Outlook", "OpenAI", "RAG"], workflowImage: "" },
+    { id: "voice-agent", tag: "Lead Gen · Sales", title: "AI Lead Qualifier + Voice Caller", impact: "Eliminated the follow-up gap · 100% qualified pipeline", client: "", challenge: "", solution: [] as string[], result: "", techPills: ["Make", "Gemini", "VAPI", "Sheets", "Airtable"], workflowImage: "" },
+    { id: "website-scraper", tag: "Lead Gen · Data", title: "Business Website Scraper & Lead Engine", impact: "Manual prospecting → automated lead lists with enriched data", client: "", challenge: "", solution: [] as string[], result: "", techPills: ["n8n", "Apify", "OpenAI", "Sheets"], workflowImage: "" },
   ];
 
   const [projects, setProjects] = useState(defaultProjects);

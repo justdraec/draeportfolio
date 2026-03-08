@@ -21,8 +21,22 @@ const isValidPhone = (phone: string): boolean => {
 
 const serviceOptions = ["AI Automation", "Lead Automation", "Email Automation"];
 
+const countryCodes = [
+  { code: "+63", label: "PH +63" },
+  { code: "+1", label: "US +1" },
+  { code: "+44", label: "UK +44" },
+  { code: "+61", label: "AU +61" },
+  { code: "+65", label: "SG +65" },
+  { code: "+81", label: "JP +81" },
+  { code: "+82", label: "KR +82" },
+  { code: "+91", label: "IN +91" },
+  { code: "+971", label: "AE +971" },
+  { code: "+49", label: "DE +49" },
+];
+
 const ContactSection = () => {
   const [formData, setFormData] = useState({ name: "", email: "", phone: "", subject: "", company: "", services: [] as string[], message: "" });
+  const [countryCode, setCountryCode] = useState("+63");
   const [phoneTouched, setPhoneTouched] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const { toast } = useToast();
@@ -56,7 +70,7 @@ const ContactSection = () => {
         body: {
           name: formData.name.trim(),
           email: formData.email.trim(),
-          phone: formData.phone.trim(),
+          phone: `${countryCode}${formData.phone.trim()}`,
           subject: formData.subject.trim(),
           company: formData.company.trim() || null,
           services: formData.services.length > 0 ? formData.services : null,
@@ -120,7 +134,12 @@ const ContactSection = () => {
             </motion.div>
             <motion.div variants={fadeUp} className="grid grid-cols-2 gap-4">
               <div className="space-y-1">
-                <input type="tel" placeholder="Contact Number" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} onBlur={() => setPhoneTouched(true)} className={`w-full bg-background border rounded-lg px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none transition-colors duration-300 ${phoneError ? "border-destructive focus:border-destructive" : "border-border focus:border-primary"}`} required />
+                <div className="flex gap-2">
+                  <select value={countryCode} onChange={(e) => setCountryCode(e.target.value)} className="bg-background border border-border rounded-lg px-2 py-4 text-sm text-foreground focus:border-primary focus:outline-none transition-colors duration-300 appearance-none cursor-pointer shrink-0 w-[100px] text-center">
+                    {countryCodes.map((c) => (<option key={c.code} value={c.code}>{c.label}</option>))}
+                  </select>
+                  <input type="tel" placeholder="Phone Number" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} onBlur={() => setPhoneTouched(true)} className={`w-full bg-background border rounded-lg px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none transition-colors duration-300 ${phoneError ? "border-destructive focus:border-destructive" : "border-border focus:border-primary"}`} required />
+                </div>
                 {phoneError && <p className="text-destructive text-xs pl-1">Please enter a valid phone number (7-15 digits)</p>}
               </div>
               <input type="text" placeholder="Subject" value={formData.subject} onChange={(e) => setFormData({ ...formData, subject: e.target.value })} className="w-full bg-background border border-border rounded-lg px-5 py-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-colors duration-300" required />

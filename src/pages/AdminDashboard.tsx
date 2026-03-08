@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import iconnbg from "@/assets/iconnbg.png";
-import { Search, Eye, Mail, CheckCheck, Trash2, X } from "lucide-react";
+import { Search, Eye, Mail, CheckCheck, Trash2, X, KeyRound } from "lucide-react";
 
 interface ContactMessage {
   id: string;

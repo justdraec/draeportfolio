@@ -33,8 +33,13 @@ const ContactSection = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim() || !formData.phone.trim() || !formData.subject.trim()) {
       toast({ title: "Error", description: "Please fill in all required fields.", variant: "destructive" });
+      return;
+    }
+
+    if (!isValidPhone(formData.phone)) {
+      toast({ title: "Invalid phone number", description: "Please enter a valid phone number (7-15 digits).", variant: "destructive" });
       return;
     }
 

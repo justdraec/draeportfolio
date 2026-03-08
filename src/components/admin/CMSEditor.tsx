@@ -82,6 +82,7 @@ const HeroEditor = () => {
   const [bio, setBio] = useState("");
   const [cta1, setCta1] = useState("");
   const [cta2, setCta2] = useState("");
+  const [photoUrl, setPhotoUrl] = useState("");
 
   useEffect(() => {
     setTagline(getContent("hero", "tagline", "Building Automation Workflows Since — Y:2025"));
@@ -90,6 +91,7 @@ const HeroEditor = () => {
     setBio(getContent("hero", "bio", "I'm Drae Cabatit - an AI automation specialist building intelligent workflows and agentic systems that transform manual processes into scalable operations."));
     setCta1(getContent("hero", "cta1", "See My Work"));
     setCta2(getContent("hero", "cta2", "Get In Touch"));
+    setPhotoUrl(getContent("hero", "photo_url", ""));
   }, [getContent]);
 
   const save = () => {
@@ -101,6 +103,7 @@ const HeroEditor = () => {
         { section: "hero", key: "bio", value: bio },
         { section: "hero", key: "cta1", value: cta1 },
         { section: "hero", key: "cta2", value: cta2 },
+        { section: "hero", key: "photo_url", value: photoUrl },
       ],
       { onSuccess: () => toast({ title: "Saved", description: "Hero content updated." }) }
     );
@@ -108,6 +111,7 @@ const HeroEditor = () => {
 
   return (
     <CMSSection title="Hero" defaultOpen>
+      <ImageUpload label="Profile Photo" value={photoUrl} onChange={setPhotoUrl} storagePath="hero/photo" />
       <Field label="Tagline" value={tagline} onChange={setTagline} />
       <Field label="Title Line 1" value={titleLine1} onChange={setTitleLine1} />
       <Field label="Title Line 2" value={titleLine2} onChange={setTitleLine2} />

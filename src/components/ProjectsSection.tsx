@@ -23,7 +23,7 @@ interface Project {
   techPills: string[];
 }
 
-const projects: Project[] = [
+const defaultProjects: Project[] = [
   {
     id: "opportunity-surfacer",
     tag: "Lead Gen · Recruitment",
@@ -100,6 +100,20 @@ const projects: Project[] = [
     result: "What used to take a full day of manual research, browsing directories, visiting websites one by one, copy-pasting contact info into a spreadsheet, now runs automatically every 15 minutes and delivers an enriched, pre-scored prospect list. This pipeline became the foundation for outbound outreach strategy, and the workflow architecture is directly transferable to any service-based business that needs a scalable prospecting system without a sales team.",
   },
 ];
+
+// Static image + icon mapping (can't be stored in DB)
+const workflowImages: Record<string, string> = {
+  "opportunity-surfacer": workflowOpportunitySurfacer,
+  "smart-inbox": workflowInboxManager,
+  "voice-agent": workflowVoiceAgent,
+  "website-scraper": workflowMarketScraper,
+};
+const iconTypes: Record<string, "funnel" | "mic" | "stack" | "sync"> = {
+  "opportunity-surfacer": "funnel",
+  "smart-inbox": "stack",
+  "voice-agent": "mic",
+  "website-scraper": "sync",
+};
 
 // SVG Icons
 const iconSize = "clamp(120px, 12vw, 180px)";

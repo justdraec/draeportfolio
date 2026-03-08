@@ -1,45 +1,17 @@
 
 
-## Plan: Add Secrets and Update Edge Function
+## Fix: Update subtitle color in light mode project modal
 
-### Step 1: Add/Update Secrets
-Use the `add_secret` tool to set:
-- **`N8N_WEBHOOK_URL`** = `https://justdraec5.app.n8n.cloud/webhook/portfolio-contact` (new)
-- **`N8N_WEBHOOK_SECRET`** = `drae-secret-2025` (update existing)
+In `src/components/ProjectsSection.tsx`, the section headings ("The Challenge", "The Solution", "The Impact") use `text-primary` which maps to the lime green `#D4F53C` — too bright on the light background.
 
-### Step 2: Update Edge Function
+### Change
 
-**File: `supabase/functions/send-contact-notification/index.ts`** (lines 214-227)
+Update the three `<h4>` subtitle elements to use a conditional color: `#b4d10d` in light mode, keep `text-primary` in dark mode.
 
-Replace the hardcoded URL with env var and add the secret header:
+**File: `src/components/ProjectsSection.tsx`**
 
-```typescript
-// Forward to n8n webhook (server-side, no CORS issues)
-const N8N_WEBHOOK_URL = Deno.env.get("N8N_WEBHOOK_URL");
-const N8N_WEBHOOK_SECRET = Deno.env.get("N8N_WEBHOOK_SECRET");
-if (N8N_WEBHOOK_URL) {
-  try {
-    const serviceValue = services && services.length > 0 ? services.join(", ") : (subject || "");
-    const n8nRes = await fetch(N8N_WEBHOOK_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        ...(N8N_WEBHOOK_SECRET ? { "x-n8n-secret": N8N_WEBHOOK_SECRET } : {}),
-      },
-      body: JSON.stringify({ name, email, phone, message, company: company || "", service: serviceValue }),
-    });
-    if (!n8nRes.ok) console.error("n8n webhook error:", await n8nRes.text());
-    else console.log("n8n webhook sent");
-  } catch (e) {
-    console.error("n8n webhook failed:", e);
-  }
-} else {
-  console.warn("N8N_WEBHOOK_URL not set, skipping webhook");
-}
-```
+Replace the three `<h4>` tags that have `text-primary`:
+- Instead of `className="... text-primary"`, use inline `style={{ color: isLight ? "#b4d10d" : "#d4f53c" }}` alongside the existing classes (removing `text-primary`).
 
-Key changes:
-- URL read from `N8N_WEBHOOK_URL` env var instead of hardcoded
-- Secret sent via `x-n8n-secret` header for webhook authentication
-- Graceful skip if URL not configured
+This affects lines ~284, ~289, ~296 (the Challenge, Solution, Impact headings). Also apply to tech pills text color: change from `#d4f53c` to `#b4d10d` in light mode.
 

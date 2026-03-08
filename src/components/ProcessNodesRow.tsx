@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageSquare, Wrench, CheckCircle, Check, type LucideIcon } from "lucide-react";
+import { useSiteContent } from "@/hooks/useSiteContent";
 
 /* ── Tunables ─────────────────────────────────────────────── */
 const LINE_COLOR = "hsl(var(--primary))";
@@ -15,29 +16,23 @@ interface Step {
   description: string;
 }
 
-const steps: Step[] = [
+const defaultSteps = [
   {
-    icon: MessageSquare,
-    number: "01",
     title: "Map Your Process",
-    description:
-      "A 30–45 minute call where I learn your current workflow, tools, and bottlenecks. We identify the highest-impact automation opportunity for your business.",
+    description: "A 30–45 minute call where I learn your current workflow, tools, and bottlenecks. We identify the highest-impact automation opportunity for your business.",
   },
   {
-    icon: Wrench,
-    number: "02",
     title: "Design & Build in n8n / Make",
-    description:
-      "I design and implement a production-ready workflow in n8n or Make.com that automates the process, integrating with your existing tools wherever possible.",
+    description: "I design and implement a production-ready workflow in n8n or Make.com that automates the process, integrating with your existing tools wherever possible.",
   },
   {
-    icon: CheckCircle,
-    number: "03",
     title: "Test, Refine & Hand-off",
-    description:
-      "We test with real data, handle edge cases, and I hand over full documentation: workflow diagram, scenario docs, and a Loom walkthrough so your team can manage it independently.",
+    description: "We test with real data, handle edge cases, and I hand over full documentation: workflow diagram, scenario docs, and a Loom walkthrough so your team can manage it independently.",
   },
 ];
+
+const stepIcons: LucideIcon[] = [MessageSquare, Wrench, CheckCircle];
+const stepNumbers = ["01", "02", "03"];
 
 /* ── Traveling packet along the continuous line ── */
 const TravelingPacket = ({ from, to }: { from: string; to: string }) => (

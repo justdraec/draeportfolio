@@ -4,6 +4,7 @@ import { ChevronDown } from "lucide-react";
 import SectionLabel from "./SectionLabel";
 import draePhotoStatic from "@/assets/drae-about-3.png";
 import styleDrivenLogo from "@/assets/logos/style-driven.svg";
+import styleDrivenLogoDark from "@/assets/logos/style-driven-dark.svg";
 import { useSiteContent } from "@/hooks/useSiteContent";
 
 const spring = { type: "spring" as const, stiffness: 70, damping: 20 };
@@ -83,7 +84,7 @@ const AboutText = ({ shortBio, sections }: { shortBio: string; sections: { headi
       <motion.div variants={fadeUp} className="mt-6">
         <button
           onClick={() => setExpanded(!expanded)}
-          className="flex items-center gap-2 text-primary hover:opacity-80 transition-opacity text-sm font-semibold uppercase tracking-wider"
+          className="flex items-center gap-2 text-foreground dark:text-primary hover:opacity-80 transition-opacity text-sm font-semibold uppercase tracking-wider"
         >
           {expanded ? "Read Less" : "Read More"}
           <motion.span animate={{ rotate: expanded ? 180 : 0 }} transition={{ duration: 0.3 }}>
@@ -172,7 +173,8 @@ const AboutSection = () => {
             </motion.div>
             <motion.div variants={fadeUp} className="mt-8 flex flex-col items-center lg:items-start">
               <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">{poweredByLabel}</span>
-              <img src={poweredByLogo} alt="Style Driven" className="w-[200px] h-auto" />
+              <img src={poweredByLogo || styleDrivenLogoDark} alt="Style Driven" className="w-[200px] h-auto dark:hidden" />
+              <img src={poweredByLogo || styleDrivenLogo} alt="Style Driven" className="w-[200px] h-auto hidden dark:block" />
             </motion.div>
           </motion.div>
 

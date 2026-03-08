@@ -337,6 +337,7 @@ const ProcessNodesRow = () => {
               index={index}
               isActive={nodeActive(index)}
               onHover={() => setActiveStep(index)}
+              totalSteps={steps.length}
             />
             {index < steps.length - 1 && <VerticalConnector active={segActive(index)} segIndex={index} />}
           </div>

@@ -85,6 +85,35 @@ const AdminLogin = () => {
               {submitting ? "LOGGING IN..." : "LOGIN"}
             </button>
           </form>
+
+          <div className="mt-4 text-center">
+            {resetSent ? (
+              <p className="text-emerald-400 text-xs">Reset link sent! Check your inbox.</p>
+            ) : (
+              <button
+                onClick={async () => {
+                  if (!email) {
+                    setError("Enter your email first.");
+                    return;
+                  }
+                  setSendingReset(true);
+                  setError("");
+                  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+                    redirectTo: `${window.location.origin}/reset-password`,
+                  });
+                  setSendingReset(false);
+                  if (error) {
+                    setError(error.message);
+                  } else {
+                    setResetSent(true);
+                  }
+                }}
+                disabled={sendingReset}
+                className="text-xs text-muted-foreground hover:text-primary transition-colors"
+              >
+                {sendingReset ? "Sending..." : "Forgot password?"}
+              </button>
+            )}
         </div>
       </div>
     </div>

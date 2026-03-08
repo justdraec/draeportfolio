@@ -131,10 +131,7 @@ const AdminDashboard = () => {
       <header className="border-b border-border px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-4">
           <img src={iconnbg} alt="Logo" className="h-8 w-auto" />
-          <h1
-            className="text-2xl tracking-[3px] uppercase text-primary"
-            style={{ fontFamily: "'Bebas Neue', sans-serif" }}
-          >
+          <h1 className="font-display text-2xl tracking-[3px] uppercase text-primary">
             Admin CRM
           </h1>
         </div>

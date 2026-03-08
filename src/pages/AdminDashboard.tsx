@@ -5,6 +5,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import iconnbg from "@/assets/iconnbg.png";
 import { Search, Eye, Mail, CheckCheck, Trash2, X, KeyRound } from "lucide-react";
+import CMSEditor from "@/components/admin/CMSEditor";
 
 interface ContactMessage {
   id: string;
@@ -27,6 +28,7 @@ const AdminDashboard = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
 
+  const [activeTab, setActiveTab] = useState<"leads" | "content">("leads");
   const [messages, setMessages] = useState<ContactMessage[]>([]);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -154,110 +156,112 @@ const AdminDashboard = () => {
         </div>
       </header>
 
-      <main className="p-6 max-w-7xl mx-auto space-y-6">
-        {/* Stat Cards */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {[
-            { label: "Total Messages", value: counts.total },
-            { label: "New", value: counts.new },
-            { label: "Read", value: counts.read },
-            { label: "Replied", value: counts.replied },
-          ].map((stat) => (
-            <div
-              key={stat.label}
-              className="bg-card border border-border rounded-xl p-5"
+      {/* Tab Navigation */}
+      <div className="border-b border-border px-6">
+        <div className="flex gap-0">
+          {(["leads", "content"] as const).map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`px-5 py-3 text-sm font-semibold uppercase tracking-wider border-b-2 transition-colors ${
+                activeTab === tab
+                  ? "border-primary text-primary"
+                  : "border-transparent text-muted-foreground hover:text-foreground"
+              }`}
             >
-              <p className="text-muted-foreground text-xs uppercase tracking-wider mb-1">
-                {stat.label}
-              </p>
-              <p className="text-3xl font-bold text-foreground" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>
-                {stat.value}
-              </p>
-            </div>
+              {tab === "leads" ? "Leads" : "Content"}
+            </button>
           ))}
         </div>
+      </div>
 
-        {/* Filters */}
-        <div className="flex flex-col sm:flex-row gap-3">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <input
-              placeholder="Search by name or email..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-card border border-border rounded-xl pl-10 pr-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-all"
-            />
-          </div>
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-card border border-border rounded-xl px-4 py-3 text-sm text-foreground focus:border-primary focus:outline-none transition-all"
-          >
-            <option value="all">All</option>
-            <option value="new">New</option>
-            <option value="read">Read</option>
-            <option value="replied">Replied</option>
-          </select>
-        </div>
+      <main className="p-6 max-w-7xl mx-auto space-y-6">
+        {activeTab === "content" ? (
+          <CMSEditor />
+        ) : (
+          <>
+            {/* Stat Cards */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {[
+                { label: "Total Messages", value: counts.total },
+                { label: "New", value: counts.new },
+                { label: "Read", value: counts.read },
+                { label: "Replied", value: counts.replied },
+              ].map((stat) => (
+                <div key={stat.label} className="bg-card border border-border rounded-xl p-5">
+                  <p className="text-muted-foreground text-xs uppercase tracking-wider mb-1">{stat.label}</p>
+                  <p className="text-3xl font-bold text-foreground" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>{stat.value}</p>
+                </div>
+              ))}
+            </div>
 
-        {/* Messages Table */}
-        <div className="bg-card border border-border rounded-xl overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border text-left">
-                  <th className="px-5 py-3 text-muted-foreground font-medium text-xs uppercase tracking-wider">Name</th>
-                  <th className="px-5 py-3 text-muted-foreground font-medium text-xs uppercase tracking-wider">Email</th>
-                  <th className="px-5 py-3 text-muted-foreground font-medium text-xs uppercase tracking-wider hidden md:table-cell">Date</th>
-                  <th className="px-5 py-3 text-muted-foreground font-medium text-xs uppercase tracking-wider">Status</th>
-                  <th className="px-5 py-3 text-muted-foreground font-medium text-xs uppercase tracking-wider">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filtered.length === 0 ? (
-                  <tr>
-                    <td colSpan={5} className="px-5 py-12 text-center text-muted-foreground">
-                      No messages found.
-                    </td>
-                  </tr>
-                ) : (
-                  filtered.map((msg) => (
-                    <tr key={msg.id} className="border-b border-border/50 hover:bg-muted/30 transition-colors">
-                      <td className="px-5 py-4 font-medium text-foreground">{msg.name}</td>
-                      <td className="px-5 py-4 text-muted-foreground">{msg.email}</td>
-                      <td className="px-5 py-4 text-muted-foreground hidden md:table-cell">
-                        {new Date(msg.created_at).toLocaleDateString()}
-                      </td>
-                      <td className="px-5 py-4">
-                        <span
-                          className={`inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider ${statusColors[msg.status] || ""}`}
-                        >
-                          {msg.status}
-                        </span>
-                      </td>
-                      <td className="px-5 py-4">
-                        <div className="flex items-center gap-2">
-                          <button onClick={() => handleView(msg)} title="View" className="p-1.5 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground">
-                            <Eye className="h-4 w-4" />
-                          </button>
-                          <a href={`mailto:${msg.email}?subject=Re: ${encodeURIComponent(msg.subject || "Your Inquiry")}`} title="Reply" className="p-1.5 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground">
-                            <Mail className="h-4 w-4" />
-                          </a>
-                          <button onClick={() => updateStatus(msg.id, "replied")} title="Mark as Replied" className="p-1.5 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground">
-                            <CheckCheck className="h-4 w-4" />
-                          </button>
-                          <button onClick={() => setDeleteId(msg.id)} title="Delete" className="p-1.5 rounded-lg hover:bg-destructive/20 transition-colors text-muted-foreground hover:text-destructive">
-                            <Trash2 className="h-4 w-4" />
-                          </button>
-                        </div>
-                      </td>
+            {/* Filters */}
+            <div className="flex flex-col sm:flex-row gap-3">
+              <div className="relative flex-1">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <input
+                  placeholder="Search by name or email..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  className="w-full bg-card border border-border rounded-xl pl-10 pr-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-all"
+                />
+              </div>
+              <select
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                className="bg-card border border-border rounded-xl px-4 py-3 text-sm text-foreground focus:border-primary focus:outline-none transition-all"
+              >
+                <option value="all">All</option>
+                <option value="new">New</option>
+                <option value="read">Read</option>
+                <option value="replied">Replied</option>
+              </select>
+            </div>
+
+            {/* Messages Table */}
+            <div className="bg-card border border-border rounded-xl overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b border-border text-left">
+                      <th className="px-5 py-3 text-muted-foreground font-medium text-xs uppercase tracking-wider">Name</th>
+                      <th className="px-5 py-3 text-muted-foreground font-medium text-xs uppercase tracking-wider">Email</th>
+                      <th className="px-5 py-3 text-muted-foreground font-medium text-xs uppercase tracking-wider hidden md:table-cell">Date</th>
+                      <th className="px-5 py-3 text-muted-foreground font-medium text-xs uppercase tracking-wider">Status</th>
+                      <th className="px-5 py-3 text-muted-foreground font-medium text-xs uppercase tracking-wider">Actions</th>
                     </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-          </div>
-        </div>
+                  </thead>
+                  <tbody>
+                    {filtered.length === 0 ? (
+                      <tr>
+                        <td colSpan={5} className="px-5 py-12 text-center text-muted-foreground">No messages found.</td>
+                      </tr>
+                    ) : (
+                      filtered.map((msg) => (
+                        <tr key={msg.id} className="border-b border-border/50 hover:bg-muted/30 transition-colors">
+                          <td className="px-5 py-4 font-medium text-foreground">{msg.name}</td>
+                          <td className="px-5 py-4 text-muted-foreground">{msg.email}</td>
+                          <td className="px-5 py-4 text-muted-foreground hidden md:table-cell">{new Date(msg.created_at).toLocaleDateString()}</td>
+                          <td className="px-5 py-4">
+                            <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider ${statusColors[msg.status] || ""}`}>{msg.status}</span>
+                          </td>
+                          <td className="px-5 py-4">
+                            <div className="flex items-center gap-2">
+                              <button onClick={() => handleView(msg)} title="View" className="p-1.5 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"><Eye className="h-4 w-4" /></button>
+                              <a href={`mailto:${msg.email}?subject=Re: ${encodeURIComponent(msg.subject || "Your Inquiry")}`} title="Reply" className="p-1.5 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"><Mail className="h-4 w-4" /></a>
+                              <button onClick={() => updateStatus(msg.id, "replied")} title="Mark as Replied" className="p-1.5 rounded-lg hover:bg-muted transition-colors text-muted-foreground hover:text-foreground"><CheckCheck className="h-4 w-4" /></button>
+                              <button onClick={() => setDeleteId(msg.id)} title="Delete" className="p-1.5 rounded-lg hover:bg-destructive/20 transition-colors text-muted-foreground hover:text-destructive"><Trash2 className="h-4 w-4" /></button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </>
+        )}
       </main>
 
       {/* View Modal */}
@@ -296,12 +300,8 @@ const AdminDashboard = () => {
             <h2 className="text-lg font-bold text-foreground">Delete Message</h2>
             <p className="text-sm text-muted-foreground">Are you sure you want to delete this message? This cannot be undone.</p>
             <div className="flex gap-3">
-              <button onClick={() => setDeleteId(null)} className="flex-1 border border-border rounded-xl py-3 text-sm text-foreground hover:bg-muted transition-colors">
-                Cancel
-              </button>
-              <button onClick={handleDelete} className="flex-1 bg-destructive text-destructive-foreground rounded-xl py-3 text-sm font-semibold hover:bg-destructive/80 transition-colors">
-                Delete
-              </button>
+              <button onClick={() => setDeleteId(null)} className="flex-1 border border-border rounded-xl py-3 text-sm text-foreground hover:bg-muted transition-colors">Cancel</button>
+              <button onClick={handleDelete} className="flex-1 bg-destructive text-destructive-foreground rounded-xl py-3 text-sm font-semibold hover:bg-destructive/80 transition-colors">Delete</button>
             </div>
           </div>
         </div>

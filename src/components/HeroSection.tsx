@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useEffect } from "react";
 import draePhoto from "@/assets/drae-about.png";
+import { useSiteContent } from "@/hooks/useSiteContent";
 
 const StarSVG = () => (
   <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" className="text-foreground">
@@ -13,6 +14,14 @@ const spring = { type: "spring" as const, stiffness: 80, damping: 20 };
 const HeroSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const imgRef = useRef<HTMLDivElement>(null);
+  const { getContent } = useSiteContent();
+
+  const tagline = getContent("hero", "tagline", "Building Automation Workflows Since — Y:2025");
+  const titleLine1 = getContent("hero", "title_line1", "AUTOMATION");
+  const titleLine2 = getContent("hero", "title_line2", "SPECIALIST");
+  const bio = getContent("hero", "bio", "I'm Drae Cabatit - an AI automation specialist building intelligent workflows and agentic systems that transform manual processes into scalable operations.");
+  const cta1 = getContent("hero", "cta1", "See My Work");
+  const cta2 = getContent("hero", "cta2", "Get In Touch");
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -23,7 +32,6 @@ const HeroSection = () => {
   const textY = useTransform(scrollYProgress, [0, 1], [0, 150]);
   const opacityFade = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
-  // Mouse-follow on image
   useEffect(() => {
     const isTouch = window.matchMedia("(pointer: coarse)").matches;
     if (isTouch) return;
@@ -32,10 +40,7 @@ const HeroSection = () => {
     const img = imgRef.current;
     if (!section || !img) return;
 
-    let curX = 0,
-      curY = 0,
-      tgtX = 0,
-      tgtY = 0;
+    let curX = 0, curY = 0, tgtX = 0, tgtY = 0;
 
     const onMove = (e: MouseEvent) => {
       const r = section.getBoundingClientRect();
@@ -70,7 +75,6 @@ const HeroSection = () => {
       ref={sectionRef}
       className="relative min-h-screen flex flex-col items-center justify-center pt-[100px] pb-20 overflow-hidden"
     >
-      {/* Tagline */}
       <motion.p
         initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
         animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -78,12 +82,10 @@ const HeroSection = () => {
         style={{ opacity: opacityFade }}
         className="text-muted-foreground text-xs md:text-sm uppercase tracking-[3px] mb-8 z-[4]"
       >
-        Building Automation Workflows Since — Y:2025
+        {tagline}
       </motion.p>
 
-      {/* Layered hero */}
       <div className="relative w-full flex flex-col items-center">
-        {/* Giant background text — BIGGER */}
         <motion.div
           initial={{ opacity: 0, scale: 0.85, filter: "blur(20px)" }}
           animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
@@ -95,13 +97,12 @@ const HeroSection = () => {
             className="font-display font-bold uppercase text-center leading-[0.85] tracking-[-2px] text-primary"
             style={{ fontSize: "clamp(110px, 22vw, 240px)" }}
           >
-            AUTOMATION
+            {titleLine1}
             <br />
-            <span className="text-foreground">SPECIALIST</span>
+            <span className="text-foreground">{titleLine2}</span>
           </h1>
         </motion.div>
 
-        {/* Photo cutout — slightly smaller */}
         <motion.div
           initial={{ opacity: 0, y: 60, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -124,7 +125,6 @@ const HeroSection = () => {
         </motion.div>
       </div>
 
-      {/* Sparkle star */}
       <motion.div
         initial={{ opacity: 0, scale: 0, rotate: -90 }}
         animate={{ opacity: 1, scale: 1, rotate: 0 }}
@@ -134,7 +134,6 @@ const HeroSection = () => {
         <StarSVG />
       </motion.div>
 
-      {/* Content below photo */}
       <motion.div
         initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
         animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -143,8 +142,7 @@ const HeroSection = () => {
         className="relative z-[3] mt-6 flex flex-col items-center text-center px-6"
       >
         <p className="text-[15px] md:text-[17px] text-muted-foreground leading-[1.65] max-w-[560px] mb-10">
-          I'm Drae Cabatit - an AI automation specialist building intelligent workflows and agentic systems that
-          transform manual processes into scalable operations.
+          {bio}
         </p>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -156,18 +154,17 @@ const HeroSection = () => {
             onClick={() => scrollTo("#projects")}
             className="bg-primary text-primary-foreground px-9 py-3.5 rounded-full text-sm font-semibold uppercase tracking-[1px] hover:brightness-90 hover:-translate-y-1 hover:shadow-[0_12px_32px_hsl(var(--primary)/0.35)] active:scale-95 transition-all duration-300"
           >
-            See My Work
+            {cta1}
           </button>
           <button
             onClick={() => scrollTo("#contact")}
             className="btn-outline-themed px-9 py-3.5 rounded-full text-sm font-semibold uppercase tracking-[1px] border-2 border-border text-foreground bg-transparent hover:bg-foreground hover:text-background hover:border-foreground hover:-translate-y-1 active:scale-95 transition-all duration-300"
           >
-            Get In Touch
+            {cta2}
           </button>
         </motion.div>
       </motion.div>
 
-      {/* Scroll indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1, y: [0, 8, 0] }}

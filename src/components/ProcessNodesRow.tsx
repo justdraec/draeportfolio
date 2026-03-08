@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageSquare, Wrench, CheckCircle, Check, type LucideIcon } from "lucide-react";
+import { useSiteContent } from "@/hooks/useSiteContent";
 
 /* ── Tunables ─────────────────────────────────────────────── */
 const LINE_COLOR = "hsl(var(--primary))";
@@ -15,29 +16,23 @@ interface Step {
   description: string;
 }
 
-const steps: Step[] = [
+const defaultSteps = [
   {
-    icon: MessageSquare,
-    number: "01",
     title: "Map Your Process",
-    description:
-      "A 30–45 minute call where I learn your current workflow, tools, and bottlenecks. We identify the highest-impact automation opportunity for your business.",
+    description: "A 30–45 minute call where I learn your current workflow, tools, and bottlenecks. We identify the highest-impact automation opportunity for your business.",
   },
   {
-    icon: Wrench,
-    number: "02",
     title: "Design & Build in n8n / Make",
-    description:
-      "I design and implement a production-ready workflow in n8n or Make.com that automates the process, integrating with your existing tools wherever possible.",
+    description: "I design and implement a production-ready workflow in n8n or Make.com that automates the process, integrating with your existing tools wherever possible.",
   },
   {
-    icon: CheckCircle,
-    number: "03",
     title: "Test, Refine & Hand-off",
-    description:
-      "We test with real data, handle edge cases, and I hand over full documentation: workflow diagram, scenario docs, and a Loom walkthrough so your team can manage it independently.",
+    description: "We test with real data, handle edge cases, and I hand over full documentation: workflow diagram, scenario docs, and a Loom walkthrough so your team can manage it independently.",
   },
 ];
+
+const stepIcons: LucideIcon[] = [MessageSquare, Wrench, CheckCircle];
+const stepNumbers = ["01", "02", "03"];
 
 /* ── Traveling packet along the continuous line ── */
 const TravelingPacket = ({ from, to }: { from: string; to: string }) => (
@@ -199,11 +194,13 @@ const MobileStepNode = ({
   index,
   isActive,
   onHover,
+  totalSteps,
 }: {
   step: Step;
   index: number;
   isActive: boolean;
   onHover: () => void;
+  totalSteps: number;
 }) => (
   <motion.div
     className="flex flex-col items-center gap-4 w-full"
@@ -214,13 +211,23 @@ const MobileStepNode = ({
     viewport={{ once: true, amount: 0.2 }}
     transition={{ duration: 0.45, ease: "easeOut", delay: index * 0.12 }}
   >
-    <IconNode step={step} isActive={isActive} isFirst={index === 0} isLast={index === steps.length - 1} />
+    <IconNode step={step} isActive={isActive} isFirst={index === 0} isLast={index === totalSteps - 1} />
     <TextCard step={step} isActive={isActive} />
   </motion.div>
 );
 
 /* ── ProcessNodesRow ─────────────────────────────────────── */
 const ProcessNodesRow = () => {
+  const { getContent } = useSiteContent();
+  const cmsSteps = getContent("process", "steps", defaultSteps);
+  
+  const steps: Step[] = cmsSteps.map((s: { title: string; description: string }, i: number) => ({
+    icon: stepIcons[i] || CheckCircle,
+    number: stepNumbers[i] || String(i + 1).padStart(2, "0"),
+    title: s.title,
+    description: s.description,
+  }));
+
   const [activeStep, setActiveStep] = useState<number | null>(null);
 
   const segActive = (i: number): boolean => {
@@ -330,6 +337,7 @@ const ProcessNodesRow = () => {
               index={index}
               isActive={nodeActive(index)}
               onHover={() => setActiveStep(index)}
+              totalSteps={steps.length}
             />
             {index < steps.length - 1 && <VerticalConnector active={segActive(index)} segIndex={index} />}
           </div>

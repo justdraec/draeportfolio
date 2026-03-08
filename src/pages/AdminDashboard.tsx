@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import iconnbg from "@/assets/iconnbg.png";
-import { Search, Eye, Mail, CheckCheck, Trash2, X } from "lucide-react";
+import { Search, Eye, Mail, CheckCheck, Trash2, X, KeyRound } from "lucide-react";
 
 interface ContactMessage {
   id: string;
@@ -87,6 +87,18 @@ const AdminDashboard = () => {
     navigate("/admin/login", { replace: true });
   };
 
+  const handleResetPassword = async () => {
+    if (!user?.email) return;
+    const { error } = await supabase.auth.resetPasswordForEmail(user.email, {
+      redirectTo: `https://draeportfolio.lovable.app/reset-password`,
+    });
+    if (error) {
+      toast({ title: "Error", description: error.message, variant: "destructive" });
+    } else {
+      toast({ title: "Reset email sent", description: "Check your inbox for the password reset link." });
+    }
+  };
+
   const filtered = messages.filter((m) => {
     const matchesSearch =
       !search ||
@@ -124,12 +136,22 @@ const AdminDashboard = () => {
             Admin CRM
           </h1>
         </div>
-        <button
-          onClick={handleLogout}
-          className="text-sm text-muted-foreground hover:text-foreground transition-colors border border-border rounded-lg px-4 py-2"
-        >
-          Logout
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={handleResetPassword}
+            title="Reset Password"
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors border border-border rounded-lg px-3 py-2 flex items-center gap-2"
+          >
+            <KeyRound className="h-4 w-4" />
+            <span className="hidden sm:inline">Reset Password</span>
+          </button>
+          <button
+            onClick={handleLogout}
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors border border-border rounded-lg px-4 py-2"
+          >
+            Logout
+          </button>
+        </div>
       </header>
 
       <main className="p-6 max-w-7xl mx-auto space-y-6">

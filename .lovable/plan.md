@@ -1,20 +1,29 @@
 
 
-## Plan: Create Admin Account for draecabatit@gmail.com
+## Plan: Fix Password Reset Flow + Add Link in Admin Dashboard
 
-### Approach
-Same method used previously — deploy a temporary edge function using the `service_role` key to create the user (since public signups are disabled), then delete it after.
+### Problem
+1. The admin dashboard has no "Reset Password" or account settings link
+2. The reset email uses `window.location.origin` as redirect, which in the preview resolves to the Lovable preview URL — but the published site is `draeportfolio.lovable.app`. The redirect URL in the reset email must match the published URL for it to work reliably.
+3. Previous reset emails may not have been delivered due to default email sender deliverability issues.
 
-### Steps
+### Changes
 
-1. **Deploy temporary edge function** (`create-admin-user`) that uses `SUPABASE_SERVICE_ROLE_KEY` to call `supabase.auth.admin.createUser()` with:
-   - Email: `draecabatit@gmail.com`
-   - Password: `DraeTmp2025!`
-   - `email_confirm: true` (skip verification)
+**1. Add "Reset Password" button to AdminDashboard header**
+- Add a `KeyRound` icon button next to the Logout button in the top bar
+- Clicking it triggers `supabase.auth.resetPasswordForEmail()` with the logged-in user's email
+- Shows a toast confirmation when the email is sent
+- Uses the published URL (`https://draeportfolio.lovable.app/reset-password`) as the redirect to ensure the link works correctly
 
-2. **Invoke the function** to create the account
+**2. Harden the ResetPassword page**
+- The current implementation checks `window.location.hash` for `type=recovery` and listens for `PASSWORD_RECOVERY` event — this is correct
+- Add a fallback: also check URL search params (`?type=recovery`) since some auth flows use query params instead of hash
+- Add a small loading state while waiting for the auth event to fire, so users don't immediately see "Invalid link"
 
-3. **Delete the edge function** immediately after — it's single-use
+**3. Email deliverability**
+- The reset emails are sent via the default system sender. If emails still aren't arriving (check spam), we can set up a custom email domain afterward. For now, the flow will be functional.
 
-4. **Result**: You log in at `/admin/login` with `draecabatit@gmail.com` / `DraeTmp2025!`, then use "Forgot password?" to reset to your real password. No signup page needed.
+### Files Modified
+- `src/pages/AdminDashboard.tsx` — add reset password trigger in header
+- `src/pages/ResetPassword.tsx` — improve recovery detection with brief loading delay
 

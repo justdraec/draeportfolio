@@ -139,7 +139,8 @@ const AdminDashboard = () => {
             Admin CRM
           </h1>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
           <button
             onClick={handleResetPassword}
             title="Reset Password"

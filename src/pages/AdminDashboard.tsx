@@ -6,6 +6,7 @@ import { useToast } from "@/hooks/use-toast";
 import iconnbg from "@/assets/iconnbg.png";
 import { Search, Eye, Mail, CheckCheck, Trash2, X, KeyRound } from "lucide-react";
 import CMSEditor from "@/components/admin/CMSEditor";
+import ThemeToggle from "@/components/ThemeToggle";
 
 interface ContactMessage {
   id: string;
@@ -138,7 +139,8 @@ const AdminDashboard = () => {
             Admin CRM
           </h1>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
           <button
             onClick={handleResetPassword}
             title="Reset Password"

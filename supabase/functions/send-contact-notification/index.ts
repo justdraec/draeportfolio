@@ -216,14 +216,13 @@ Deno.serve(async (req) => {
     const N8N_WEBHOOK_SECRET = Deno.env.get("N8N_WEBHOOK_SECRET");
     if (N8N_WEBHOOK_URL) {
       try {
-        const serviceValue = services && services.length > 0 ? services.join(", ") : (subject || "");
         const n8nRes = await fetch(N8N_WEBHOOK_URL, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             ...(N8N_WEBHOOK_SECRET ? { "x-n8n-secret": N8N_WEBHOOK_SECRET } : {}),
           },
-          body: JSON.stringify({ name, email, phone, message, company: company || "", service: serviceValue }),
+          body: JSON.stringify({ name, email, message: message || "", purpose: purpose || "" }),
         });
         if (!n8nRes.ok) console.error("n8n webhook error:", await n8nRes.text());
         else console.log("n8n webhook sent");

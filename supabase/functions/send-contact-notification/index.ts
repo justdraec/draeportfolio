@@ -133,9 +133,9 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const { name, email, phone, subject, message, company, services } = await req.json();
+    const { name, email, phone, subject, message, company, services, purpose } = await req.json();
 
-    if (!name || !email || !message) {
+    if (!name || !email) {
       return new Response(JSON.stringify({ error: "Missing required fields" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -148,7 +148,7 @@ Deno.serve(async (req) => {
 
     const { error: insertError } = await supabase
       .from("contact_messages")
-      .insert({ name, email, phone: phone || null, subject: subject || null, message });
+      .insert({ name, email, phone: phone || null, subject: subject || null, message: message || "", purpose: purpose || null });
 
     if (insertError) {
       console.error("Insert error:", insertError);
@@ -223,7 +223,7 @@ Deno.serve(async (req) => {
             "Content-Type": "application/json",
             ...(N8N_WEBHOOK_SECRET ? { "x-n8n-secret": N8N_WEBHOOK_SECRET } : {}),
           },
-          body: JSON.stringify({ name, email, phone, message, company: company || "", service: serviceValue }),
+          body: JSON.stringify({ name, email, phone, message, company: company || "", service: serviceValue, purpose: purpose || "" }),
         });
         if (!n8nRes.ok) console.error("n8n webhook error:", await n8nRes.text());
         else console.log("n8n webhook sent");

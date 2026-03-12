@@ -22,6 +22,7 @@ export type Database = {
           message: string
           name: string
           phone: string | null
+          purpose: string | null
           status: string
           subject: string | null
         }
@@ -32,6 +33,7 @@ export type Database = {
           message: string
           name: string
           phone?: string | null
+          purpose?: string | null
           status?: string
           subject?: string | null
         }
@@ -42,6 +44,7 @@ export type Database = {
           message?: string
           name?: string
           phone?: string | null
+          purpose?: string | null
           status?: string
           subject?: string | null
         }

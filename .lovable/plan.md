@@ -1,36 +1,17 @@
 
 
-## Plan: Rewrite Contact Section — Single Column with Unified Booking CTA
+## Fix: Update subtitle color in light mode project modal
 
-### 1. Update `index.html` — Remove Cal("ui") from head
-Remove the `Cal("ui", {...})` block (lines 25-30), keeping only the Cal.com loader and `Cal("init")`.
+In `src/components/ProjectsSection.tsx`, the section headings ("The Challenge", "The Solution", "The Impact") use `text-primary` which maps to the lime green `#D4F53C` — too bright on the light background.
 
-### 2. Rewrite `src/components/ContactSection.tsx` — Full replacement
+### Change
 
-Single centered column layout (max-w-[640px] mx-auto), with elements in order:
-1. Section label (unchanged)
-2. Heading copy from CMS
-3. Contact details (location in #878787, email/LinkedIn in #D4F53C dark / #121212+underline light)
-4. Form fields: Name, Email, Phone (optional), Company (optional), Services (optional), Message (optional) — no SEND button
-5. Purpose selector: label in #878787 uppercase Inter, three pills with hardcoded colors
-6. BOOK A CALL button — #D4F53C bg, #121212 text, hardcoded (no CSS variables)
-7. Helper text
+Update the three `<h4>` subtitle elements to use a conditional color: `#b4d10d` in light mode, keep `text-primary` in dark mode.
 
-**Validation logic**: Name, Email, and Purpose are required. Inline error messages below each field/section. No toasts.
+**File: `src/components/ProjectsSection.tsx`**
 
-**On valid submit**:
-1. Insert to `contact_messages` table via edge function (`send-contact-notification`) with purpose added
-2. On success, dynamically call `Cal("ui", {...})` with theme detection using `document.documentElement.getAttribute("data-theme")` (not `classList.contains("dark")` since this project uses `data-theme` attribute)
-3. Then call `Cal("modal", {...})` with prefilled name, email, notes
-4. Reset form and deselect purpose
+Replace the three `<h4>` tags that have `text-primary`:
+- Instead of `className="... text-primary"`, use inline `style={{ color: isLight ? "#b4d10d" : "#d4f53c" }}` alongside the existing classes (removing `text-primary`).
 
-**All colors hardcoded** — no `text-primary`, `bg-primary`, etc. in this section.
-
-### 3. Update `src/index.css` — Replace contact overrides
-Remove old contact light-mode overrides (lines 427-448). The new component uses hardcoded colors with conditional classes based on `data-theme`, so CSS overrides won't be needed. If any light-mode edge cases remain, add minimal targeted rules.
-
-### Files Changed
-- `index.html` — remove Cal("ui") call
-- `src/components/ContactSection.tsx` — full rewrite
-- `src/index.css` — remove old contact overrides
+This affects lines ~284, ~289, ~296 (the Challenge, Solution, Impact headings). Also apply to tech pills text color: change from `#d4f53c` to `#b4d10d` in light mode.
 

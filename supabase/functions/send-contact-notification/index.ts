@@ -223,7 +223,7 @@ Deno.serve(async (req) => {
             "Content-Type": "application/json",
             ...(N8N_WEBHOOK_SECRET ? { "x-n8n-secret": N8N_WEBHOOK_SECRET } : {}),
           },
-          body: JSON.stringify({ name, email, phone, message, company: company || "", service: serviceValue }),
+          body: JSON.stringify({ name, email, phone, message, company: company || "", service: serviceValue, purpose: purpose || "" }),
         });
         if (!n8nRes.ok) console.error("n8n webhook error:", await n8nRes.text());
         else console.log("n8n webhook sent");

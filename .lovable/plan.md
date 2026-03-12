@@ -1,17 +1,44 @@
 
 
-## Fix: Update subtitle color in light mode project modal
+## Plan: Rewrite Contact Section — Two-Column Layout with Reactive BOOK A CALL
 
-In `src/components/ProjectsSection.tsx`, the section headings ("The Challenge", "The Solution", "The Impact") use `text-primary` which maps to the lime green `#D4F53C` — too bright on the light background.
+### 1. Add `purpose` column to `contact_messages` table
+Run migration: `ALTER TABLE public.contact_messages ADD COLUMN purpose text;`
 
-### Change
+### 2. Update Edge Function (`supabase/functions/send-contact-notification/index.ts`)
+- Accept `purpose` from request body
+- Change validation: only `name` and `email` required (remove `message` requirement)
+- Include `purpose` in the Supabase insert
+- Include `purpose` in n8n webhook payload
 
-Update the three `<h4>` subtitle elements to use a conditional color: `#b4d10d` in light mode, keep `text-primary` in dark mode.
+### 3. Rewrite `src/components/ContactSection.tsx` — Two-column layout
 
-**File: `src/components/ProjectsSection.tsx`**
+**Left column** (heading + contact details):
+- Section label (unchanged)
+- Heading copy from CMS
+- Contact details: location (#878787), email (#D4F53C dark / #121212+underline light), LinkedIn (same)
+- No stray elements — clean markup with no extra `<p>` or list-style leaks
 
-Replace the three `<h4>` tags that have `text-primary`:
-- Instead of `className="... text-primary"`, use inline `style={{ color: isLight ? "#b4d10d" : "#d4f53c" }}` alongside the existing classes (removing `text-primary`).
+**Right column** (form + purpose + CTA):
+- Form fields: Name, Email, Phone+country, Company, Services, Message — no SEND button
+- Light mode inputs: transparent/light bg, 1px solid #121212 border, #121212 text, #878787 placeholder
+- Purpose selector: label in #878787 uppercase Inter, three pills with hardcoded dark/light styling
+- BOOK A CALL button with **reactive opacity**:
+  - Inactive: opacity-40, cursor-not-allowed (when name empty OR email invalid OR no purpose)
+  - Active: opacity-100, cursor-pointer, transition-opacity duration-200
+  - Computed in real-time via derived `isFormValid` boolean
+- Helper text below button
 
-This affects lines ~284, ~289, ~296 (the Challenge, Solution, Impact headings). Also apply to tech pills text color: change from `#d4f53c` to `#b4d10d` in light mode.
+**Submission logic** (unchanged from current):
+1. Validate → inline errors if clicking while inactive
+2. Submit to edge function with `purpose` field (not `subject`)
+3. On success: detect theme via both `classList.contains("dark")` and `getAttribute("data-theme")`, call `Cal("ui")` then `Cal("modal")` with prefilled name/email/notes
+4. Reset form
+
+All colors hardcoded — no CSS variable aliases.
+
+### Files Changed
+- `supabase/functions/send-contact-notification/index.ts` — accept purpose, relax validation
+- `src/components/ContactSection.tsx` — full rewrite to two-column
+- Database migration — add `purpose` column
 

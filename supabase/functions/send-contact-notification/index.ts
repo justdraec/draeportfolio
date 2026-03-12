@@ -133,10 +133,10 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const { name, email, phone, subject, message, company, services } = await req.json();
+    const { name, email, message, purpose } = await req.json();
 
-    if (!name || !email || !message) {
-      return new Response(JSON.stringify({ error: "Missing required fields" }), {
+    if (!name || !email) {
+      return new Response(JSON.stringify({ error: "Missing required fields: name, email" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -148,7 +148,7 @@ Deno.serve(async (req) => {
 
     const { error: insertError } = await supabase
       .from("contact_messages")
-      .insert({ name, email, phone: phone || null, subject: subject || null, message });
+      .insert({ name, email, message: message || null, purpose: purpose || null });
 
     if (insertError) {
       console.error("Insert error:", insertError);
@@ -171,8 +171,8 @@ Deno.serve(async (req) => {
           body: JSON.stringify({
             from: "Drae <hello@drae.pro>",
             to: ["draecabatit@gmail.com"],
-            subject: `New Lead: ${subject || "No subject"} — from ${name}`,
-            html: ownerNotificationHTML(name, email, phone, subject, message),
+            subject: `New Lead: ${purpose || "No purpose"} — from ${name}`,
+            html: ownerNotificationHTML(name, email, null, purpose, message || ""),
           }),
         });
         if (!emailRes.ok) {
@@ -216,14 +216,13 @@ Deno.serve(async (req) => {
     const N8N_WEBHOOK_SECRET = Deno.env.get("N8N_WEBHOOK_SECRET");
     if (N8N_WEBHOOK_URL) {
       try {
-        const serviceValue = services && services.length > 0 ? services.join(", ") : (subject || "");
         const n8nRes = await fetch(N8N_WEBHOOK_URL, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             ...(N8N_WEBHOOK_SECRET ? { "x-n8n-secret": N8N_WEBHOOK_SECRET } : {}),
           },
-          body: JSON.stringify({ name, email, phone, message, company: company || "", service: serviceValue }),
+          body: JSON.stringify({ name, email, message: message || "", purpose: purpose || "" }),
         });
         if (!n8nRes.ok) console.error("n8n webhook error:", await n8nRes.text());
         else console.log("n8n webhook sent");

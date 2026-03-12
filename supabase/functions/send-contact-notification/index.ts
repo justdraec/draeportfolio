@@ -148,7 +148,7 @@ Deno.serve(async (req) => {
 
     const { error: insertError } = await supabase
       .from("contact_messages")
-      .insert({ name, email, phone: phone || null, subject: subject || null, message });
+      .insert({ name, email, phone: phone || null, subject: subject || null, message: message || "", purpose: purpose || null });
 
     if (insertError) {
       console.error("Insert error:", insertError);

@@ -133,9 +133,9 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const { name, email, phone, subject, message, company, services } = await req.json();
+    const { name, email, phone, subject, message, company, services, purpose } = await req.json();
 
-    if (!name || !email || !message) {
+    if (!name || !email) {
       return new Response(JSON.stringify({ error: "Missing required fields" }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },

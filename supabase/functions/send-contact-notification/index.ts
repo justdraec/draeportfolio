@@ -171,8 +171,8 @@ Deno.serve(async (req) => {
           body: JSON.stringify({
             from: "Drae <hello@drae.pro>",
             to: ["draecabatit@gmail.com"],
-            subject: `New Lead: ${subject || "No subject"} — from ${name}`,
-            html: ownerNotificationHTML(name, email, phone, subject, message),
+            subject: `New Lead: ${purpose || "No purpose"} — from ${name}`,
+            html: ownerNotificationHTML(name, email, null, purpose, message || ""),
           }),
         });
         if (!emailRes.ok) {

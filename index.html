@@ -21,7 +21,13 @@
         };
         C.Cal.q = C.Cal.q || [];
       })(window, "https://app.cal.com/embed/embed.js", "init");
-  Cal("init", { origin: "https://cal.com" });
+      Cal("init", { origin: "https://cal.com" });
+      Cal("ui", {
+        theme: "dark",
+        styles: { branding: { brandColor: "#c6f135" } },
+        hideEventTypeDetails: false,
+        layout: "month_view"
+      });
     </script>
     <meta name="description" content="Drae Cabatit — AI Automation Specialist">
     <meta name="author" content="Drae Cabatit" />

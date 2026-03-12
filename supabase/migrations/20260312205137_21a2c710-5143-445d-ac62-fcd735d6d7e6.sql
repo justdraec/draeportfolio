@@ -1,1 +1,0 @@
-ALTER TABLE public.contact_messages ADD COLUMN purpose text;

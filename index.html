@@ -6,6 +6,29 @@
     <!-- TODO: Set the document title to the name of your application -->
     <title>Drae Cabatit</title>
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript">
+      (function (C, A, L) {
+        let p = function (a, ar) { a.q.push(ar); };
+        let d = C.document;
+        C.Cal = C.Cal || function () {
+          let cal = C.Cal; let ar = arguments;
+          if (!cal.loaded) {
+            cal.loaded = true;
+            let script = d.createElement("script");
+            script.src = A; script.async = true; d.head.appendChild(script);
+          }
+          p(cal, ar);
+        };
+        C.Cal.q = C.Cal.q || [];
+      })(window, "https://app.cal.com/embed/embed.js", "init");
+      Cal("init", { origin: "https://cal.com" });
+      Cal("ui", {
+        theme: "dark",
+        styles: { branding: { brandColor: "#c6f135" } },
+        hideEventTypeDetails: false,
+        layout: "month_view"
+      });
+    </script>
     <meta name="description" content="Drae Cabatit — AI Automation Specialist">
     <meta name="author" content="Drae Cabatit" />
 

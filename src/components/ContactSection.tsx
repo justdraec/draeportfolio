@@ -55,6 +55,10 @@ const ContactSection = () => {
       if (error) throw error;
 
       // Detect theme and open Cal.com modal
+      const nameValue = formData.name.trim();
+      const emailValue = formData.email.trim();
+      const purposeValue = selectedPurpose;
+
       const isDark =
         document.documentElement.classList.contains("dark") ||
         document.documentElement.getAttribute("data-theme") === "dark";
@@ -65,14 +69,22 @@ const ContactSection = () => {
         hideEventTypeDetails: false,
         layout: "month_view",
       });
-      window.Cal("modal", {
-        calLink: "drae-cabatit/discovery-call",
-        config: {
-          name: formData.name.trim(),
-          email: formData.email.trim(),
-          notes: selectedPurpose,
+
+      window.Cal("on", {
+        action: "linkReady",
+        callback: () => {
+          window.Cal("modal", {
+            calLink: "drae-cabatit/discovery-call",
+            config: {
+              name: nameValue,
+              email: emailValue,
+              notes: purposeValue,
+            },
+          });
         },
       });
+
+      window.Cal("preload", { calLink: "drae-cabatit/discovery-call" });
 
       // Reset form
       setFormData({ name: "", email: "", message: "" });

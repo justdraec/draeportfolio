@@ -8,7 +8,7 @@ const corsHeaders = {
 
 const fontStack = `'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`;
 
-function ownerNotificationHTML(name: string, email: string, phone: string | null, subject: string | null, message: string) {
+function ownerNotificationHTML(name: string, email: string, purpose: string | null, message: string) {
   const row = (label: string, value: string) => `
     <tr>
       <td style="padding:10px 12px;font-family:${fontStack};font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#878787;vertical-align:top;width:100px;">${label}</td>
@@ -45,9 +45,7 @@ function ownerNotificationHTML(name: string, email: string, phone: string | null
             <tr><td colspan="2" style="height:1px;background:#f0f0ec;"></td></tr>
             ${row("Email", `<a href="mailto:${email}" style="color:#121212;text-decoration:underline;">${email}</a>`)}
             <tr><td colspan="2" style="height:1px;background:#f0f0ec;"></td></tr>
-            ${row("Phone", phone || "—")}
-            <tr><td colspan="2" style="height:1px;background:#f0f0ec;"></td></tr>
-            ${row("Subject", subject || "—")}
+            ${row("Purpose", purpose || "—")}
             <tr><td colspan="2" style="height:1px;background:#f0f0ec;"></td></tr>
             ${row("Message", message)}
           </table>
@@ -96,11 +94,8 @@ function autoReplyHTML(name: string) {
           <p style="font-family:${fontStack};font-size:16px;color:#121212;line-height:1.7;margin:0 0 16px;">
             Hey ${firstName}! 👋
           </p>
-          <p style="font-family:${fontStack};font-size:15px;color:#121212;line-height:1.7;margin:0 0 16px;">
-            Thanks for reaching out — I've received your message and I'm excited to look into it. I'll get back to you within <strong>24–48 hours</strong>.
-          </p>
           <p style="font-family:${fontStack};font-size:15px;color:#121212;line-height:1.7;margin:0 0 24px;">
-            In the meantime, feel free to explore some of my recent work and see how I help businesses automate and scale with AI.
+            Thanks for reaching out — I've received your message and I'm excited to look into it.
           </p>
           <!-- CTA -->
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
@@ -171,8 +166,8 @@ Deno.serve(async (req) => {
           body: JSON.stringify({
             from: "Drae <hello@drae.pro>",
             to: ["draecabatit@gmail.com"],
-            subject: `New Lead: ${purpose || "No purpose"} — from ${name}`,
-            html: ownerNotificationHTML(name, email, null, purpose, message || ""),
+            subject: `New Lead: ${purpose || "No subject"} — from ${name}`,
+            html: ownerNotificationHTML(name, email, purpose, message || ""),
           }),
         });
         if (!emailRes.ok) {

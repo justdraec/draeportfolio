@@ -54,37 +54,13 @@ const ContactSection = () => {
 
       if (error) throw error;
 
-      // Detect theme and open Cal.com modal
-      const nameValue = formData.name.trim();
-      const emailValue = formData.email.trim();
-      const purposeValue = selectedPurpose;
-
-      const isDark =
-        document.documentElement.classList.contains("dark") ||
-        document.documentElement.getAttribute("data-theme") === "dark";
-
-      window.Cal("ui", {
-        theme: isDark ? "dark" : "light",
-        styles: { branding: { brandColor: "#D4F53C" } },
-        hideEventTypeDetails: false,
-        layout: "month_view",
-      });
-
-      window.Cal("on", {
-        action: "linkReady",
-        callback: () => {
-          window.Cal("modal", {
-            calLink: "drae-cabatit/discovery-call",
-            config: {
-              name: nameValue,
-              email: emailValue,
-              notes: purposeValue,
-            },
-          });
-        },
-      });
-
-      window.Cal("preload", { calLink: "drae-cabatit/discovery-call" });
+      // Open Cal.com booking page with prefilled data
+      const calUrl = new URL("https://cal.com/drae-cabatit/discovery-call");
+      calUrl.searchParams.set("name", formData.name.trim());
+      calUrl.searchParams.set("email", formData.email.trim());
+      calUrl.searchParams.set("notes", selectedPurpose);
+      calUrl.searchParams.set("layout", "month_view");
+      window.open(calUrl.toString(), "_blank", "noopener,noreferrer");
 
       // Reset form
       setFormData({ name: "", email: "", message: "" });

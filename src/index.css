@@ -447,38 +447,11 @@
   border-color: #121212 !important;
 }
 
-/* ── Contact container width transition ── */
-.contact-container {
-  transition: max-width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* ── Contact grid layout transitions ── */
+/* ── Contact grid layout ── */
 @media (min-width: 1024px) {
-  .contact-grid-default {
-    grid-template-columns: 1fr 1fr 0fr !important;
-  }
   .contact-grid-expanded {
     grid-template-columns: 0.7fr 1fr 1.8fr !important;
   }
-  .contact-grid-default,
-  .contact-grid-expanded {
-    transition: grid-template-columns 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-}
-
-/* ── Cal.com calendar column slide ── */
-.cal-column {
-  transition: opacity 0.5s ease, max-height 0.7s ease;
-}
-.contact-grid-default .cal-embed-container {
-  transform: translateX(40px);
-  opacity: 0;
-}
-.contact-grid-expanded .cal-embed-container {
-  transform: translateX(0);
-  opacity: 1;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-              opacity 0.5s ease 0.2s;
 }
 
 /* ── Cal.com inline embed container — Dark mode ── */

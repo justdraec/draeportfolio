@@ -19,7 +19,6 @@ const ContactSection = () => {
   const [submitting, setSubmitting] = useState(false);
   const [selectedPurpose, setSelectedPurpose] = useState<string | null>(null);
   const [bookingError, setBookingError] = useState(false);
-  const [showCalendar, setShowCalendar] = useState(false);
   const [timeSelected, setTimeSelected] = useState(false);
   const calInitialized = useRef(false);
   const { toast } = useToast();
@@ -38,14 +37,9 @@ const ContactSection = () => {
     formData.message.trim()
   );
 
+  // Initialize Cal.com inline embed on mount
   useEffect(() => {
-    if (allFieldsFilled && !showCalendar) {
-      setShowCalendar(true);
-    }
-  }, [allFieldsFilled, showCalendar]);
-
-  useEffect(() => {
-    if (!showCalendar || calInitialized.current) return;
+    if (calInitialized.current) return;
     calInitialized.current = true;
 
     const isDark =
@@ -64,9 +58,6 @@ const ContactSection = () => {
         elementOrSelector: "#cal-inline-embed",
         calLink: "drae-cabatit/discovery-call",
         config: {
-          name: formData.name.trim(),
-          email: formData.email.trim(),
-          notes: selectedPurpose || "",
           layout: "month_view",
         },
       });
@@ -83,7 +74,7 @@ const ContactSection = () => {
         toast({ title: "Booked!", description: "Your discovery call has been scheduled successfully." });
       },
     });
-  }, [showCalendar]);
+  }, []);
 
   const handleBookCall = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -128,7 +119,7 @@ const ContactSection = () => {
     <section id="contact" className="contact-section py-24 relative overflow-hidden">
       <div
         className="mx-auto px-6 relative z-10 contact-container"
-        style={{ maxWidth: showCalendar ? 1800 : 1400 }}
+        style={{ maxWidth: 1800 }}
       >
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={stagger} className="mb-12">
           <motion.div variants={fadeUp}>
@@ -136,7 +127,7 @@ const ContactSection = () => {
           </motion.div>
         </motion.div>
 
-        <div className={`grid grid-cols-1 gap-8 lg:gap-12 ${showCalendar ? "contact-grid-expanded" : "contact-grid-default"}`}>
+        <div className="grid grid-cols-1 gap-8 lg:gap-12 contact-grid-expanded">
           {/* Left Column — Info */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={stagger} className="flex flex-col">
             <motion.p variants={fadeUp} className="text-[17px] text-foreground leading-relaxed max-w-md mb-8">
@@ -226,13 +217,7 @@ const ContactSection = () => {
           </motion.form>
 
           {/* Right Column — Cal.com Inline Calendar */}
-          <div
-            className={`overflow-hidden cal-column ${
-              showCalendar
-                ? "opacity-100"
-                : "opacity-0 pointer-events-none max-h-0 lg:max-h-none"
-            }`}
-          >
+          <div className="overflow-hidden cal-column">
             <div
               id="cal-inline-embed"
               className="cal-embed-container"

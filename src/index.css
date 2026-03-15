@@ -446,3 +446,82 @@
 [data-theme="light"] .contact-section textarea:focus {
   border-color: #121212 !important;
 }
+
+/* ── Contact container width transition ── */
+.contact-container {
+  transition: max-width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Contact grid layout transitions ── */
+@media (min-width: 1024px) {
+  .contact-grid-default {
+    grid-template-columns: 1fr 1fr 0fr !important;
+  }
+  .contact-grid-expanded {
+    grid-template-columns: 0.7fr 1fr 1.8fr !important;
+  }
+  .contact-grid-default,
+  .contact-grid-expanded {
+    transition: grid-template-columns 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* ── Cal.com calendar column slide ── */
+.cal-column {
+  transition: opacity 0.5s ease, max-height 0.7s ease;
+}
+.contact-grid-default .cal-embed-container {
+  transform: translateX(40px);
+  opacity: 0;
+}
+.contact-grid-expanded .cal-embed-container {
+  transform: translateX(0);
+  opacity: 1;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.5s ease 0.2s;
+}
+
+/* ── Cal.com inline embed container — Dark mode ── */
+.cal-embed-container {
+  border: 1px solid rgba(212, 245, 60, 0.4);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  min-height: 580px;
+  background: #121212;
+}
+
+/* ── Cal.com inline embed container — Light mode ── */
+[data-theme="light"] .cal-embed-container {
+  border-color: rgba(18, 18, 18, 0.4);
+  background: #F9F6EE;
+}
+
+/* ── Book a Call button glow — Dark mode ── */
+.contact-send-button.btn-glow {
+  background-color: #D4F53C !important;
+  color: #121212 !important;
+  box-shadow: 0 0 24px rgba(212, 245, 60, 0.4);
+  animation: btn-glow-pulse 2s ease-in-out infinite;
+}
+.contact-send-button.btn-glow:hover {
+  box-shadow: 0 0 40px rgba(212, 245, 60, 0.6) !important;
+}
+@keyframes btn-glow-pulse {
+  0%, 100% { box-shadow: 0 0 24px rgba(212, 245, 60, 0.4); }
+  50% { box-shadow: 0 0 40px rgba(212, 245, 60, 0.6); }
+}
+
+/* ── Book a Call button glow — Light mode ── */
+[data-theme="light"] .contact-send-button.btn-glow {
+  background-color: #121212 !important;
+  color: #FBFBF9 !important;
+  box-shadow: 0 0 24px rgba(18, 18, 18, 0.3);
+  animation: btn-glow-pulse-light 2s ease-in-out infinite;
+}
+[data-theme="light"] .contact-send-button.btn-glow:hover {
+  box-shadow: 0 0 40px rgba(18, 18, 18, 0.5) !important;
+}
+@keyframes btn-glow-pulse-light {
+  0%, 100% { box-shadow: 0 0 24px rgba(18, 18, 18, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(18, 18, 18, 0.5); }
+}

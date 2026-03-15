@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -19,8 +19,6 @@ const ContactSection = () => {
   const [submitting, setSubmitting] = useState(false);
   const [selectedPurpose, setSelectedPurpose] = useState<string | null>(null);
   const [bookingError, setBookingError] = useState(false);
-  const [timeSelected, setTimeSelected] = useState(false);
-  const calInitialized = useRef(false);
   const { toast } = useToast();
   const { getContent } = useSiteContent();
 
@@ -29,52 +27,6 @@ const ContactSection = () => {
   const email = getContent("contact", "email", "draecabatit@gmail.com");
   const linkedinUrl = getContent("contact", "linkedin_url", "https://www.linkedin.com/in/audrey-james-cabatit-252453240/");
   const linkedinLabel = getContent("contact", "linkedin_label", "linkedin.com/in/drae");
-
-  const allFieldsFilled = !!(
-    formData.name.trim() &&
-    formData.email.trim() &&
-    selectedPurpose &&
-    formData.message.trim()
-  );
-
-  // Initialize Cal.com inline embed on mount
-  useEffect(() => {
-    if (calInitialized.current) return;
-    calInitialized.current = true;
-
-    const isDark =
-      document.documentElement.classList.contains("dark") ||
-      document.documentElement.getAttribute("data-theme") === "dark";
-
-    window.Cal("ui", {
-      theme: isDark ? "dark" : "light",
-      styles: { branding: { brandColor: "#D4F53C" } },
-      hideEventTypeDetails: false,
-      layout: "month_view",
-    });
-
-    requestAnimationFrame(() => {
-      window.Cal("inline", {
-        elementOrSelector: "#cal-inline-embed",
-        calLink: "drae-cabatit/discovery-call",
-        config: {
-          layout: "month_view",
-        },
-      });
-    });
-
-    window.Cal("on", {
-      action: "__routeChanged",
-      callback: () => setTimeSelected(true),
-    });
-
-    window.Cal("on", {
-      action: "bookingSuccessful",
-      callback: () => {
-        toast({ title: "Booked!", description: "Your discovery call has been scheduled successfully." });
-      },
-    });
-  }, []);
 
   const handleBookCall = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -102,8 +54,15 @@ const ContactSection = () => {
 
       if (error) throw error;
 
-      toast({ title: "Sent!", description: "Your contact information has been submitted." });
+      // Open Cal.com booking page with prefilled data
+      const calUrl = new URL("https://cal.com/drae-cabatit/discovery-call");
+      calUrl.searchParams.set("name", formData.name.trim());
+      calUrl.searchParams.set("email", formData.email.trim());
+      calUrl.searchParams.set("notes", selectedPurpose);
+      calUrl.searchParams.set("layout", "month_view");
+      window.open(calUrl.toString(), "_blank", "noopener,noreferrer");
 
+      // Reset form
       setFormData({ name: "", email: "", message: "" });
       setSelectedPurpose(null);
     } catch {
@@ -113,21 +72,16 @@ const ContactSection = () => {
     }
   };
 
-  const buttonReady = allFieldsFilled && timeSelected;
-
   return (
     <section id="contact" className="contact-section py-24 relative overflow-hidden">
-      <div
-        className="mx-auto px-6 relative z-10 contact-container"
-        style={{ maxWidth: 1800 }}
-      >
+      <div className="container mx-auto px-6 relative z-10">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={stagger} className="mb-12">
           <motion.div variants={fadeUp}>
             <SectionLabel label="Contact" />
           </motion.div>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-8 lg:gap-12 contact-grid-expanded">
+        <div className="grid lg:grid-cols-2 gap-12">
           {/* Left Column — Info */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={stagger} className="flex flex-col">
             <motion.p variants={fadeUp} className="text-[17px] text-foreground leading-relaxed max-w-md mb-8">
@@ -149,7 +103,7 @@ const ContactSection = () => {
             </motion.div>
           </motion.div>
 
-          {/* Middle Column — Form */}
+          {/* Right Column — Form */}
           <motion.form
             onSubmit={handleBookCall}
             initial="hidden"
@@ -200,29 +154,13 @@ const ContactSection = () => {
 
             {/* Book a Call button */}
             <motion.div variants={fadeUp}>
-              <motion.button
-                type="submit"
-                disabled={submitting}
-                whileHover={{ scale: 1.02, y: -2 }}
-                whileTap={{ scale: 0.97 }}
-                className={`contact-send-button w-full py-4 rounded-lg text-sm font-semibold uppercase tracking-[2px] transition-all duration-500 disabled:opacity-50 ${
-                  buttonReady
-                    ? "btn-glow"
-                    : `bg-primary text-primary-foreground hover:bg-[hsl(var(--neon-hover))] hover:shadow-[0_12px_32px_hsl(var(--primary)/0.35)] ${!selectedPurpose ? "opacity-60" : ""}`
-                }`}
-              >
+              <motion.button type="submit" disabled={submitting} whileHover={{ scale: 1.02, y: -2 }} whileTap={{ scale: 0.97 }} className={`contact-send-button w-full bg-primary text-primary-foreground py-4 rounded-lg text-sm font-semibold uppercase tracking-[2px] hover:bg-[hsl(var(--neon-hover))] hover:shadow-[0_12px_32px_hsl(var(--primary)/0.35)] transition-all duration-300 disabled:opacity-50 ${
+                !selectedPurpose ? "opacity-60" : ""
+              }`}>
                 {submitting ? "Sending..." : "Book a Call"}
               </motion.button>
             </motion.div>
           </motion.form>
-
-          {/* Right Column — Cal.com Inline Calendar */}
-          <div className="overflow-hidden cal-column">
-            <div
-              id="cal-inline-embed"
-              className="cal-embed-container"
-            />
-          </div>
         </div>
       </div>
     </section>

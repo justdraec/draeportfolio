@@ -189,10 +189,13 @@ const ProjectsEditor = () => {
   const { toast } = useToast();
 
   const defaultProjects = [
-    { id: "opportunity-surfacer", tag: "Lead Gen · Recruitment", title: "Opportunity Surfacer RAG Agent", impact: "Hours of daily research → fully automated pipeline", client: "", challenge: "", solution: [] as string[], result: "", techPills: ["n8n", "Apify", "Pinecone", "OpenAI", "Sheets"], workflowImage: "" },
-    { id: "smart-inbox", tag: "Operations · Communication", title: "Smart Inbox Manager", impact: "3+ hrs/day → under 30 min · 25 hrs/week saved", client: "", challenge: "", solution: [] as string[], result: "", techPills: ["n8n", "Outlook", "OpenAI", "RAG"], workflowImage: "" },
-    { id: "voice-agent", tag: "Lead Gen · Sales", title: "AI Lead Qualifier + Voice Caller", impact: "Eliminated the follow-up gap · 100% qualified pipeline", client: "", challenge: "", solution: [] as string[], result: "", techPills: ["Make", "Gemini", "VAPI", "Sheets", "Airtable"], workflowImage: "" },
-    { id: "website-scraper", tag: "Lead Gen · Data", title: "Business Website Scraper & Lead Engine", impact: "Manual prospecting → automated lead lists with enriched data", client: "", challenge: "", solution: [] as string[], result: "", techPills: ["n8n", "Apify", "OpenAI", "Sheets"], workflowImage: "" },
+    { id: "opportunity-surfacer", tag: "Lead Gen · Recruitment", title: "Opportunity Surfacer RAG Agent", impact: "Hours of daily research → fully automated pipeline", client: "", challenge: "", logic: "", solution: [] as string[], result: "", techPills: ["n8n", "Apify", "Pinecone", "OpenAI", "Sheets"], workflowImage: "" },
+    { id: "smart-inbox", tag: "Operations · Communication", title: "Smart Inbox Manager", impact: "3+ hrs/day → under 30 min · 25 hrs/week saved", client: "", challenge: "", logic: "", solution: [] as string[], result: "", techPills: ["n8n", "Outlook", "OpenAI", "RAG"], workflowImage: "" },
+    { id: "client-portal", tag: "Client Portal · Real Estate", title: "Buyer & Homeowner Portal", impact: "Manual buyer updates → a 24/7 self-serve portal", client: "", challenge: "", logic: "", solution: [] as string[], result: "", techPills: ["Softr", "Airtable", "Make", "Resend"], workflowImage: "" },
+    { id: "claude-ops", tag: "AI Delivery System · Claude Code", title: "Claude Code AI Ops Layer", impact: "Hours of delivery overhead → single commands", client: "", challenge: "", logic: "", solution: [] as string[], result: "", techPills: ["Claude Code", "Make", "Airtable", "Notion"], workflowImage: "" },
+    { id: "settlement-journey", tag: "Settlement Automation · Make.com", title: "Settlement Journey Automation", impact: "Manual settlement coordination → hands-off pipeline", client: "", challenge: "", logic: "", solution: [] as string[], result: "", techPills: ["Make", "Airtable", "Resend"], workflowImage: "" },
+    { id: "walkthrough-coordination", tag: "Scheduling Automation · Make.com", title: "Walkthrough & Trade Coordination", impact: "Manual booking & reminders → a self-running scheduler", client: "", challenge: "", logic: "", solution: [] as string[], result: "", techPills: ["Make", "Airtable", "Resend"], workflowImage: "" },
+    { id: "handover-defects", tag: "Post-Handover Automation · Make.com", title: "Handover, Defects & Onboarding", impact: "Ad-hoc post-handover tracking → defined automated flows", client: "", challenge: "", logic: "", solution: [] as string[], result: "", techPills: ["Make", "Airtable", "Resend"], workflowImage: "" },
   ];
 
   const [projects, setProjects] = useState(defaultProjects);
@@ -232,7 +235,8 @@ const ProjectsEditor = () => {
               <Field label="Tag" value={p.tag} onChange={(v) => update(i, "tag", v)} />
               <Field label="Impact" value={p.impact} onChange={(v) => update(i, "impact", v)} />
               <Field label="Client" value={p.client} onChange={(v) => update(i, "client", v)} multiline />
-              <Field label="Challenge" value={p.challenge} onChange={(v) => update(i, "challenge", v)} multiline />
+              <Field label="Logic" value={p.logic || ""} onChange={(v) => update(i, "logic", v)} multiline />
+              <Field label="Problem" value={p.challenge} onChange={(v) => update(i, "challenge", v)} multiline />
               <div>
                 <label className="text-xs text-muted-foreground uppercase tracking-wider mb-1 block">Solution Steps (one per line)</label>
                 <textarea
@@ -270,10 +274,10 @@ const AboutEditor = () => {
     setShortBio(getContent("about", "short_bio", "I came from HR and social media, two worlds built entirely on repetitive, manual tasks. When I discovered I could automate those same tasks with AI, I stopped just doing the work and started building the systems that do it. Now I wire up n8n workflows, connect AI APIs, and ship automation that actually runs in production for real businesses."));
     setSections(
       getContent("about", "sections", [
-        { heading: "How It Started", text: "" },
-        { heading: "How I Learned", text: "" },
-        { heading: "Why I Love This", text: "" },
-        { heading: "What I'm Building Toward", text: "" },
+        { heading: "How It Started", text: "I didn't come from engineering. I studied Human Resource Management and did social media management for a while after — and both are pure repetitive work if you do them the traditional way. I was good at it, but I kept thinking: there has to be a better way to do this.\n\nThen I stumbled into AI automation. I don't even remember exactly what I watched or read first, but the moment I saw a workflow do something I used to spend hours on, I couldn't stop. I stayed up late just figuring out how things connected — not because I had to, but because I wanted to." },
+        { heading: "How I Learned", text: "I didn't take a course and follow a curriculum. I learned by building. My first real project was a mess: broken connections, bad JSON, logic that only made sense in my head. But I fixed it, and when it finally ran, I understood things no tutorial could teach me.\n\nI rebuilt workflows from scratch whenever I got stuck, debugged until 3 AM, and documented my failures so I wouldn't repeat them. Every project added a new layer — Apify for scraping, Pinecone and RAG for memory, OpenAI for reasoning, VAPI for voice, Supabase and Airtable for data, n8n and Make.com for orchestration. Then I moved into Claude Code, building custom AI agents and full web apps, and shipped an entire client portal end to end. Piece by piece, I built a real skill set out of real problems." },
+        { heading: "Why I Love This", text: "What got me hooked wasn't the tech. It was the outcome. A business owner telling me they got 25 hours a week back because of something I built. A workflow qualifying a hundred leads overnight without a human touching it. A portal that quietly shows every customer exactly where they stand while everyone sleeps. That feeling of building something that genuinely works is what keeps me going.\n\nI'm still learning, and I look things up constantly. But what matters isn't memorizing syntax — it's knowing how to think through a problem and where to find the answer. That's what makes a builder, not a memorizer." },
+        { heading: "What I'm Building Toward", text: "I want to be the person small and mid-sized businesses call when they're drowning in manual work and don't know where to start with AI — not a consultant who gives advice, but a builder who delivers systems that run on their own.\n\nNow I'm going deeper into agentic AI and Claude Code — not just single workflows, but whole operating layers: agents that build, verify, document, and run the work themselves. Every project is another proof point that this is real, that I can deliver, and that AI automation isn't a buzzword. It's how the best small teams are going to operate." },
       ])
     );
     setSocialLinks(

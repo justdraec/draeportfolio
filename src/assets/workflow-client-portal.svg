@@ -1,0 +1,59 @@
+<svg width="1200" height="700" viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Buyer and homeowner portal architecture">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#151515"/>
+      <stop offset="1" stop-color="#0a0a0a"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+      <path d="M0,0 L8,5 L0,10 z" fill="#D4F53C"/>
+    </marker>
+    <style>text{font-family:'Inter','Segoe UI',system-ui,Arial,sans-serif}</style>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="698" rx="20" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1198" height="698" rx="20" fill="none" stroke="#222" stroke-width="2"/>
+
+  <text x="64" y="74" fill="#D4F53C" font-size="17" font-weight="700" letter-spacing="3">SOFTR + AIRTABLE · CLIENT PORTAL</text>
+  <text x="64" y="116" fill="#FBFBF9" font-size="36" font-weight="700">Buyer &amp; Homeowner Portal</text>
+
+  <!-- Airtable -->
+  <rect x="64" y="300" width="250" height="170" rx="14" fill="#181818" stroke="#2c2c2c" stroke-width="1.5"/>
+  <text x="189" y="350" text-anchor="middle" fill="#FBFBF9" font-size="23" font-weight="700">Airtable</text>
+  <text x="189" y="382" text-anchor="middle" fill="#8a8a8a" font-size="15">Operational database</text>
+  <text x="189" y="412" text-anchor="middle" fill="#8a8a8a" font-size="14">buyers · units</text>
+  <text x="189" y="434" text-anchor="middle" fill="#8a8a8a" font-size="14">milestones · documents</text>
+
+  <!-- Softr portal panel -->
+  <rect x="400" y="180" width="470" height="385" rx="16" fill="#161616" stroke="#D4F53C" stroke-width="2"/>
+  <text x="424" y="226" fill="#FBFBF9" font-size="25" font-weight="700">Softr Portal</text>
+  <text x="424" y="252" fill="#8a8a8a" font-size="15">A personalized, per-buyer journey</text>
+
+  <rect x="424" y="272" width="422" height="62" rx="10" fill="#1f1f1f" stroke="#2e2e2e" stroke-width="1"/>
+  <text x="442" y="300" fill="#ededed" font-size="17" font-weight="600">Pre-settlement</text>
+  <text x="442" y="322" fill="#8a8a8a" font-size="14">build progress · settlement countdown</text>
+
+  <rect x="424" y="344" width="422" height="62" rx="10" fill="#1f1f1f" stroke="#2e2e2e" stroke-width="1"/>
+  <text x="442" y="372" fill="#ededed" font-size="17" font-weight="600">Post-settlement</text>
+  <text x="442" y="394" fill="#8a8a8a" font-size="14">home manual · defect reporting · warranty</text>
+
+  <rect x="424" y="416" width="422" height="56" rx="10" fill="#1f1f1f" stroke="#2e2e2e" stroke-width="1"/>
+  <text x="442" y="440" fill="#ededed" font-size="15" font-weight="600">Document center</text>
+  <text x="442" y="460" fill="#8a8a8a" font-size="13">Settlement · Legal · Construction · Handover · Walkthrough</text>
+
+  <circle cx="434" cy="506" r="6" fill="#D4F53C"/>
+  <text x="450" y="512" fill="#D4F53C" font-size="15" font-weight="600">Strict per-buyer data isolation</text>
+
+  <!-- Make + Resend -->
+  <rect x="950" y="300" width="190" height="170" rx="14" fill="#181818" stroke="#2c2c2c" stroke-width="1.5"/>
+  <text x="1045" y="352" text-anchor="middle" fill="#FBFBF9" font-size="21" font-weight="700">Make.com</text>
+  <text x="1045" y="380" text-anchor="middle" fill="#8a8a8a" font-size="15">+ Resend</text>
+  <text x="1045" y="416" text-anchor="middle" fill="#8a8a8a" font-size="14">triggered emails</text>
+  <text x="1045" y="436" text-anchor="middle" fill="#8a8a8a" font-size="14">&amp; alerts</text>
+
+  <!-- arrows -->
+  <line x1="314" y1="385" x2="396" y2="375" stroke="#D4F53C" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="316" y="362" fill="#8a8a8a" font-size="13">reads on load</text>
+
+  <line x1="870" y1="375" x2="946" y2="385" stroke="#D4F53C" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="876" y="362" fill="#8a8a8a" font-size="13">actions</text>
+</svg>

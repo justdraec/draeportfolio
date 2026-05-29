@@ -17,19 +17,19 @@ const fadeUp = {
 const defaultAboutSections = [
   {
     heading: "How It Started",
-    text: "I didn't come from engineering. I studied Human Resource Management and briefly did social media management after and both are repetitive work if you're doing them the traditional way. I was good at it, but I kept thinking: there has to be a better way to do this.\n\nThen I stumbled into AI automation. I don't even remember exactly what I watched or read first, but the moment I saw a workflow automate something I used to spend hours doing, I couldn't stop. I stayed up late just figuring out how things connected. Not because I had to. Because I wanted to.",
+    text: "I didn't come from engineering. I studied Human Resource Management and did social media management for a while after — and both are pure repetitive work if you do them the traditional way. I was good at it, but I kept thinking: there has to be a better way to do this.\n\nThen I stumbled into AI automation. I don't even remember exactly what I watched or read first, but the moment I saw a workflow do something I used to spend hours on, I couldn't stop. I stayed up late just figuring out how things connected — not because I had to, but because I wanted to.",
   },
   {
     heading: "How I Learned",
-    text: "I didn't take a course and follow a curriculum. I learned by building. My first real project was a mess: broken connections, bad JSON, logic that only made sense in my head. But I fixed it. And when it finally ran, I understood things no tutorial could teach me.\n\nI rebuilt workflows from scratch whenever I got stuck. I debugged until 3 AM. I documented my failures so I could avoid them the next time. Every project I built added a new layer to what I knew: Apify for scraping, Pinecone for vector storage, OpenAI for reasoning, VAPI for voice, Supabase for data. Piece by piece, I built a real skill set out of real problems.",
+    text: "I didn't take a course and follow a curriculum. I learned by building. My first real project was a mess: broken connections, bad JSON, logic that only made sense in my head. But I fixed it, and when it finally ran, I understood things no tutorial could teach me.\n\nI rebuilt workflows from scratch whenever I got stuck, debugged until 3 AM, and documented my failures so I wouldn't repeat them. Every project added a new layer — Apify for scraping, Pinecone and RAG for memory, OpenAI for reasoning, VAPI for voice, Supabase and Airtable for data, n8n and Make.com for orchestration. Then I moved into Claude Code, building custom AI agents and full web apps, and shipped an entire client portal end to end. Piece by piece, I built a real skill set out of real problems.",
   },
   {
     heading: "Why I Love This",
-    text: "What got me hooked wasn't the tech. It was the outcome. Watching a business owner tell me they saved 25 hours a week because of something I built. Seeing a workflow qualify 100 leads overnight without a single human touching it. That feeling of building something that actually works, that runs in the background while people sleep. That's what keeps me going.\n\nI'm still learning. My memory isn't perfect, and I have to look things up constantly. But I've learned that what matters isn't memorizing syntax. It's knowing how to think through a problem and knowing where to find the answer. That's what makes a builder, not a memorizer.",
+    text: "What got me hooked wasn't the tech. It was the outcome. A business owner telling me they got 25 hours a week back because of something I built. A workflow qualifying a hundred leads overnight without a human touching it. A portal that quietly shows every customer exactly where they stand while everyone sleeps. That feeling of building something that genuinely works is what keeps me going.\n\nI'm still learning, and I look things up constantly. But what matters isn't memorizing syntax — it's knowing how to think through a problem and where to find the answer. That's what makes a builder, not a memorizer.",
   },
   {
     heading: "What I'm Building Toward",
-    text: "I want to be the person small and mid-sized businesses call when they're drowning in manual work and don't know where to start with AI. Not a consultant who gives advice, but a builder who delivers systems. Every project I take on is another proof point that this works, that I can deliver, and that AI automation isn't just a buzzword. It's a real solution.",
+    text: "I want to be the person small and mid-sized businesses call when they're drowning in manual work and don't know where to start with AI — not a consultant who gives advice, but a builder who delivers systems that run on their own.\n\nNow I'm going deeper into agentic AI and Claude Code — not just single workflows, but whole operating layers: agents that build, verify, document, and run the work themselves. Every project is another proof point that this is real, that I can deliver, and that AI automation isn't a buzzword. It's how the best small teams are going to operate.",
   },
 ];
 
@@ -151,7 +151,17 @@ const AboutSection = () => {
     "short_bio",
     "I came from HR and social media, two worlds built entirely on repetitive, manual tasks. When I discovered I could automate those same tasks with AI, I stopped just doing the work and started building the systems that do it. Now I wire up n8n workflows, connect AI APIs, and ship automation that actually runs in production for real businesses.",
   );
-  const sections = getContent("about", "sections", defaultAboutSections);
+  // CMS may store the section headings with blank text (the admin's prior default).
+  // Fall back to the written copy for any section whose text was left empty, so the
+  // About reads complete even before the CMS entry is filled in.
+  const cmsSections = getContent("about", "sections", defaultAboutSections);
+  const sections = (Array.isArray(cmsSections) && cmsSections.length ? cmsSections : defaultAboutSections).map(
+    (s: { heading?: string; text?: string }, i: number) => {
+      if (s?.text && s.text.trim()) return { heading: s.heading ?? "", text: s.text };
+      const fallback = defaultAboutSections.find((d) => d.heading === s?.heading) ?? defaultAboutSections[i];
+      return { heading: s?.heading ?? fallback?.heading ?? "", text: fallback?.text ?? "" };
+    },
+  );
   const socialLinks = getContent("about", "social_links", {
     instagram: "#",
     linkedin: "https://www.linkedin.com/in/audrey-james-cabatit-252453240/",

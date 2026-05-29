@@ -4,9 +4,22 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import SectionLabel from "./SectionLabel";
 import workflowInboxManager from "@/assets/workflow-inbox-manager.png";
-import workflowVoiceAgent from "@/assets/workflow-voice-agent.png";
-import workflowMarketScraper from "@/assets/workflow-market-scraper.png";
 import workflowOpportunitySurfacer from "@/assets/workflow-opportunity-surfacer.png";
+import workflowClientPortal from "@/assets/workflow-client-portal.svg";
+import workflowClaudeOps from "@/assets/workflow-claude-ops.svg";
+import workflowSettlementJourney from "@/assets/workflow-settlement-journey.svg";
+import workflowWalkthrough from "@/assets/workflow-walkthrough.svg";
+import workflowHandoverDefects from "@/assets/workflow-handover-defects.svg";
+import scnWtBooking from "@/assets/scn-walkthrough-booking-confirmation.png";
+import scnWt48 from "@/assets/scn-walkthrough-48h-reminder.png";
+import scnWt24 from "@/assets/scn-walkthrough-24h-reminder.png";
+import scnWtTrade from "@/assets/scn-walkthrough-trade-notification.png";
+import scnDefPass from "@/assets/scn-defect-pass-action-webhook.png";
+import scnDefUndo from "@/assets/scn-defect-undo-branch.png";
+import scnDefNumber from "@/assets/scn-defect-auto-numbering.png";
+import scnPortalDashboard from "@/assets/scn-portal-dashboard.png";
+import scnPortalSignin from "@/assets/scn-portal-signin.png";
+import scnSettlementLetter from "@/assets/scn-settlement-letter.png";
 import { useSiteContent } from "@/hooks/useSiteContent";
 
 interface Project {
@@ -14,13 +27,15 @@ interface Project {
   tag: string;
   title: string;
   impact: string;
-  iconType: "funnel" | "mic" | "stack" | "sync";
+  iconType: "funnel" | "mic" | "stack" | "sync" | "grid" | "spark";
   client: string;
+  logic: string;
   challenge: string;
   solution: string[];
   result: string;
   workflowImage: string;
   techPills: string[];
+  gallery?: { src: string; caption: string }[];
 }
 
 const defaultProjects: Project[] = [
@@ -29,6 +44,7 @@ const defaultProjects: Project[] = [
     tag: "Lead Gen · Recruitment",
     title: "Opportunity Surfacer RAG Agent",
     impact: "Hours of daily research → fully automated pipeline",
+    logic: "Lead-finding is really a daily filter problem, not a person scrolling. So the system scrapes broadly, then a memory-backed AI qualifier decides what's worth surfacing — the human only ever opens a short, pre-vetted list instead of hunting through hundreds of posts.",
     iconType: "funnel",
     workflowImage: workflowOpportunitySurfacer,
     techPills: ["n8n", "Apify", "Pinecone", "OpenAI", "Sheets"],
@@ -48,6 +64,7 @@ const defaultProjects: Project[] = [
     tag: "Operations · Communication",
     title: "Smart Inbox Manager",
     impact: "3+ hrs/day → under 30 min · 25 hrs/week saved",
+    logic: "Mirror how a sharp executive assistant triages: strip the noise first, classify what's left by intent, then pre-draft the replies in the owner's own voice. The human is left with minutes of judgment instead of hours of sorting.",
     iconType: "stack",
     workflowImage: workflowInboxManager,
     techPills: ["n8n", "Outlook", "OpenAI", "RAG"],
@@ -63,41 +80,117 @@ const defaultProjects: Project[] = [
     result: "Scott went from spending 3+ hours a day managing his inbox to under 30 minutes. The system saves him 25 hours per week, time he now spends on client strategy and business development instead of email triage. More importantly, no high-value prospect goes unanswered. The AI catches them first, drafts a reply, and surfaces it for Scott's quick review, keeping response time fast and tone consistent.",
   },
   {
-    id: "voice-agent",
-    tag: "Lead Gen · Sales",
-    title: "AI Lead Qualifier + Voice Caller",
-    impact: "Eliminated the follow-up gap · 100% qualified pipeline",
-    iconType: "mic",
-    workflowImage: workflowVoiceAgent,
-    techPills: ["Make", "Gemini", "VAPI", "Sheets", "Airtable"],
-    client: "Personal Project. Built as a proof-of-concept to show what AI voice agent automation can do for service-based businesses running inbound lead qualification.",
-    challenge: "Service-based businesses lose deals in the gap between a lead filling out a form and a sales rep actually reaching them. The average response time for inbound leads is over 5 hours, and by that point most prospects have already moved on. When sales reps do reach out, they spend the first half of every call just gathering basic qualification data before they can have a real conversation.",
-    solution: [
-      "Instant Trigger. The moment a prospect fills out an inquiry or booking form, Make.com detects the submission and immediately kicks off the workflow.",
-      "AI Voice Call via VAPI. Within seconds, VAPI's voice agent calls the prospect's submitted phone number. The agent introduces itself as a representative, confirms their interest, and moves into a scripted but natural-sounding qualification conversation.",
-      "Structured Qualification Conversation. The AI agent probes three key areas: Pain Points (what challenges are they facing?), Scope of Work (what outcomes are they looking for?), and Budget (do they have a realistic budget aligned with the service?). The agent listens, adapts follow-ups, and handles common objections naturally.",
-      "Post-Call Intelligence. Once the call ends, the full transcript is passed through an OpenAI module that extracts structured data, scores the lead against the qualification criteria, and generates a concise call summary with key takeaways.",
-      "CRM Routing and Notification. The lead is saved to an Airtable database with a Qualified or Not Qualified tag, full call transcript, extracted data points, and AI-generated summary. The sales team gets an instant notification with everything they need to take action.",
+    id: "client-portal",
+    tag: "Client Portal · Real Estate",
+    title: "Buyer & Homeowner Portal",
+    impact: "Manual buyer updates → a 24/7 self-serve portal",
+    logic: "One record per buyer in Airtable drives a single, stage-aware portal — the same screens show build progress before settlement and a home manual after — so each buyer always sees exactly what matters now, and the team works from one source of truth instead of scattered spreadsheets and email.",
+    iconType: "grid",
+    workflowImage: workflowClientPortal,
+    techPills: ["Softr", "Airtable", "Make", "Resend"],
+    gallery: [
+      { src: scnPortalDashboard, caption: "The buyer dashboard — the frontend buyers log into, showing current step, documents, and walkthrough status. This is what the Make.com scenarios below quietly keep up to date." },
+      { src: scnPortalSignin, caption: "Secure, branded buyer sign-in to the portal" },
     ],
-    result: "This system eliminates the follow-up gap entirely. Every new inquiry gets a call within seconds, gets qualified on the spot, and arrives in the CRM pre-scored and pre-summarized. Sales teams stop spending time on dead-end calls and start every conversation with context, intent data, and a clear signal on whether to move forward.",
+    client: "A New Zealand residential property developer delivering a multi-lot coastal housing development. Client name withheld under NDA.",
+    challenge: "The developer was managing every buyer's journey by hand. Settlement documents, build-progress updates, and walkthrough scheduling all lived in spreadsheets and email threads, so buyers had no single place to see where their purchase stood. The team fielded a constant stream of 'where's my settlement letter?' and 'when's my walkthrough?' calls. As the development filled up, the manual approach didn't scale and important updates slipped through the cracks.",
+    solution: [
+      "Private Portal on Softr + Airtable. Built a secure buyer portal in Softr backed by an Airtable operational database (projects, units, buyers, milestones, documents), so each buyer signs in to a journey personalized to their exact unit.",
+      "Stage-Aware Experience. Pre-settlement buyers see live build progress and a settlement countdown. The moment they settle, the same portal flips to a homeowner view with their home manual, defect reporting, and warranty details.",
+      "Self-Serve Document Center. A categorized library (Settlement, Legal, Construction, Handover, Walkthrough) gives buyers view and download access to every document, ending the back-and-forth email requests.",
+      "Strict Data Isolation. Per-buyer access rules ensure every household sees only its own unit and documents, enforced as a privacy-compliance gate before the portal went live.",
+    ],
+    result: "The developer replaced manual, email-based status updates with a 24/7 self-serve portal that became every buyer's single source of truth. Status-chasing calls dropped, buyers stayed informed at each milestone, and the same system now scales to new buyers without extra admin work.",
   },
   {
-    id: "website-scraper",
-    tag: "Lead Gen · Data",
-    title: "Business Website Scraper & Lead Engine",
-    impact: "Manual prospecting → automated lead lists with enriched data",
-    iconType: "sync",
-    workflowImage: workflowMarketScraper,
-    techPills: ["n8n", "Apify", "OpenAI", "Sheets"],
-    client: "Personal Project / Prospecting Tool. Built to identify and qualify cold outreach targets in the home remodeling industry with no existing AI or automation infrastructure.",
-    challenge: "Finding businesses that needed AI automation at scale without spending hours manually browsing directories and business listings. The target was home remodeling businesses: contractors, renovation firms, interior design studios, all operating without any visible AI integration or automation tooling, running entirely on referrals, manual follow-ups, and spreadsheets.",
+    id: "claude-ops",
+    tag: "AI Delivery System · Claude Code",
+    title: "Claude Code AI Ops Layer",
+    impact: "Hours of delivery overhead → single commands",
+    logic: "Treat delivery overhead as software, not willpower. Each recurring task — schema checks, SOPs, pre-flight verification, status, comms, time-tracking — becomes a dedicated agent backed by a written SOP, so the work runs deterministically on command instead of depending on me remembering to do it.",
+    iconType: "spark",
+    workflowImage: workflowClaudeOps,
+    techPills: ["Claude Code", "Make", "Airtable", "Notion"],
+    client: "Built for my own delivery operations while running the multi-week automation engagement for the property developer above.",
+    challenge: "Running a fast, multi-week build largely solo meant the overhead was relentless: validating Airtable schema before every automation, writing the contract-required SOP for each scenario, pre-flight-checking flows before going live, posting daily status, drafting stakeholder messages, and tracking billable time to the quarter-hour. All of it competed with the actual building.",
     solution: [
-      "Automated Web Scraping. n8n triggers Apify actors to crawl Google Maps listings, business directories, and contractor websites targeting the home remodeling vertical by geography and category.",
-      "Data Extraction and Enrichment. For each business found, the system extracts structured data: business name, website, email, phone number, industry category, and business size signals. Apify handles the heavy crawling while n8n normalizes everything into a consistent schema.",
-      "AI-Powered Qualification. Each scraped business profile is passed to an OpenAI agent that scores it against a custom Ideal Customer Profile rubric, evaluating website presence, CRM/automation/AI tool usage, and service volume signals. Businesses with no AI integration and high service volume get the highest scores.",
-      "Pipeline Delivery. Qualified prospects are pushed to Google Sheets with full enriched context: contact info, qualification score, reasoning notes, and a suggested outreach angle based on the specific gaps the AI identified in their business profile.",
+      "A Fleet of Custom Agents. I built 8 specialized subagents and 7 slash commands inside Claude Code (VS Code), each loading a written SOP and running deterministically instead of ad-hoc prompting.",
+      "Build & Schema Guardrails. An Automation Architect and a Schema Governor agent design and validate every Make.com scenario against the live Airtable schema before anything gets built, catching breakage early.",
+      "Docs & Verification on Autopilot. An SOP Author writes the contract-required documentation for each finished scenario, and a Work Verifier runs a pre-flight checklist before any flow goes live.",
+      "Ops & Accountability. Daily Check-in, Stakeholder Comms, and Timesheet Logger agents draft standups and on-brand client messages and enforce billable-time integrity, so nothing slips and every hour is accounted for.",
     ],
-    result: "What used to take a full day of manual research, browsing directories, visiting websites one by one, copy-pasting contact info into a spreadsheet, now runs automatically every 15 minutes and delivers an enriched, pre-scored prospect list. This pipeline became the foundation for outbound outreach strategy, and the workflow architecture is directly transferable to any service-based business that needs a scalable prospecting system without a sales team.",
+    result: "The system compressed hours of recurring delivery overhead into single commands, keeping a solo engagement fully documented, verified, and on-budget. It proves I can build not just client automations, but the AI tooling that runs the delivery itself.",
+  },
+  {
+    id: "settlement-journey",
+    tag: "Settlement Automation · Make.com",
+    title: "Settlement Journey Automation",
+    impact: "Manual settlement coordination → hands-off pipeline",
+    logic: "Anchor every message to a state change on the record — went unconditional, journey stage advanced, settlement marked complete — not to a person remembering a date, and gate each send behind an 'already sent' flag. The right communication then fires automatically, exactly once, at every milestone.",
+    iconType: "funnel",
+    workflowImage: workflowSettlementJourney,
+    techPills: ["Make", "Airtable", "Resend"],
+    gallery: [
+      { src: scnSettlementLetter, caption: "Settlement Letter scenario in Make.com — scheduled Airtable lookup branching into personalized Resend emails" },
+    ],
+    client: "Part of a 14-scenario Make.com automation suite built for the New Zealand property developer's buyer portal.",
+    challenge: "Moving a buyer from 'unconditional' to settled involved a chain of manual steps: granting portal access, sending the settlement letter and reminders, and confirming completion to the team. Across a pipeline of buyers it was repetitive and easy to miss a step, and a missed settlement-day update meant a buyer left in the dark on the biggest day of their purchase.",
+    solution: [
+      "Onboarding Trigger. The moment a buyer goes unconditional, a Make.com scenario provisions their portal access and sends a welcome email with a settlement countdown.",
+      "Settlement Letter (6 weeks out). Replaced a manual, person-by-person send: a daily scenario finds any buyer whose journey stage has just advanced to 'Settlement Confirmed', emails the letter, and flips a 'sent' flag so no one is ever emailed twice.",
+      "10-Day Call Trigger flags the pre-settlement reminder at exactly the right moment.",
+      "Settlement-Day Cascade. A single trigger completes every milestone for the unit, emails each buyer a personalized 'Welcome Home,' and fires exactly one internal alert per unit so the team knows it's done.",
+    ],
+    result: "A multi-step manual checklist became a reliable, idempotent pipeline — each buyer gets the right message at the right milestone with zero coordinator effort. 'Already sent' guards (and verifying sends against email-delivery logs, not just database state) mean no buyer is ever double-emailed.",
+  },
+  {
+    id: "walkthrough-coordination",
+    tag: "Scheduling Automation · Make.com",
+    title: "Walkthrough & Trade Coordination",
+    impact: "Manual booking & reminders → a self-running scheduler",
+    logic: "Make the booking record the single source of truth and let webhooks and schedules react to it: confirm on book, remind on a timer, release-and-rebook on reschedule, dispatch trades by grouping defects per supplier. Every step is idempotent, so nothing double-books or double-sends.",
+    iconType: "sync",
+    workflowImage: workflowWalkthrough,
+    techPills: ["Make", "Airtable", "Resend"],
+    gallery: [
+      { src: scnWtBooking, caption: "Flow A — Booking Confirmation webhook (live execution log, all operations completed)" },
+      { src: scnWt48, caption: "Flow B — 48-hour reminder scenario" },
+      { src: scnWt24, caption: "Flow C — 24-hour reminder scenario" },
+      { src: scnWtTrade, caption: "Daily 6pm trade notification — routes open defects to trades" },
+    ],
+    client: "Part of the same 14-scenario Make.com suite for the New Zealand property developer.",
+    challenge: "Pre-handover walkthroughs were booked and reminded by hand. Buyers no-showed, slots double-booked, and the trades who needed to be on site had no reliable view of the next day's schedule. Coordinating it all manually ate hours every week.",
+    solution: [
+      "Instant Booking Confirmation (webhook). When a buyer confirms a slot in the portal, the scenario writes the booking to Airtable, emails a confirmation with a real calendar invite (Google / Outlook / Apple .ics attached), and alerts the team — while a guard rejects duplicate bookings on a unit. Joint owners are handled natively, so both buyers are notified.",
+      "48-hour & 24-hour reminders. Scheduled daily, they pick up the slots coming due, email every owner with calendar links, then flip a 'reminder sent' flag so the same booking can never be reminded twice. Days with no walkthroughs exit silently.",
+      "Self-service Reschedule. Validates the new slot, atomically releases the old one and books the new one, regenerates the calendar invite, and emails buyer + team — with two guard rails: it refuses changes inside a 12-hour cutoff and refuses a slot that was just taken.",
+      "Daily Run-Sheet + Trade Dispatch. A 6am, timezone-aware run-sheet emails the day's walkthroughs to the principals; a 6pm scenario groups every open defect by trade and unit and sends each trade a branded email of exactly their items (room, priority, photos), stamping each defect 'notified' so nothing goes out twice.",
+    ],
+    result: "Scheduling, reminders, rescheduling and trade dispatch now run themselves. In one production run the trade-dispatch scenario sent 68 emails across 8 trades and 13 units in about 140 seconds — coordination that used to eat hours a week, gone, with built-in guards against double-bookings and double-sends.",
+  },
+  {
+    id: "handover-defects",
+    tag: "Post-Handover Automation · Make.com",
+    title: "Handover, Defects & Onboarding",
+    impact: "Ad-hoc post-handover tracking → defined automated flows",
+    logic: "Every admin tap is a fire-and-forget webhook that writes back to the database as the source of truth. Operations are idempotent and self-healing, so a dropped request never corrupts state — the next page refresh simply re-reads the truth — and every action is attributed to whoever performed it.",
+    iconType: "stack",
+    workflowImage: workflowHandoverDefects,
+    techPills: ["Make", "Airtable", "Resend"],
+    gallery: [
+      { src: scnDefPass, caption: "Defect pass-action webhook (Make) — Webhook → Airtable → Resend" },
+      { src: scnDefUndo, caption: "Undo / rollback branch — Router create-vs-delete with confirmation" },
+      { src: scnDefNumber, caption: "Defect number auto-numbering (Airtable automation script)" },
+    ],
+    client: "Part of the same 14-scenario Make.com suite, plus a reusable developer-onboarding flow.",
+    challenge: "After the walkthrough, the work didn't stop. Defects needed closing out, handover status had to update, and onboarding a brand-new developer onto the platform was a manual setup every time. These post-handover tasks were tracked ad hoc and routinely slipped.",
+    solution: [
+      "One-tap Defect Closeout (webhook). When an inspector closes a defect from the portal, the scenario stamps it Closed Out with a timestamp and source; the UI removes the item instantly, and the write is idempotent and self-healing — if the call ever fails, the next refresh restores the true state from the database.",
+      "Mark Walkthrough Complete (webhook). Resolves the logged-in inspector to a contact record so there's a full audit trail of who completed it, then flags the unit complete with a timestamp — the signal downstream stages key off.",
+      "Repeatable Developer Onboarding. A 10-step flow stands up a brand-new developer client on the platform, including the webhook-secret setup that gates any live form — turning a manual setup into a repeatable process.",
+      "Airtable as the source of truth. Every webhook writes back to the shared database, so the portal, the team, and the trades all see the same live state.",
+    ],
+    result: "Post-handover got a defined, idempotent backbone instead of ad-hoc tracking — closeouts and completions are one tap, fully attributed, and safe to retry — and onboarding a new developer became a repeatable flow rather than a from-scratch setup each time.",
   },
 ];
 
@@ -105,14 +198,20 @@ const defaultProjects: Project[] = [
 const workflowImages: Record<string, string> = {
   "opportunity-surfacer": workflowOpportunitySurfacer,
   "smart-inbox": workflowInboxManager,
-  "voice-agent": workflowVoiceAgent,
-  "website-scraper": workflowMarketScraper,
+  "client-portal": workflowClientPortal,
+  "claude-ops": workflowClaudeOps,
+  "settlement-journey": workflowSettlementJourney,
+  "walkthrough-coordination": workflowWalkthrough,
+  "handover-defects": workflowHandoverDefects,
 };
-const iconTypes: Record<string, "funnel" | "mic" | "stack" | "sync"> = {
+const iconTypes: Record<string, "funnel" | "mic" | "stack" | "sync" | "grid" | "spark"> = {
   "opportunity-surfacer": "funnel",
   "smart-inbox": "stack",
-  "voice-agent": "mic",
-  "website-scraper": "sync",
+  "client-portal": "grid",
+  "claude-ops": "spark",
+  "settlement-journey": "funnel",
+  "walkthrough-coordination": "sync",
+  "handover-defects": "stack",
 };
 
 // SVG Icons
@@ -146,8 +245,21 @@ const SyncIcon = () => (
     <polyline points="26,58 26,50 34,50" fill="none" />
   </svg>
 );
+const GridIcon = () => (
+  <svg width={iconSize} height={iconSize} viewBox="0 0 80 80" fill="white" opacity={0.85}>
+    <rect x="16" y="16" width="22" height="22" rx="4" />
+    <rect x="42" y="16" width="22" height="22" rx="4" />
+    <rect x="16" y="42" width="22" height="22" rx="4" />
+    <rect x="42" y="42" width="22" height="22" rx="4" />
+  </svg>
+);
+const SparkIcon = () => (
+  <svg width={iconSize} height={iconSize} viewBox="0 0 80 80" fill="white" opacity={0.85}>
+    <path d="M40 8C43 30 50 37 72 40C50 43 43 50 40 72C37 50 30 43 8 40C30 37 37 30 40 8Z" />
+  </svg>
+);
 
-const iconMap = { funnel: FunnelIcon, mic: MicIcon, stack: StackIcon, sync: SyncIcon };
+const iconMap = { funnel: FunnelIcon, mic: MicIcon, stack: StackIcon, sync: SyncIcon, grid: GridIcon, spark: SparkIcon };
 
 const spring = { type: "spring" as const, stiffness: 70, damping: 20 };
 const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } };
@@ -278,6 +390,27 @@ const ProjectModal = ({ project, onClose }: { project: Project; onClose: () => v
           style={{ maxHeight: 420, objectFit: "cover" }}
         />
 
+        {/* Real scenario screenshots (captioned gallery) */}
+        {project.gallery && project.gallery.length > 0 && (
+          <div className="mt-5 space-y-5">
+            <p className="uppercase font-semibold" style={{ fontSize: 12, letterSpacing: "0.08em", color: isLight ? "#b4d10d" : "#d4f53c" }}>
+              Inside the build — live scenarios
+            </p>
+            {project.gallery.map((g, i) => (
+              <figure key={i} className="m-0">
+                <img
+                  src={g.src}
+                  alt={g.caption}
+                  className="w-full rounded-lg"
+                  style={{ objectFit: "contain", border: isLight ? "1px solid #d0d0d0" : "1px solid #2a2a2a", background: isLight ? "#fff" : "#0a0a0a" }}
+                  loading="lazy"
+                />
+                <figcaption style={{ fontSize: 12.5, color: isLight ? "#555" : "#999", marginTop: 8, lineHeight: 1.5 }}>{g.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+
         {/* Title */}
         <h3 className="font-bold mt-7" style={{ fontSize: 42, fontFamily: "'Bebas Neue', sans-serif", lineHeight: 1.1, color: isLight ? "#121212" : "white" }}>
           {project.title}
@@ -312,7 +445,11 @@ const ProjectModal = ({ project, onClose }: { project: Project; onClose: () => v
         {/* Description sections */}
         <div className="mt-6 space-y-6">
           <div>
-            <h4 className="font-semibold text-sm uppercase mb-2" style={{ color: isLight ? "#b4d10d" : "#d4f53c" }}>The Challenge</h4>
+            <h4 className="font-semibold text-sm uppercase mb-2" style={{ color: isLight ? "#b4d10d" : "#d4f53c" }}>The Logic</h4>
+            <p style={{ fontSize: 15, color: isLight ? "#121212" : "#aaaaaa", lineHeight: 1.75 }}>{project.logic}</p>
+          </div>
+          <div>
+            <h4 className="font-semibold text-sm uppercase mb-2" style={{ color: isLight ? "#b4d10d" : "#d4f53c" }}>The Problem</h4>
             <p style={{ fontSize: 15, color: isLight ? "#121212" : "#aaaaaa", lineHeight: 1.75 }}>{project.challenge}</p>
           </div>
           <div>
@@ -338,10 +475,14 @@ const ProjectsSection = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const { getContent } = useSiteContent();
 
-  // Merge CMS data with static defaults (images + icons stay static)
+  // Merge CMS data with static defaults (images + icons stay static).
+  // CMS entries only apply when their id matches the code project at the same
+  // index, so re-ordering or removing projects in code can never surface stale
+  // database content on a mismatched card.
   const cmsProjects = getContent("projects", "list", null as any);
   const projects: Project[] = defaultProjects.map((dp, i) => {
-    const cms = cmsProjects && Array.isArray(cmsProjects) ? cmsProjects[i] : null;
+    const cmsRaw = cmsProjects && Array.isArray(cmsProjects) ? cmsProjects[i] : null;
+    const cms = cmsRaw && cmsRaw.id === dp.id ? cmsRaw : null;
     if (!cms) return dp;
     return {
       ...dp,

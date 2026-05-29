@@ -1,0 +1,63 @@
+<svg width="1200" height="700" viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Settlement journey automation flow">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#151515"/>
+      <stop offset="1" stop-color="#0a0a0a"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+      <path d="M0,0 L8,5 L0,10 z" fill="#D4F53C"/>
+    </marker>
+    <style>text{font-family:'Inter','Segoe UI',system-ui,Arial,sans-serif}</style>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="698" rx="20" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1198" height="698" rx="20" fill="none" stroke="#222" stroke-width="2"/>
+
+  <text x="64" y="74" fill="#D4F53C" font-size="17" font-weight="700" letter-spacing="3">MAKE.COM · 6 OF 14 SCENARIOS</text>
+  <text x="64" y="116" fill="#FBFBF9" font-size="36" font-weight="700">Settlement Journey Automation</text>
+
+  <!-- Row 1 -->
+  <rect x="64" y="190" width="210" height="92" rx="14" fill="#1c2110" stroke="#D4F53C" stroke-width="2"/>
+  <text x="169" y="228" text-anchor="middle" fill="#D4F53C" font-size="14" font-weight="700">TRIGGER</text>
+  <text x="169" y="252" text-anchor="middle" fill="#FBFBF9" font-size="16" font-weight="600">Buyer goes</text>
+  <text x="169" y="272" text-anchor="middle" fill="#FBFBF9" font-size="16" font-weight="600">unconditional</text>
+
+  <rect x="340" y="190" width="240" height="92" rx="14" fill="#181818" stroke="#2c2c2c" stroke-width="1.5"/>
+  <text x="460" y="230" text-anchor="middle" fill="#FBFBF9" font-size="17" font-weight="600">Purchaser Onboarding</text>
+  <text x="460" y="256" text-anchor="middle" fill="#8a8a8a" font-size="14">provisions portal access</text>
+
+  <rect x="646" y="190" width="240" height="92" rx="14" fill="#181818" stroke="#2c2c2c" stroke-width="1.5"/>
+  <text x="766" y="230" text-anchor="middle" fill="#FBFBF9" font-size="17" font-weight="600">Portal Access</text>
+  <text x="766" y="256" text-anchor="middle" fill="#8a8a8a" font-size="14">+ welcome email</text>
+
+  <line x1="274" y1="236" x2="336" y2="236" stroke="#D4F53C" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="580" y1="236" x2="642" y2="236" stroke="#D4F53C" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Row 2 -->
+  <rect x="64" y="380" width="220" height="84" rx="14" fill="#181818" stroke="#2c2c2c" stroke-width="1.5"/>
+  <text x="174" y="416" text-anchor="middle" fill="#FBFBF9" font-size="16" font-weight="600">Settlement Letter 1</text>
+  <text x="174" y="440" text-anchor="middle" fill="#8a8a8a" font-size="14">scheduled · 6 weeks out</text>
+
+  <rect x="332" y="380" width="200" height="84" rx="14" fill="#181818" stroke="#2c2c2c" stroke-width="1.5"/>
+  <text x="432" y="416" text-anchor="middle" fill="#FBFBF9" font-size="16" font-weight="600">10-Day Call</text>
+  <text x="432" y="440" text-anchor="middle" fill="#8a8a8a" font-size="14">reminder trigger</text>
+
+  <rect x="580" y="372" width="230" height="100" rx="14" fill="#1c2110" stroke="#D4F53C" stroke-width="2"/>
+  <text x="695" y="410" text-anchor="middle" fill="#FBFBF9" font-size="17" font-weight="700">Settlement-Day</text>
+  <text x="695" y="432" text-anchor="middle" fill="#FBFBF9" font-size="17" font-weight="700">Cascade</text>
+  <text x="695" y="454" text-anchor="middle" fill="#D4F53C" font-size="13">one trigger, full fan-out</text>
+
+  <line x1="284" y1="422" x2="328" y2="422" stroke="#D4F53C" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="532" y1="422" x2="576" y2="422" stroke="#D4F53C" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="884" y="350" width="252" height="48" rx="10" fill="#1f1f1f" stroke="#2e2e2e" stroke-width="1"/>
+  <text x="900" y="380" fill="#ededed" font-size="15">Complete all milestones</text>
+  <rect x="884" y="408" width="252" height="48" rx="10" fill="#1f1f1f" stroke="#2e2e2e" stroke-width="1"/>
+  <text x="900" y="438" fill="#ededed" font-size="15">Welcome Home to each buyer</text>
+  <rect x="884" y="466" width="252" height="48" rx="10" fill="#1f1f1f" stroke="#2e2e2e" stroke-width="1"/>
+  <text x="900" y="496" fill="#ededed" font-size="15">1 internal alert per unit</text>
+
+  <line x1="810" y1="422" x2="880" y2="374" stroke="#D4F53C" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="810" y1="422" x2="880" y2="432" stroke="#D4F53C" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="810" y1="422" x2="880" y2="490" stroke="#D4F53C" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

@@ -4,7 +4,8 @@ import ThemeToggle from "./ThemeToggle";
 const navLinks = [
   { label: "About", href: "#about" },
   { label: "Process", href: "#process" },
-  { label: "Projects", href: "#projects" },
+  { label: "Workflows", href: "#projects" },
+  { label: "Apps", href: "#apps" },
   { label: "Contact", href: "#contact" },
 ];
 

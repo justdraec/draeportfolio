@@ -496,7 +496,7 @@ const ProjectsSection = () => {
     <section id="projects" className="py-24 relative overflow-hidden">
       <div className="container mx-auto px-6 relative z-10">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={stagger} className="mb-12">
-          <motion.div variants={fadeUp}><SectionLabel label="Projects" /></motion.div>
+          <motion.div variants={fadeUp}><SectionLabel label="Workflows" /></motion.div>
         </motion.div>
 
         <motion.div className="grid md:grid-cols-2 gap-4" variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }}>

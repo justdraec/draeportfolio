@@ -51,6 +51,15 @@ describe("drae.pro portfolio", () => {
     expect(strip.querySelectorAll('a[aria-hidden="true"][tabindex="-1"]')).toHaveLength(12);
   });
 
+  it("gives each project page its own title and restores the home title on close", () => {
+    const homeTitle = document.title;
+    renderAt("/projects/automations");
+    expect(document.title).toContain("Automations");
+    expect(document.title).toContain("Drae Cabatit");
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(document.title).toBe(homeTitle);
+  });
+
   it("locks the home page behind an open project page", () => {
     const { container } = renderAt("/projects/graphics");
     expect(container.querySelector("main")?.closest("[inert]")).not.toBeNull();

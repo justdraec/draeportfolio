@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Stray nested copy of this repo (kept on disk, never committed)
+draeportfolio/

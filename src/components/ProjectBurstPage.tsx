@@ -62,6 +62,31 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Each project page has its own title, description and address for search engines and shares.
+  useEffect(() => {
+    const meta = (selector: string) => document.head.querySelector<HTMLMetaElement | HTMLLinkElement>(selector);
+    const url = `https://drae.pro/projects/${project.key}`;
+    const title = `${project.title} — ${project.eyebrow} | Drae Cabatit`;
+    const description = `${project.title} work by Drae Cabatit: ${project.eyebrow}. ${project.shots.length} real samples.`;
+    const edits: [HTMLMetaElement | HTMLLinkElement | null, "content" | "href", string][] = [
+      [meta('meta[name="description"]'), "content", description],
+      [meta('meta[property="og:title"]'), "content", title],
+      [meta('meta[property="og:description"]'), "content", description],
+      [meta('meta[property="og:url"]'), "content", url],
+      [meta('link[rel="canonical"]'), "href", url],
+    ];
+    const prevTitle = document.title;
+    const prev = edits.map(([el, attr]) => el?.getAttribute(attr) ?? null);
+    document.title = title;
+    edits.forEach(([el, attr, value]) => el?.setAttribute(attr, value));
+    return () => {
+      document.title = prevTitle;
+      edits.forEach(([el, attr], i) => {
+        if (el && prev[i] !== null) el.setAttribute(attr, prev[i] as string);
+      });
+    };
+  }, [project]);
+
   const placement = (slot: number) => {
     const [cx, cy, wvw] = slots[slot];
     const width = (wvw / 100) * vw;

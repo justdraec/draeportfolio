@@ -1,7 +1,5 @@
 import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
-import ShowcaseStripSection from "@/components/ShowcaseStripSection";
-import ProofStatsSection from "@/components/ProofStatsSection";
 import AboutSection from "@/components/AboutSection";
 import ServicesSheetSection from "@/components/ServicesSheetSection";
 import ProjectsDeckSection from "@/components/ProjectsDeckSection";
@@ -76,8 +74,6 @@ const Index = () => {
         <Navigation />
         <main>
           <HeroSection />
-          <ProofStatsSection />
-          <ShowcaseStripSection />
           {/* From About on, each section is a sheet that slides up over the one before it. */}
           <StackSheet layer={1}>
             <AboutSection />

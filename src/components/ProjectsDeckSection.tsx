@@ -1,4 +1,4 @@
-import { type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { useNavigate } from "react-router-dom";
 import { projectShowcases } from "@/data/projectShowcase";
 
@@ -9,6 +9,55 @@ import { projectShowcases } from "@/data/projectShowcase";
  */
 const ProjectsDeckSection = () => {
   const navigate = useNavigate();
+  const listRef = useRef<HTMLUListElement>(null);
+
+  // Fold (same move as the old drum's stack): as the next card slides up, the pinned card tips back on
+  // its top edge into a thin sliver, like a folder filed into a drawer. Skipped for reduced motion.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const items = Array.from(list.querySelectorAll<HTMLElement>(".project-stack-item"));
+      const contact = document.getElementById("contact");
+      items.forEach((item, i) => {
+        const card = item.firstElementChild as HTMLElement | null;
+        const next = items[i + 1];
+        if (!card) return;
+        let fold = 0;
+        const travel = item.offsetHeight; // fold runs while the next card (or Contact) covers this one
+        if (next) {
+          const pinTop = parseFloat(getComputedStyle(next).top) || 0;
+          const left = next.getBoundingClientRect().top - pinTop;
+          fold = Math.min(1, Math.max(0, 1 - left / travel));
+        } else if (contact && i > 0) {
+          // The last card folds into the stack too, as the Contact sheet slides up over it like a door.
+          const myPin = parseFloat(getComputedStyle(item).top) || 0;
+          const peek = myPin - (parseFloat(getComputedStyle(items[i - 1]).top) || 0);
+          const left = contact.getBoundingClientRect().top - (myPin + peek);
+          fold = Math.min(1, Math.max(0, 1 - left / travel));
+        }
+        card.style.transform = fold
+          ? // Tip back 66° and push into depth by how far the bottom swings forward, so the sliver
+            // narrows away from you (as in the old drum) instead of growing toward the screen.
+            `perspective(1400px) translateZ(${(-card.offsetHeight * Math.sin((66 * fold * Math.PI) / 180) - 90 * fold).toFixed(1)}px) rotateX(${(66 * fold).toFixed(2)}deg)`
+          : "";
+        card.style.filter = fold ? `brightness(${(1 - 0.12 * fold).toFixed(3)})` : "";
+      });
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   return (
     <section
@@ -17,13 +66,13 @@ const ProjectsDeckSection = () => {
       style={{ "--last": projectShowcases.length - 1 } as CSSProperties}
     >
       <h2
-        className="reveal-heading font-display uppercase tracking-[-0.03em] leading-none text-center"
-        style={{ fontSize: "clamp(44px, 7.2vw, 94px)" }}
+        className="projects-heading reveal-heading font-display uppercase tracking-[-0.03em] leading-none text-center"
+        style={{ fontSize: "var(--head-size)" }}
       >
         PROJECTS
       </h2>
 
-      <ul className="project-stack mt-12 md:mt-16 mx-auto max-w-[1100px]" aria-label="Projects">
+      <ul ref={listRef} className="project-stack mt-12 md:mt-16 mx-auto max-w-[1100px]" aria-label="Projects">
         {projectShowcases.map((project, i) => (
           <li key={project.key} className="project-stack-item" style={{ "--i": i } as CSSProperties}>
             <button
@@ -51,6 +100,7 @@ const ProjectsDeckSection = () => {
             </button>
           </li>
         ))}
+        <li aria-hidden="true" className="project-stack-end" />
       </ul>
     </section>
   );

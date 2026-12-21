@@ -42,15 +42,6 @@ describe("drae.pro portfolio", () => {
     expect(within(about).queryByRole("link", { name: "CONTACT ME" })).toBeNull();
   });
 
-  it("keeps the strip's repeated copies away from keyboards and screen readers", () => {
-    renderAt();
-    const strip = screen.getByRole("region", { name: "Tools and shipped work strip" });
-    const links = within(strip).getAllByRole("link");
-    // 5 top + 7 bottom real tiles; the loop copies are hidden
-    expect(links).toHaveLength(12);
-    expect(strip.querySelectorAll('a[aria-hidden="true"][tabindex="-1"]')).toHaveLength(12);
-  });
-
   it("gives each project page its own title and restores the home title on close", () => {
     const homeTitle = document.title;
     renderAt("/projects/automations");
@@ -93,13 +84,14 @@ describe("drae.pro portfolio", () => {
     expect(screen.getByRole("dialog", { name: "Motion projects" })).toBeInTheDocument();
   });
 
-  it("shows the strongest results as still text that links to the work", () => {
+  it("goes straight from the hero to About, with no strips in between", () => {
     renderAt();
-    const results = screen.getByRole("region", { name: "Results" });
-    expect(results).toHaveTextContent("25 hrs");
-    expect(results).toHaveTextContent("68 emails");
-    fireEvent.click(within(results).getByRole("link", { name: /Live on Google Play/ }));
-    expect(screen.getByRole("dialog", { name: "Apps projects" })).toBeInTheDocument();
+    const about = document.querySelector("#about") as HTMLElement;
+    const hero = document.querySelector("main section") as HTMLElement;
+    expect(hero).not.toBe(about);
+    expect(screen.queryByRole("region", { name: "Results" })).toBeNull();
+    // About's sheet is the very next thing after the hero
+    expect(hero.nextElementSibling?.contains(about)).toBe(true);
   });
 
   it("labels the contact button for what it really does when no form service is set", () => {

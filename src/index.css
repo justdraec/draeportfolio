@@ -269,13 +269,22 @@ dialog.native-modal::backdrop {
 /* ─── Projects: sticky stacked cards (reference pin 893331276101478357) ─── */
 /* Spacing is a flex gap, not margins: a sticky card's margin would push it off its spot early. */
 .projects-sheet {
-  --peek: 64px;
-  --stack-top: 28px;
-  --card-h: min(68vh, 620px);
+  --peek: 48px;
+  --head-top: 24px;
+  --head-size: clamp(44px, 7.2vw, 94px);
+  /* Cards stop just under the pinned PROJECTS title, so the title stays in view. */
+  --stack-top: calc(var(--head-top) + var(--head-size) + 36px);
+  --card-h: min(620px, calc(100svh - var(--stack-top) - var(--last) * var(--peek) - 28px));
+  --pause: 45vh;
   /* Just enough room after the stack for the last card to reach its own tab position. */
   padding-bottom: max(24px, calc(100vh - var(--stack-top) - var(--last) * var(--peek) - var(--card-h)));
 }
-.project-stack { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 14vh; }
+.projects-heading { position: sticky; top: var(--head-top); z-index: 5; }
+/* The gap is the pause: a card sits flat for this much scrolling before the next one arrives. */
+.project-stack { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--pause); }
+/* Empty last row: with the gap before it, the last card gets the same pause before Contact arrives,
+   and every card stays pinned through it. */
+.project-stack-end { height: 0; }
 .project-stack-item {
   position: sticky;
   top: calc(var(--stack-top) + var(--i) * var(--peek));
@@ -291,6 +300,8 @@ dialog.native-modal::backdrop {
   overflow: hidden;
   text-align: left;
   box-shadow: 0 -18px 40px -24px rgba(0, 0, 0, 0.35);
+  transform-origin: 50% 0;
+  will-change: transform;
 }
 .project-card-bg {
   position: absolute;
@@ -304,8 +315,8 @@ dialog.native-modal::backdrop {
 .project-card-open { background: rgba(0, 0, 0, 0.18); transition: background 0.3s ease; }
 .project-card:hover .project-card-open { background: rgba(0, 0, 0, 0.3); }
 @media (max-width: 767px) {
-  .projects-sheet { --peek: 44px; --stack-top: 16px; --card-h: min(58vh, 460px); }
-  .project-stack { gap: 10vh; }
+  .projects-sheet { --peek: 36px; --head-top: 16px; --stack-top: calc(var(--head-top) + var(--head-size) + 24px); --card-h: min(460px, calc(100svh - var(--stack-top) - var(--last) * var(--peek) - 20px)); }
+  .projects-sheet { --pause: 32vh; }
   .project-card { border-radius: 22px; }
 }
 

@@ -72,7 +72,7 @@ const ServicesSheetSection = () => {
   return (
     <section
       id="services"
-      className="relative w-full bg-black text-white rounded-[28px] md:rounded-[38px] px-6 sm:px-10 lg:px-16 pt-10 lg:pt-12 pb-14 overflow-hidden"
+      className="relative w-full bg-black text-white rounded-[28px] md:rounded-[38px] px-6 sm:px-10 lg:px-16 pt-10 lg:pt-12 pb-14 overflow-clip"
     >
       {/* Soft colour glows behind the glass */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -82,7 +82,7 @@ const ServicesSheetSection = () => {
       </div>
 
       <div className="relative z-10 w-full max-w-[1400px] mx-auto">
-        <h2 className="font-display text-5xl sm:text-6xl lg:text-7xl tracking-tight text-white uppercase leading-[0.9]">
+        <h2 className="reveal-heading origin-left font-display text-5xl sm:text-6xl lg:text-7xl tracking-tight text-white uppercase leading-[0.9]">
           SERVICES
         </h2>
       </div>
@@ -106,8 +106,7 @@ const ServicesSheetSection = () => {
                 aria-label={`See ${service.title} work`}
                 className="absolute inset-0 z-20 rounded-[inherit] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EE59D]"
               />
-              <span className="flex items-center justify-between font-mono text-xs tracking-[0.08em] text-[#2EE59D]">
-                {service.number}
+              <span className="flex items-center justify-end font-mono text-xs tracking-[0.08em] text-[#2EE59D]">
                 <span aria-hidden="true" className="glass-card-cta">
                   SEE WORK →
                 </span>
@@ -121,9 +120,6 @@ const ServicesSheetSection = () => {
                 <h3 className="font-display uppercase text-[22px] lg:text-[23px] leading-[1.02]">
                   {service.title}
                 </h3>
-                <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.08em] text-zinc-300">
-                  {service.liveSub}
-                </p>
               </div>
             </li>
           ))}

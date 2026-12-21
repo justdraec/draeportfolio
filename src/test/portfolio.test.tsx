@@ -110,14 +110,16 @@ describe("drae.pro portfolio", () => {
     expect(contact).toHaveTextContent("Opens your email app");
   });
 
-  it("shows projects as a scroll drum of 4 colour-coded cards with bold titles", () => {
+  it("shows projects as 4 colour-coded sticky stacked cards with bold titles", () => {
     renderAt();
+    const stack = screen.getByRole("list", { name: "Projects" });
     const cards = ["Apps", "Automations", "Motion", "Graphics"].map((t) =>
-      screen.getByRole("button", { name: `Open ${t} projects` }),
+      within(stack).getByRole("button", { name: `Open ${t} projects` }),
     );
-    expect(cards[0]).toHaveAttribute("data-active", "true");
     expect(new Set(cards.map((c) => c.style.background)).size).toBe(4);
     expect(cards[1]).toHaveTextContent("Automations");
+    // Each card is offset one tab further down, so earlier cards stay visible as the stack builds.
+    expect(cards.map((c) => (c.parentElement as HTMLElement).style.getPropertyValue("--i"))).toEqual(["0", "1", "2", "3"]);
   });
 
   it("opens a project's own page from the deck, swaps a side image into the centre, and closes", () => {

@@ -70,14 +70,14 @@ const ContactSection = () => {
   return (
     <section
       id="contact"
-      className="relative bg-black text-white rounded-t-[28px] md:rounded-t-[38px] py-24 md:py-32 px-6 sm:px-10 md:px-14 overflow-hidden"
+      className="relative bg-black text-white rounded-t-[28px] md:rounded-t-[38px] py-24 md:py-32 px-6 sm:px-10 md:px-14 overflow-clip"
     >
 
       <div className="relative z-10 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-14 items-start">
         {/* Left: Stacked Display Heading + Underlined Email */}
         <div className="md:col-span-5">
           <h2
-            className="font-display uppercase text-white leading-[0.94] tracking-[-0.03em]"
+            className="reveal-heading origin-left font-display uppercase text-white leading-[0.94] tracking-[-0.03em]"
             style={{ fontSize: "clamp(40px, 5.4vw, 66px)" }}
           >
             LET&apos;S
@@ -119,7 +119,7 @@ const ContactSection = () => {
         </div>
 
         {/* Right: underline-only form; sends for real when VITE_CONTACT_FORM_ENDPOINT is set */}
-        <form onSubmit={handleSubmit} className="md:col-span-7 space-y-7 pt-1">
+        <form onSubmit={handleSubmit} className="reveal-row md:col-span-7 space-y-7 pt-1">
           <div>
             <label htmlFor="contact-name" className="sr-only">
               Name

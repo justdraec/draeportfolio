@@ -153,10 +153,7 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
       <div className="relative h-[100svh] overflow-hidden">
       <div className="absolute z-20 top-0 inset-x-0 flex justify-between items-start gap-4 px-5 sm:px-10 pt-5 sm:pt-6 pointer-events-none">
         <div className="pointer-events-auto">
-          <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#2EE59D] max-w-[62vw]">
-            {project.number} · {project.eyebrow}
-          </p>
-          <h1 className="font-display uppercase leading-[0.95] mt-1.5" style={{ fontSize: "clamp(28px, 5vw, 64px)" }}>
+          <h1 className="font-display uppercase leading-[0.95]" style={{ fontSize: "clamp(28px, 5vw, 64px)" }}>
             {project.title}
           </h1>
         </div>
@@ -244,7 +241,6 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
         <h2 className="font-display uppercase text-[28px] sm:text-[40px] leading-none">
           All {all.length} samples
         </h2>
-        <p className="mt-2 text-white/60 text-[13px]">Tap any one to see it big.</p>
         <ul className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
           {all.map((shot, k) => (
             <li key={k}>

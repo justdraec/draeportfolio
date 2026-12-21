@@ -266,29 +266,33 @@ dialog.native-modal::backdrop {
   .glass-card[data-lift="true"] { transform: translateY(-6px); }
 }
 
-/* ─── Projects: scroll drum (pin 145311525471489090) — transforms set per frame in JS ─── */
-.drum-scene {
-  position: relative;
-  flex: 1;
-  width: 100%;
-  perspective: 1400px;
-  perspective-origin: 50% 0%;
+/* ─── Projects: sticky stacked cards (reference pin 893331276101478357) ─── */
+/* Spacing is a flex gap, not margins: a sticky card's margin would push it off its spot early. */
+.projects-sheet {
+  --peek: 64px;
+  --stack-top: 28px;
+  --card-h: min(68vh, 620px);
+  /* Just enough room after the stack for the last card to reach its own tab position. */
+  padding-bottom: max(24px, calc(100vh - var(--stack-top) - var(--last) * var(--peek) - var(--card-h)));
 }
-.drum-card {
+.project-stack { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 14vh; }
+.project-stack-item {
+  position: sticky;
+  top: calc(var(--stack-top) + var(--i) * var(--peek));
+  height: var(--card-h);
+}
+.project-card {
   container-type: inline-size;
-  position: absolute;
-  left: 50%;
-  top: 62%;
-  width: min(760px, 88vw);
-  aspect-ratio: 16 / 9;
-  translate: -50% -50%;
-  border-radius: 26px;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
   overflow: hidden;
-  transform-origin: 50% 0%;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  will-change: transform;
+  text-align: left;
+  box-shadow: 0 -18px 40px -24px rgba(0, 0, 0, 0.35);
 }
-.drum-card-bg {
+.project-card-bg {
   position: absolute;
   inset: 0;
   background-size: cover;
@@ -297,16 +301,26 @@ dialog.native-modal::backdrop {
   opacity: 0.22;
   filter: blur(2px) contrast(1.1);
 }
-.drum-card-open {
-  background: currentColor;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-}
-.drum-card-open { background: rgba(0, 0, 0, 0.18); }
-.drum-card[data-active="true"] .drum-card-open { opacity: 1; }
+.project-card-open { background: rgba(0, 0, 0, 0.18); transition: background 0.3s ease; }
+.project-card:hover .project-card-open { background: rgba(0, 0, 0, 0.3); }
 @media (max-width: 767px) {
-  .drum-card { aspect-ratio: 4 / 3; top: 52%; }
+  .projects-sheet { --peek: 44px; --stack-top: 16px; --card-h: min(58vh, 460px); }
+  .project-stack { gap: 10vh; }
+  .project-card { border-radius: 22px; }
 }
+
+/* ─── Sheets: each section slides up over the one before it ─── */
+.sheet-edge { box-shadow: 0 -24px 60px -20px rgba(0, 0, 0, 0.28); }
+
+/* ─── Scroll reveals: headings grow and sharpen, rows fade in, as each one arrives ───
+   Only armed once JS has added .reveal-ready to <html>, so nothing stays hidden without it. */
+.reveal-ready .reveal-heading,
+.reveal-ready .reveal-row {
+  transition: scale 0.9s cubic-bezier(0.22, 1, 0.36, 1), translate 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.8s ease, opacity 0.8s ease;
+}
+.reveal-ready .reveal-heading:not(.is-revealed) { scale: 0.7; filter: blur(10px); opacity: 0.15; }
+.reveal-ready .reveal-row:not(.is-revealed) { translate: 0 28px; filter: blur(6px); opacity: 0; }
 
 /* ─── Project page burst collage (Webflow image-animation pin, 0:00–0:05) ─── */
 .burst-shot {

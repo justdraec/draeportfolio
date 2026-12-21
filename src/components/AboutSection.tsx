@@ -9,7 +9,7 @@ const AboutSection = () => {
   return (
     <section
       id="about"
-      className="relative bg-white text-black py-28 md:py-40 px-6 overflow-hidden"
+      className="relative bg-white text-black py-28 md:py-40 px-6 overflow-clip"
     >
 
       {/* Centered Statement */}
@@ -25,7 +25,7 @@ const AboutSection = () => {
           whileInView={{ color: "rgba(0,0,0,1)" }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="font-display uppercase tracking-[-0.03em] leading-none"
+          className="reveal-heading font-display uppercase tracking-[-0.03em] leading-none"
           style={{
             fontSize: "clamp(44px, 7.5vw, 96px)",
             WebkitTextStroke: "1.5px #000000",

@@ -8,6 +8,9 @@ import ProjectsDeckSection from "@/components/ProjectsDeckSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import ProjectBurstPage from "@/components/ProjectBurstPage";
+import StackSheet from "@/components/StackSheet";
+import { useSmoothScroll } from "@/hooks/useSmoothScroll";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { findProjectShowcase } from "@/data/projectShowcase";
 import { useEffect, useRef } from "react";
 import { useLocation, useParams } from "react-router-dom";
@@ -55,6 +58,8 @@ const Index = () => {
   const openProject = findProjectShowcase(key);
   const { hash } = useLocation();
   useLandOnHash(hash, !openProject);
+  useSmoothScroll(!!openProject);
+  useScrollReveal();
 
   // While a project page is open, the home page underneath can't take focus or clicks.
   const homeRef = useRef<HTMLDivElement>(null);
@@ -73,15 +78,24 @@ const Index = () => {
           <HeroSection />
           <ProofStatsSection />
           <ShowcaseStripSection />
-          <AboutSection />
-          <ServicesSheetSection />
-          <ProjectsDeckSection />
+          {/* From About on, each section is a sheet that slides up over the one before it. */}
+          <StackSheet layer={1}>
+            <AboutSection />
+          </StackSheet>
+          <StackSheet layer={2}>
+            <ServicesSheetSection />
+          </StackSheet>
+          <StackSheet layer={3}>
+            <ProjectsDeckSection />
+          </StackSheet>
 
           {/* Pitch-black rounded-top wrapper behind Contact & white rounded-top Footer */}
-          <div className="bg-black rounded-t-[28px] md:rounded-t-[38px]">
-            <ContactSection />
-            <Footer />
-          </div>
+          <StackSheet layer={4} last>
+            <div className="sheet-edge bg-black rounded-t-[28px] md:rounded-t-[38px]">
+              <ContactSection />
+              <Footer />
+            </div>
+          </StackSheet>
         </main>
       </div>
 

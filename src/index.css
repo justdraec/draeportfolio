@@ -275,6 +275,7 @@ dialog.native-modal::backdrop {
   perspective-origin: 50% 0%;
 }
 .drum-card {
+  container-type: inline-size;
   position: absolute;
   left: 50%;
   top: 62%;

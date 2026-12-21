@@ -35,10 +35,13 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
   const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const { w: vw, h: vh } = useViewport();
   const slots = phone ? SLOTS_PHONE : SLOTS_DESKTOP;
-  const shots = project.shots.slice(0, slots.length);
+  const all = project.shots;
+  const shots = all.slice(0, slots.length);
 
-  // order[slot] = shot index; order[0] is the big centre image.
+  // order[slot] = index into all shots; order[0] is the big centre image. The grid below can
+  // bring any shot into the centre, so the collage isn't limited to the first ten.
   const [order, setOrder] = useState(() => shots.map((_, i) => i));
+  const scrollerRef = useRef<HTMLDivElement>(null);
   const [settled, setSettled] = useState(reduceMotion);
   const figureRefs = useRef<(HTMLElement | null)[]>([]);
   const backRef = useRef<HTMLButtonElement>(null);
@@ -126,11 +129,17 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
   const bringToCentre = (shotIdx: number) => {
     setOrder((prev) => {
       const slot = prev.indexOf(shotIdx);
-      if (slot <= 0) return prev;
+      if (slot === 0) return prev;
       const next = [...prev];
-      [next[0], next[slot]] = [next[slot], next[0]];
+      if (slot > 0) [next[0], next[slot]] = [next[slot], next[0]];
+      else next[0] = shotIdx;
       return next;
     });
+  };
+
+  const showFromGrid = (shotIdx: number) => {
+    bringToCentre(shotIdx);
+    scrollerRef.current?.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   };
 
   return (
@@ -138,8 +147,10 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
       role="dialog"
       aria-modal="true"
       aria-label={`${project.title} projects`}
-      className="fixed inset-0 z-[100] bg-black text-white overflow-hidden"
+      ref={scrollerRef}
+      className="fixed inset-0 z-[100] bg-black text-white overflow-y-auto overflow-x-hidden overscroll-contain"
     >
+      <div className="relative h-[100svh] overflow-hidden">
       <div className="absolute z-20 top-0 inset-x-0 flex justify-between items-start gap-4 px-5 sm:px-10 pt-5 sm:pt-6 pointer-events-none">
         <div className="pointer-events-auto">
           <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#2EE59D] max-w-[62vw]">
@@ -159,19 +170,28 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
         </button>
       </div>
 
-      {shots.map((shot, k) => {
-        const slot = order.indexOf(k);
+      {order.map((k, slot) => {
+        const shot = all[k];
         const isCentre = slot === 0;
         const { width, height, transform } = placement(slot);
         return (
           <figure
-            key={shot.src + k}
+            key={k}
             ref={(el) => (figureRefs.current[k] = el)}
             className={`burst-shot group ${isCentre ? "z-10 cursor-default" : "z-[5] cursor-zoom-in"} ${settled ? "burst-shot-settled" : ""}`}
             style={{ width, height, marginLeft: -width / 2, marginTop: -height / 2, transform }}
             onClick={() => bringToCentre(k)}
           >
-            {isCentre && shot.videoSrc ? (
+            {isCentre && shot.youtubeId ? (
+              <iframe
+                key={shot.youtubeId}
+                src={`https://www.youtube-nocookie.com/embed/${shot.youtubeId}?autoplay=1&mute=1&playsinline=1&rel=0`}
+                title={shot.caption}
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowFullScreen
+                className="w-full h-full bg-black border-0"
+              />
+            ) : isCentre && shot.videoSrc ? (
               <video
                 key={shot.videoSrc}
                 src={shot.videoSrc}
@@ -206,6 +226,54 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
           </figure>
         );
       })}
+        {all.length > shots.length && (
+          <a
+            href="#all-samples"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById("all-samples")?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+            }}
+            className="absolute z-20 bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white/10 backdrop-blur px-4 py-2 font-mono text-[11px] uppercase tracking-[0.1em] hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EE59D]"
+          >
+            All {all.length} samples ↓
+          </a>
+        )}
+      </div>
+
+      <section id="all-samples" aria-label={`All ${project.title} samples`} className="px-5 sm:px-10 pt-14 pb-20">
+        <h2 className="font-display uppercase text-[28px] sm:text-[40px] leading-none">
+          All {all.length} samples
+        </h2>
+        <p className="mt-2 text-white/60 text-[13px]">Tap any one to see it big.</p>
+        <ul className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+          {all.map((shot, k) => (
+            <li key={k}>
+              <button
+                type="button"
+                onClick={() => showFromGrid(k)}
+                className="group block w-full text-left rounded-xl overflow-hidden bg-[#111] border border-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EE59D]"
+              >
+                <span className="relative block aspect-[4/5]">
+                  <img
+                    src={shot.src}
+                    alt=""
+                    loading="lazy"
+                    width={400}
+                    height={500}
+                    className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
+                  {(shot.videoSrc || shot.youtubeId) && (
+                    <span className="absolute top-2 left-2 rounded-full bg-black/70 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em]">
+                      ▶ {shot.youtubeId ? "Short" : "Video"}
+                    </span>
+                  )}
+                </span>
+                <span className="block px-2.5 py-2 text-[11.5px] leading-snug text-white/80">{shot.caption}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 };

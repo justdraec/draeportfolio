@@ -113,21 +113,23 @@ const ProjectsDeckSection = () => {
               style={{ background: project.color, color: project.ink, zIndex: 100 - i } as CSSProperties}
             >
               <span aria-hidden="true" className="drum-card-bg" style={{ backgroundImage: `url("${project.cover}")` }} />
-              <span className="relative h-full flex flex-col justify-between p-5 sm:p-8 text-left">
+              <span className="relative h-full grid grid-rows-[auto_1fr_auto] p-5 sm:p-8">
                 <span className="flex justify-between font-mono text-[11px] uppercase tracking-[0.1em] opacity-80">
                   <span>
                     {project.number} / 0{count}
                   </span>
                   <span>{project.shots.length} samples</span>
                 </span>
-                <span>
-                  <span
-                    className="block font-display uppercase leading-[0.9]"
-                    style={{ fontSize: "clamp(34px, 7vw, 84px)" }}
-                  >
-                    {project.title}
-                  </span>
-                  <span className="drum-card-open mt-2.5 inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-[11px] uppercase tracking-[0.1em]">
+                {/* Title sits dead centre so it reads at a glance. */}
+                <span
+                  className="self-center justify-self-center text-center font-display uppercase leading-[0.9]"
+                  // Long words like AUTOMATIONS shrink to fit the card's width (cqw = card width).
+                  style={{ fontSize: `min(108px, ${(105 / project.title.length).toFixed(2)}cqw)` }}
+                >
+                  {project.title}
+                </span>
+                <span className="justify-self-center">
+                  <span className="drum-card-open inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-[11px] uppercase tracking-[0.1em]">
                     Open project →
                   </span>
                 </span>

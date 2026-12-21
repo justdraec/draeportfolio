@@ -146,4 +146,21 @@ describe("drae.pro portfolio", () => {
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByRole("dialog")).toBeNull();
   });
+
+  it("lists every Motion sample below the collage, and plays a GTA 6 Short from YouTube in the centre", () => {
+    renderAt("/projects/motion");
+    const page = screen.getByRole("dialog", { name: "Motion projects" });
+    const grid = within(page).getByRole("region", { name: "All Motion samples" });
+    // 5 Laundrae ads + 10 Xplained reels + 20 clipping Shorts.
+    expect(within(grid).getAllByRole("button")).toHaveLength(35);
+
+    fireEvent.click(within(grid).getByRole("button", { name: /Xplained affiliate reel · Fast charger/ }));
+    expect(page.querySelector("video")).toHaveAttribute("src", "/assets/videos/xplained/xplained-fast-charger.mp4");
+
+    fireEvent.click(within(grid).getByRole("button", { name: /His first GTA 6 cop chase/ }));
+    expect(page.querySelector("iframe")).toHaveAttribute(
+      "src",
+      expect.stringContaining("youtube-nocookie.com/embed/vYeg4bkpEyc"),
+    );
+  });
 });

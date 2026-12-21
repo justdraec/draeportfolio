@@ -47,14 +47,18 @@ const ProjectsDeckSection = () => {
       const sec = sectionRef.current;
       if (!sec) return;
       const step = window.innerHeight * STEP_VH;
-      const progress = Math.min(count - 1, Math.max(0, -sec.getBoundingClientRect().top / step));
+      const top = sec.getBoundingClientRect().top;
+      // While the section scrolls into view, Apps is still tipped back in the stack (-1) and
+      // flips upright as the section reaches the top, the same move every later card makes.
+      const progress =
+        top > 0 ? -Math.min(1, top / window.innerHeight) : Math.min(count - 1, -top / step);
       cardRefs.current.forEach((el, i) => {
         if (!el) return;
         const { transform, opacity } = cardTransform(i - progress, el.offsetHeight);
         el.style.transform = transform;
         el.style.opacity = String(opacity);
       });
-      setActive(Math.round(progress));
+      setActive(Math.max(0, Math.round(progress)));
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);

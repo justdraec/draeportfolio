@@ -14,29 +14,30 @@ const HeroSection = () => {
   return (
     <section
       id="top"
-      className="relative bg-white text-black px-5 sm:px-10 md:px-14 pt-4 md:pt-8 pb-10 md:pb-16 overflow-x-clip"
+      className="hero relative flex bg-white text-black px-5 sm:px-10 md:px-14 pt-4 md:pt-8 pb-8 lg:pb-0 overflow-x-clip"
     >
-      <div className="max-w-[1380px] mx-auto flex flex-col items-center">
+      <div className="w-full max-w-[1380px] mx-auto flex flex-col items-center">
         {/* Giant Edge-to-Edge Display Headline */}
         <h1
           className="w-full text-center font-display uppercase text-black leading-[0.88] tracking-[-0.03em] select-none relative z-[1]"
-          style={{ fontSize: "clamp(48px, 12vw, 184px)" }}
+          style={{ fontSize: "var(--hero-type)" }}
         >
           {hero.headline}
         </h1>
 
-        {/* Layered Stylized Character + Asymmetric Flanking Statement & Aurora CTA */}
-        <div className="relative z-[2] w-full -mt-5 sm:-mt-10 md:-mt-16 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-6 md:gap-8">
+        {/* The character fills what's left of the screen. From lg up it stands on the bottom edge, with
+            the statement and button beside its head; below that they stack underneath. */}
+        <div className="relative z-[2] w-full flex-1 -mt-5 sm:-mt-10 md:-mt-16 flex flex-col items-center gap-5">
           {/* Left 3-Line Uppercase Intro Statement + Laundrae Creator Pill */}
-          <div className="order-2 md:order-1 text-center md:text-left">
-            <p className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.06em] leading-[1.45] text-black/90 max-w-[260px] mx-auto md:mx-0">
+          <div className="hero-side left-0 order-2 text-center lg:text-left">
+            <p className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.06em] leading-[1.45] text-black/90 max-w-[260px] mx-auto lg:mx-0">
               {hero.leftStatementLines.map((line) => (
                 <span key={line} className="block">
                   {line}
                 </span>
               ))}
             </p>
-            <p className="mt-2.5 text-[13px] sm:text-sm leading-snug text-black/70 max-w-[260px] mx-auto md:mx-0">
+            <p className="mt-2.5 text-[13px] sm:text-sm leading-snug text-black/70 max-w-[260px] mx-auto lg:mx-0">
               {hero.valueLine}
             </p>
 
@@ -56,23 +57,19 @@ const HeroSection = () => {
           </div>
 
           {/* Center Stylized Character Overlapping Headline */}
-          <div className="order-1 md:order-2 flex justify-center">
+          <div className="order-1 relative w-full flex-1 min-h-[260px]">
             <img
               src={draeCharacter}
               alt="Drae Cabatit — Stylized Character Portrait"
               width={612}
               height={822}
               loading="eager"
-              className="h-[260px] sm:h-[340px] md:h-[420px] lg:h-[460px] w-auto object-contain select-none"
-              style={{
-                maskImage: "linear-gradient(to bottom, black 78%, transparent 100%)",
-                WebkitMaskImage: "linear-gradient(to bottom, black 78%, transparent 100%)",
-              }}
+              className="hero-character absolute inset-0 h-full w-full object-contain object-top lg:object-bottom select-none"
             />
           </div>
 
           {/* Right Signature Laundrae-Tinted Pill CTA */}
-          <div className="order-3 flex justify-center md:justify-end">
+          <div className="hero-side right-0 order-3 flex justify-center">
             <a
               href="#contact"
               onClick={(e) => {

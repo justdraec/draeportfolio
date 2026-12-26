@@ -320,6 +320,20 @@ dialog.native-modal::backdrop {
   .project-card { border-radius: 22px; }
 }
 
+/* ─── Hero: with the 56px menu above it, exactly one screen tall ─── */
+.hero { --hero-type: clamp(48px, 12vw, 184px); min-height: calc(100svh - 56px); }
+.hero-character { -webkit-mask-image: linear-gradient(to top, transparent, black var(--hero-fade)); mask-image: linear-gradient(to top, transparent, black var(--hero-fade)); }
+@property --hero-fade { syntax: "<percentage>"; inherits: false; initial-value: 22%; }
+@media (min-width: 1024px) {
+  .hero { min-height: max(560px, calc(100svh - 56px)); }
+  .hero-side { position: absolute; z-index: 1; top: 34%; translate: 0 -50%; }
+  /* Solid while it stands on the screen's edge; softens as the page moves, so no hard cut shows. */
+  @supports (animation-timeline: scroll()) {
+    .hero-character { animation: hero-fade linear both; animation-timeline: scroll(root); animation-range: 0 200px; }
+  }
+}
+@keyframes hero-fade { from { --hero-fade: 0%; } to { --hero-fade: 22%; } }
+
 /* ─── Sheets: each section slides up over the one before it ─── */
 .sheet-edge { box-shadow: 0 -24px 60px -20px rgba(0, 0, 0, 0.28); }
 

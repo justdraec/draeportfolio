@@ -2,7 +2,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import type { ProjectShowcase } from "@/data/projectShowcase";
 import { phoneDemo, tabletDemo } from "@/data/appDemo";
+import { graphicsSlides, solidOn } from "@/data/graphicsStory";
 import AppEvolveHero from "@/components/AppEvolveHero";
+import GraphicsHero from "@/components/GraphicsHero";
 import MilestoneTimeline from "@/components/MilestoneTimeline";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 
@@ -30,7 +32,7 @@ const useViewport = () => {
  * A project's own page (/projects/:key). A thin edge-on stack spins to face you, then bursts
  * into a full-screen collage (Webflow image-animation pin, first 5 s, spread wider). Click a side
  * image to swap it into the centre; videos play once they're in the centre. Apps opens with the
- * app evolving on one device instead.
+ * app evolving on one device instead, and Graphics with a deck of slides.
  */
 const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
   const navigate = useNavigate();
@@ -40,9 +42,13 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
   const { w: vw, h: vh } = useViewport();
   const slots = phone ? SLOTS_PHONE : SLOTS_DESKTOP;
   const all = project.shots;
-  // Apps opens with the evolving device, so it has no collage.
+  // Apps opens with the evolving device and Graphics with its slides, so they have no collage.
   const evolves = project.key === "apps";
-  const shots = evolves ? [] : all.slice(0, slots.length);
+  const slideDeck = project.key === "graphics";
+  const ownOpening = evolves || slideDeck;
+  const [slide, setSlide] = useState(0);
+  const slideInk = slideDeck ? graphicsSlides[slide].ink : undefined;
+  const shots = ownOpening ? [] : all.slice(0, slots.length);
 
   // order[slot] = index into all shots; order[0] is the big centre image. The grid below can
   // bring any shot into the centre, so the collage isn't limited to the first ten.
@@ -160,10 +166,10 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
       ref={scrollerRef}
       className="fixed inset-0 z-[100] bg-black text-white overflow-y-auto overflow-x-hidden overscroll-contain"
     >
-      <div className={`relative ${evolves ? "" : "h-[100svh] overflow-hidden"}`}>
-      <div className={`absolute z-20 top-0 inset-x-0 flex justify-between items-start gap-4 px-5 sm:px-10 pt-5 sm:pt-6 pointer-events-none ${evolves ? "text-[#04241f]" : ""}`}>
+      <div className={`relative ${ownOpening ? "" : "h-[100svh] overflow-hidden"}`}>
+      <div className={`absolute z-20 top-0 inset-x-0 flex justify-between items-start gap-4 px-5 sm:px-10 pt-5 sm:pt-6 pointer-events-none ${evolves ? "text-[#04241f]" : ""} ${slideDeck ? "gfx-fade" : ""}`} style={{ color: slideInk }}>
         <div className="pointer-events-auto">
-          <h1 className="font-display uppercase leading-[0.95]" style={{ fontSize: evolves ? "clamp(22px, 2vw, 28px)" : "clamp(28px, 5vw, 64px)" }}>
+          <h1 className="font-display uppercase leading-[0.95]" style={{ fontSize: ownOpening ? "clamp(22px, 2vw, 28px)" : "clamp(28px, 5vw, 64px)" }}>
             {project.title}
           </h1>
         </div>
@@ -172,8 +178,10 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
           type="button"
           onClick={close}
           className={`pointer-events-auto shrink-0 rounded-full px-4 sm:px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.1em] focus-visible:outline-none focus-visible:ring-2 ${
+            slideDeck ? "focus-visible:ring-current focus-visible:ring-offset-2" :
             evolves ? "bg-[#04241f] text-white focus-visible:ring-white" : "bg-white text-black focus-visible:ring-[#2EE59D]"
           }`}
+          style={slideDeck ? solidOn(graphicsSlides[slide]) : undefined}
         >
           ← All projects
         </button>
@@ -184,6 +192,16 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
           key={phone ? "phone" : "tablet"}
           demo={phone ? phoneDemo : tabletDemo}
           device={phone ? "phone" : "tablet"}
+          reduceMotion={reduceMotion}
+          onSeeStory={seeAll}
+        />
+      )}
+
+      {slideDeck && (
+        <GraphicsHero
+          slides={graphicsSlides}
+          current={slide}
+          onChange={setSlide}
           reduceMotion={reduceMotion}
           onSeeStory={seeAll}
         />
@@ -245,7 +263,7 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
           </figure>
         );
       })}
-        {!evolves && all.length > shots.length && (
+        {!ownOpening && all.length > shots.length && (
           <a
             href="#all-samples"
             onClick={(e) => {
@@ -260,7 +278,12 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
       </div>
 
       {project.milestones ? (
-        <MilestoneTimeline milestones={project.milestones} title={project.title} />
+        <MilestoneTimeline
+          milestones={project.milestones}
+          title={project.title}
+          heading={slideDeck ? "How it came together" : undefined}
+          theme={slideDeck ? project : undefined}
+        />
       ) : (
       <section id="all-samples" aria-label={`All ${project.title} samples`} className="px-5 sm:px-10 pt-14 pb-20">
         <h2 className="font-display uppercase text-[28px] sm:text-[40px] leading-none">

@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import type { ProjectShowcase } from "@/data/projectShowcase";
 import { phoneDemo, tabletDemo } from "@/data/appDemo";
 import AppEvolveHero from "@/components/AppEvolveHero";
+import AutomationsHero from "@/components/AutomationsHero";
 import MilestoneTimeline from "@/components/MilestoneTimeline";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 
@@ -30,7 +31,7 @@ const useViewport = () => {
  * A project's own page (/projects/:key). A thin edge-on stack spins to face you, then bursts
  * into a full-screen collage (Webflow image-animation pin, first 5 s, spread wider). Click a side
  * image to swap it into the centre; videos play once they're in the centre. Apps opens with the
- * app evolving on one device instead.
+ * app evolving on one device instead, and Automations with a ride along its workflows.
  */
 const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
   const navigate = useNavigate();
@@ -42,7 +43,9 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
   const all = project.shots;
   // Apps opens with the evolving device, so it has no collage.
   const evolves = project.key === "apps";
-  const shots = evolves ? [] : all.slice(0, slots.length);
+  // Automations opens with its workflows running, and the whole page takes its card's colour.
+  const rides = project.key === "automations";
+  const shots = evolves || rides ? [] : all.slice(0, slots.length);
 
   // order[slot] = index into all shots; order[0] is the big centre image. The grid below can
   // bring any shot into the centre, so the collage isn't limited to the first ten.
@@ -160,10 +163,10 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
       ref={scrollerRef}
       className="fixed inset-0 z-[100] bg-black text-white overflow-y-auto overflow-x-hidden overscroll-contain"
     >
-      <div className={`relative ${evolves ? "" : "h-[100svh] overflow-hidden"}`}>
+      <div className={`relative ${evolves || rides ? "" : "h-[100svh] overflow-hidden"}`}>
       <div className={`absolute z-20 top-0 inset-x-0 flex justify-between items-start gap-4 px-5 sm:px-10 pt-5 sm:pt-6 pointer-events-none ${evolves ? "text-[#04241f]" : ""}`}>
         <div className="pointer-events-auto">
-          <h1 className="font-display uppercase leading-[0.95]" style={{ fontSize: evolves ? "clamp(22px, 2vw, 28px)" : "clamp(28px, 5vw, 64px)" }}>
+          <h1 className="font-display uppercase leading-[0.95]" style={{ fontSize: rides ? "clamp(18px, 2vw, 28px)" : evolves ? "clamp(22px, 2vw, 28px)" : "clamp(28px, 5vw, 64px)" }}>
             {project.title}
           </h1>
         </div>
@@ -188,6 +191,8 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
           onSeeStory={seeAll}
         />
       )}
+
+      {rides && <AutomationsHero color={project.color} reduceMotion={reduceMotion} onSeeStory={seeAll} />}
 
       {order.map((k, slot) => {
         const shot = all[k];
@@ -245,7 +250,7 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
           </figure>
         );
       })}
-        {!evolves && all.length > shots.length && (
+        {!evolves && !rides && all.length > shots.length && (
           <a
             href="#all-samples"
             onClick={(e) => {
@@ -260,7 +265,14 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
       </div>
 
       {project.milestones ? (
-        <MilestoneTimeline milestones={project.milestones} title={project.title} />
+        <div className={rides ? "ride-story" : undefined}>
+          <MilestoneTimeline
+            milestones={project.milestones}
+            title={project.title}
+            heading={rides ? "What I built" : undefined}
+            theme={rides ? project : undefined}
+          />
+        </div>
       ) : (
       <section id="all-samples" aria-label={`All ${project.title} samples`} className="px-5 sm:px-10 pt-14 pb-20">
         <h2 className="font-display uppercase text-[28px] sm:text-[40px] leading-none">

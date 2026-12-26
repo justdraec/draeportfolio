@@ -93,7 +93,7 @@ const AdminDashboard = () => {
   const handleResetPassword = async () => {
     if (!user?.email) return;
     const { error } = await supabase.auth.resetPasswordForEmail(user.email, {
-      redirectTo: `https://draeportfolio.lovable.app/reset-password`,
+      redirectTo: `https://drae.pro/reset-password`,
     });
     if (error) {
       toast({ title: "Error", description: error.message, variant: "destructive" });

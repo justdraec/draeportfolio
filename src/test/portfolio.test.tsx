@@ -106,6 +106,29 @@ describe("drae.pro portfolio", () => {
     expect(contact).toHaveTextContent("Opens your email app");
   });
 
+  it("reveals About Me with the scroll, and hides it again on the way back up", () => {
+    const { container } = renderAt();
+    const about = container.querySelector<HTMLElement>("#about")!;
+    let scrolled = 0;
+    vi.spyOn(about, "offsetHeight", "get").mockReturnValue(window.innerHeight);
+    vi.spyOn(about, "getBoundingClientRect").mockImplementation(() => ({ top: 700 - scrolled }) as DOMRect);
+    vi.spyOn(window, "scrollY", "get").mockImplementation(() => scrolled);
+    const heading = within(about).getByRole("heading");
+    const lastWord = [...about.querySelectorAll<HTMLElement>('[data-scrub="word"]')].at(-1)!;
+    const opacityAt = (y: number) => {
+      scrolled = y;
+      fireEvent.scroll(window);
+      return [heading, lastWord].map((el) => Number(el.style.opacity));
+    };
+
+    expect(opacityAt(0)).toEqual([0, 0]);
+    expect(opacityAt(300)).toEqual([1, 0]);
+    expect(opacityAt(700)).toEqual([1, 1]);
+    expect(opacityAt(0)).toEqual([0, 0]);
+    expect(about.textContent).toContain("products like Laundrae (live on Google Play), wire production n8n & Make.com");
+    vi.restoreAllMocks();
+  });
+
   it("shows projects as 4 colour-coded sticky stacked cards with bold titles", () => {
     renderAt();
     const stack = screen.getByRole("list", { name: "Projects" });
@@ -139,6 +162,8 @@ describe("drae.pro portfolio", () => {
     renderAt("/projects/apps");
     const page = screen.getByRole("dialog", { name: "Apps projects" });
     const story = within(page).getByRole("region", { name: "How Apps was designed" });
+    // The whole page keeps the Apps card's colour.
+    expect(story).toHaveStyle({ background: "#00c5ad", color: "#04241f" });
     expect(within(story).getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual([
       "First version",
       "Moved to Android",

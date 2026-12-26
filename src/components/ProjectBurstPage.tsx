@@ -159,6 +159,7 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
       aria-label={`${project.title} projects`}
       ref={scrollerRef}
       className="fixed inset-0 z-[100] bg-black text-white overflow-y-auto overflow-x-hidden overscroll-contain"
+      style={evolves ? { background: project.color } : undefined}
     >
       <div className={`relative ${evolves ? "" : "h-[100svh] overflow-hidden"}`}>
       <div className={`absolute z-20 top-0 inset-x-0 flex justify-between items-start gap-4 px-5 sm:px-10 pt-5 sm:pt-6 pointer-events-none ${evolves ? "text-[#04241f]" : ""}`}>
@@ -260,7 +261,7 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
       </div>
 
       {project.milestones ? (
-        <MilestoneTimeline milestones={project.milestones} title={project.title} />
+        <MilestoneTimeline milestones={project.milestones} title={project.title} theme={evolves ? project : undefined} />
       ) : (
       <section id="all-samples" aria-label={`All ${project.title} samples`} className="px-5 sm:px-10 pt-14 pb-20">
         <h2 className="font-display uppercase text-[28px] sm:text-[40px] leading-none">

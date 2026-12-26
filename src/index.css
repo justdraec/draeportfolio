@@ -333,6 +333,9 @@ dialog.native-modal::backdrop {
 .reveal-ready .reveal-heading:not(.is-revealed) { scale: 0.7; filter: blur(10px); opacity: 0.15; }
 .reveal-ready .reveal-row:not(.is-revealed) { translate: 0 28px; filter: blur(6px); opacity: 0; }
 
+/* Reached by keyboard before the scroll has revealed it: show it. */
+.about-cta:focus-within { opacity: 1 !important; }
+
 /* ─── Project page burst collage (Webflow image-animation pin, 0:00–0:05) ─── */
 .burst-shot {
   position: absolute;

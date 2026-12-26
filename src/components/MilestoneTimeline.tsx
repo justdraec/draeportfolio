@@ -75,7 +75,7 @@ const MilestoneTimeline = ({ milestones, title, heading = "How I got here", them
                 className={`relative border-l ${theme ? "border-current" : "border-white/20"} pl-6 sm:pl-12 pb-20 sm:pb-28 last:pb-0`}
               >
                 <span aria-hidden className={`absolute -left-[7px] top-1 h-[13px] w-[13px] rounded-full ${theme ? "bg-current" : "bg-[#00c5ad]"}`} />
-                {m.date && <p className="text-[14px] leading-none opacity-70 pt-1">{m.date}</p>}
+                <p className="text-[14px] leading-none opacity-70 pt-1">{m.date}</p>
                 <h3 className="mt-3 font-display uppercase text-[26px] sm:text-[40px] leading-none">{m.title}</h3>
                 <p className="mt-3 max-w-[56ch] text-[15px] sm:text-[17px] leading-relaxed opacity-80">{m.line}</p>
                 <div className="mt-7">{thumb(start, m.shots[0].height > m.shots[0].width ? "w-full sm:max-w-[560px]" : "w-full", "block w-full h-auto")}</div>

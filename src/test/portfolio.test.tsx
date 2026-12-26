@@ -257,7 +257,7 @@ describe("drae.pro portfolio", () => {
     }
   });
 
-  it("sorts the Graphics work into 7 chapters below the opening", () => {
+  it("sorts the Graphics work into 6 chapters below the opening", () => {
     renderAt("/projects/graphics");
     const story = screen.getByRole("region", { name: "How Graphics was designed" });
     // The chapters sit on the Graphics card's own colour
@@ -269,7 +269,6 @@ describe("drae.pro portfolio", () => {
       "Launch posters and a flyer",
       "Ads and posts",
       "An 8-slide carousel",
-      "Other channels",
     ]);
     fireEvent.click(within(story).getByRole("button", { name: "Enlarge A5 print flyer, Launch posters and a flyer" }));
     expect(within(story).getByRole("img", { name: "A5 print flyer", hidden: true })).toBeInTheDocument();

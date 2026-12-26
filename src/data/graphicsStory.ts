@@ -44,8 +44,7 @@ export const graphicsSlides: GraphicsSlide[] = [
 ];
 
 /**
- * The Graphics chapters. Dates come from the design files and folders; a chapter without a known
- * date has none. File names start with the chapter's group (public/assets/graphics/story/).
+ * The Graphics chapters. Dates come from the design files and folders. File names start with the chapter's group (public/assets/graphics/story/).
  */
 export const graphicsMilestones: Milestone[] = [
   {
@@ -121,19 +120,5 @@ export const graphicsMilestones: Milestone[] = [
     title: "An 8-slide carousel",
     line: "One order from drop-off to claim, one colour per step.",
     shots: graphicsSlides.map((s) => at(s.src, 1080, 1350, s.caption)),
-  },
-  {
-    date: "",
-    title: "Other channels",
-    line: "Xplained, Disclipper and Shorts thumbnails.",
-    shots: [
-      at("/assets/graphics/xplained-fb-cover.webp", 1640, 624, "Xplained Facebook cover"),
-      at("/assets/graphics/xplained-profile.webp", 720, 720, "Xplained mascot logo"),
-      at("/assets/graphics/disclipper-banner.webp", 1600, 900, "Disclipper YouTube banner"),
-      at("/assets/clips/clip-gps.webp", 720, 1280, "Shorts thumbnail, no GPS"),
-      at("/assets/clips/clip-banana.webp", 720, 1280, "Shorts thumbnail, banana"),
-      at("/assets/clips/clip-jet.webp", 720, 1280, "Shorts thumbnail, fighter jet"),
-      at("/assets/clips/clip-robpay.webp", 720, 1280, "Shorts thumbnail, $3"),
-    ],
   },
 ];

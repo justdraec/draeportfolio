@@ -388,7 +388,19 @@ dialog.native-modal::backdrop {
 @keyframes evolve-glide { from { transform: translateX(3.5%); } to { transform: none; } }
 @keyframes evolve-popup { from { transform: scale(0.95); } to { transform: none; } }
 
+/* Graphics opening: slides pass by, and the screen takes the colour of the one in front. */
+.gfx-hero { gap: clamp(20px, 3vh, 30px); }
+/* Everything that takes the slide's colours fades together, so text never sits on its own colour. */
+.gfx-fade { transition: background-color 0.6s, border-color 0.6s, color 0.6s; }
+.gfx-headline { font-size: clamp(32px, min(5vw, 8.4vh), 76px); line-height: 0.95; letter-spacing: -0.02em; text-wrap: balance; }
+.gfx-deck { position: relative; height: clamp(300px, 100svh - 330px, 640px); max-height: 97vw; aspect-ratio: 4 / 5; touch-action: pan-y; user-select: none; }
+.gfx-slide { position: absolute; inset: 0; z-index: calc(10 - var(--depth)); transform: translateX(calc(var(--offset) * 108%)) rotate(calc(var(--offset) * 3deg)) scale(calc(1 - var(--depth) * 0.1)); transition: transform 0.8s cubic-bezier(0.3, 0.8, 0.2, 1), opacity 0.5s; border-radius: 14px; box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.65); cursor: pointer; }
+.gfx-slide.is-far { opacity: 0; pointer-events: none; }
+.gfx-slide img { width: 100%; height: 100%; border-radius: inherit; }
+.gfx-slide:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
 @media (prefers-reduced-motion: reduce) {
+  .gfx-fade, .gfx-slide { transition: none; }
   .evolve-tab.is-on, .evolve-tap { transition: none; }
   .evolve-tab.is-on .evolve-page { animation: none; }
   .glass-card, .burst-shot-settled { transition: none; }

@@ -20,7 +20,7 @@ import workflowWalkthrough from "@/assets/workflow-walkthrough.svg";
 import { appMilestones, type Milestone } from "@/data/appMilestones";
 import { clipAssets, xplainedReels } from "@/data/clipAssets";
 import { promoVideoAssets } from "@/data/videoAssets";
-import { graphicDesignAssets } from "@/data/graphicAssets";
+import { graphicsMilestones } from "@/data/graphicsStory";
 
 export interface ProjectShot {
   src: string;
@@ -122,16 +122,9 @@ export const projectShowcases: ProjectShowcase[] = [
     title: "Graphics",
     eyebrow: "Brand · typography · static ads · print",
     cover: "/assets/graphics/laundrae-brand-identity.png",
-    shots: [
-      ...graphicDesignAssets.map((g) => ({ src: g.imageUrl ?? "", caption: g.title })),
-      { src: "/assets/graphics/xplained-fb-cover.webp", caption: "Xplained Facebook cover · \"Learn it before you Buy it\"" },
-      { src: "/assets/graphics/xplained-profile.webp", caption: "Xplained mascot logo" },
-      { src: "/assets/graphics/disclipper-banner.webp", caption: "Disclipper YouTube channel banner · GTA 6 Shorts" },
-      { src: "/assets/clips/clip-gps.webp", caption: "Shorts thumbnail · bold hook type" },
-      { src: "/assets/clips/clip-banana.webp", caption: "Shorts thumbnail · bold hook type" },
-      { src: "/assets/clips/clip-jet.webp", caption: "Shorts thumbnail · bold hook type" },
-      { src: "/assets/clips/clip-robpay.webp", caption: "Shorts thumbnail · bold hook type" },
-    ],
+    milestones: graphicsMilestones,
+    // The Graphics page opens with the slides in src/data/graphicsStory.ts, not a collage.
+    shots: [],
   },
 ];
 

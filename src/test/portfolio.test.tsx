@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { phoneDemo, tabletDemo } from "@/data/appDemo";
 import { appMilestones } from "@/data/appMilestones";
+import { graphicsMilestones, graphicsSlides } from "@/data/graphicsStory";
 import { projectShowcases } from "@/data/projectShowcase";
 import { describe, it, expect, vi } from "vitest";
 import { act, render, screen, fireEvent, within } from "@testing-library/react";
@@ -143,11 +144,11 @@ describe("drae.pro portfolio", () => {
 
   it("opens a project's own page from the deck, swaps a side image into the centre, and closes", () => {
     renderAt();
-    fireEvent.click(screen.getByRole("button", { name: "Open Graphics projects" }));
+    fireEvent.click(screen.getByRole("button", { name: "Open Automations projects" }));
 
-    const page = screen.getByRole("dialog", { name: "Graphics projects" });
-    expect(within(page).getByRole("heading", { name: "Graphics" })).toBeInTheDocument();
-    const [centre, side] = projectShowcases.find((p) => p.key === "graphics")!.shots;
+    const page = screen.getByRole("dialog", { name: "Automations projects" });
+    expect(within(page).getByRole("heading", { name: "Automations" })).toBeInTheDocument();
+    const [centre, side] = projectShowcases.find((p) => p.key === "automations")!.shots;
 
     // The centre image is the first shot; clicking a side image swaps it in
     expect(within(page).getByRole("img", { name: centre.caption })).toHaveClass("object-contain");
@@ -214,9 +215,94 @@ describe("drae.pro portfolio", () => {
     }
   });
 
+  it("opens Graphics with the slides passing by until paused, and lets a tap pick one", async () => {
+    vi.useFakeTimers();
+    try {
+      renderAt("/projects/graphics");
+      const page = screen.getByRole("dialog", { name: "Graphics projects" });
+      const deck = within(page).getByRole("group", { name: /Laundrae carousel/ });
+      const front = () => deck.querySelector("[aria-current]")?.getAttribute("aria-label");
+      const wait = async (ms: number) => {
+        for (let t = 0; t < ms; t += 50) await act(async () => void vi.advanceTimersByTime(50));
+      };
+      expect(within(page).queryAllByRole("figure")).toHaveLength(0);
+      expect(front()).toBe("From drop-off to claim");
+      await wait(1700);
+      expect(front()).toBe("Receive the order");
+
+      fireEvent.click(within(page).getByRole("button", { name: "Pause" }));
+      await wait(6000);
+      expect(front()).toBe("Receive the order");
+      fireEvent.click(within(deck).getByRole("button", { name: "Move it to the dryer" }));
+      expect(front()).toBe("Move it to the dryer");
+      // jsdom has no PointerEvent, so send the positions on mouse events
+      fireEvent(deck, new MouseEvent("pointerdown", { bubbles: true, clientX: 200 }));
+      fireEvent(deck, new MouseEvent("pointerup", { bubbles: true, clientX: 100 }));
+      expect(front()).toBe("Fold and pack");
+
+      fireEvent.click(within(page).getByRole("button", { name: "Play" }));
+      await wait(1700);
+      expect(front()).toBe("Put it on a shelf");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("keeps the Graphics slides still for reduced motion, and rests them in a hidden tab", async () => {
+    vi.useFakeTimers();
+    const wait = async (ms: number) => {
+      for (let t = 0; t < ms; t += 50) await act(async () => void vi.advanceTimersByTime(50));
+    };
+    const front = () => document.querySelector(".gfx-deck [aria-current]")?.getAttribute("aria-label");
+    const media = vi.spyOn(window, "matchMedia");
+    const plain = window.matchMedia("");
+    const hidden = vi.spyOn(document, "hidden", "get").mockReturnValue(false);
+    try {
+      media.mockImplementation((query) => ({ ...plain, media: query, matches: query.includes("reduced-motion") }));
+      const { unmount } = renderAt("/projects/graphics");
+      await wait(4000);
+      expect(front()).toBe("From drop-off to claim");
+      expect(screen.getByRole("button", { name: "Play" })).toBeInTheDocument();
+      unmount();
+
+      media.mockImplementation((query) => ({ ...plain, media: query, matches: false }));
+      renderAt("/projects/graphics");
+      hidden.mockReturnValue(true);
+      fireEvent(document, new Event("visibilitychange"));
+      await wait(4000);
+      expect(front()).toBe("From drop-off to claim");
+      hidden.mockReturnValue(false);
+      fireEvent(document, new Event("visibilitychange"));
+      await wait(1700);
+      expect(front()).toBe("Receive the order");
+    } finally {
+      media.mockRestore();
+      hidden.mockRestore();
+      vi.useRealTimers();
+    }
+  });
+
+  it("sorts the Graphics work into 6 chapters below the opening", () => {
+    renderAt("/projects/graphics");
+    const story = screen.getByRole("region", { name: "How Graphics was designed" });
+    // The chapters sit on the Graphics card's own colour
+    expect(story).toHaveStyle({ background: projectShowcases.find((p) => p.key === "graphics")!.color });
+    expect(within(story).getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual([
+      "Finding the logo",
+      "First campaign",
+      "The claim ticket logo",
+      "Launch posters and a flyer",
+      "Ads and posts",
+      "An 8-slide carousel",
+    ]);
+    fireEvent.click(within(story).getByRole("button", { name: "Enlarge A5 print flyer, Launch posters and a flyer" }));
+    expect(within(story).getByRole("img", { name: "A5 print flyer", hidden: true })).toBeInTheDocument();
+  });
+
   it("every milestone and demo image exists on disk", () => {
     const files = [
-      ...appMilestones.flatMap((m) => m.shots.map((s) => s.src)),
+      ...[...appMilestones, ...graphicsMilestones].flatMap((m) => m.shots.map((s) => s.src)),
+      ...graphicsSlides.map((s) => s.src),
       ...[tabletDemo, phoneDemo].flatMap((d) => [...d.versions, ...d.tabs].map((s) => s.src)),
     ];
     expect(files.filter((f) => !existsSync(`public${f}`))).toEqual([]);

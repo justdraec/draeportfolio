@@ -1,0 +1,36 @@
+/* Automations page: the ride along a workflow, and its chapters on the card's purple. */
+.ride-hero { gap: clamp(14px, 2.4vh, 26px); }
+.ride-headline { font-size: clamp(34px, min(5.6vw, 9.5vh), 84px); line-height: 0.95; letter-spacing: -0.02em; text-wrap: balance; }
+.ride-stage { position: relative; flex: 1; width: 100%; min-height: 340px; }
+.ride-run { position: absolute; inset: 0; animation: ride-fade 0.4s ease both; }
+.ride-camera { transform-origin: 0 0; transition: transform 0.43s cubic-bezier(0.65, 0, 0.35, 1); }
+.ride-camera.is-done { transition: transform 1.1s cubic-bezier(0.65, 0, 0.35, 1); }
+.ride-dot { fill: #fff; opacity: 0.3; transition: opacity 0.1s; }
+.ride-dot.is-lit { opacity: 1; }
+.ride-step { opacity: 0.5; }
+.ride-step.is-side { opacity: 0.32; }
+.ride-tile { stroke-width: 0; }
+.ride-step.is-lit { opacity: 1; animation: ride-pop 0.4s 0.3s ease-out backwards; transition: opacity 0.2s 0.3s; }
+.ride-step.is-lit .ride-tile { stroke-width: 6; transition: stroke-width 0.2s 0.3s; }
+.ride-check { opacity: 0; }
+.ride-step.is-lit .ride-check { opacity: 1; transition: opacity 0.15s 0.45s; }
+.ride-says { position: absolute; left: 0; right: 0; text-align: center; font-size: clamp(22px, 2.6vw, 38px); line-height: 1.1; animation: ride-fade 0.25s 0.2s ease both; }
+.ride-result { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; padding: 16px 26px 16px 16px; border-radius: 22px; background: #fff; color: #160a3d; white-space: nowrap; box-shadow: 0 30px 70px -20px rgba(26, 10, 85, 0.6); animation: ride-result 0.4s 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.ride-result-icon { display: grid; place-items: center; width: 58px; height: 58px; flex: none; border-radius: 16px; }
+.ride-result b { display: block; font-size: clamp(18px, 1.9vw, 27px); line-height: 1.15; }
+.ride-result b + span { font-size: clamp(13px, 1.1vw, 16px); color: #4d4370; }
+/* Full-strength white: faded text is too weak on this purple. */
+.ride-story ol p { opacity: 1; }
+/* Workflow strips can be very wide: shrink them to the page instead of running past its edge. */
+@media (min-width: 640px) {
+  .ride-story li li { max-width: 100%; }
+  .ride-story li li img { height: auto; max-height: 180px; }
+}
+@keyframes ride-fade { from { opacity: 0; } }
+@keyframes ride-pop { 50% { transform: scale(1.14); } }
+@keyframes ride-result { from { opacity: 0; transform: translate(-50%, 50px) scale(0.86); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ride-run, .ride-says, .ride-result, .ride-step.is-lit { animation: none; }
+  .ride-camera, .ride-camera.is-done, .ride-dot, .ride-dot.is-lit, .ride-step.is-lit, .ride-step.is-lit .ride-tile, .ride-step.is-lit .ride-check { transition: none; }
+}

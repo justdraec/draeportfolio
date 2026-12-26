@@ -1,23 +1,6 @@
-import scnPortalDashboard from "@/assets/scn-portal-dashboard.png";
-import scnSettlementLetter from "@/assets/scn-settlement-letter.png";
-import scnWtTrade from "@/assets/scn-walkthrough-trade-notification.png";
-import workflowInbox from "@/assets/workflow-inbox-manager.png";
-import workflowOpportunity from "@/assets/workflow-opportunity-surfacer.png";
-import workflowClaudeOps from "@/assets/workflow-claude-ops.svg";
 import workflowVoiceAgent from "@/assets/workflow-voice-agent.png";
-import workflowMarketScraper from "@/assets/workflow-market-scraper.png";
-import scnDefectNumbering from "@/assets/scn-defect-auto-numbering.png";
-import scnDefectWebhook from "@/assets/scn-defect-pass-action-webhook.png";
-import scnDefectUndo from "@/assets/scn-defect-undo-branch.png";
-import scnPortalSignin from "@/assets/scn-portal-signin.png";
-import scnWt24h from "@/assets/scn-walkthrough-24h-reminder.png";
-import scnWt48h from "@/assets/scn-walkthrough-48h-reminder.png";
-import scnWtBooking from "@/assets/scn-walkthrough-booking-confirmation.png";
-import workflowClientPortal from "@/assets/workflow-client-portal.svg";
-import workflowHandover from "@/assets/workflow-handover-defects.svg";
-import workflowSettlement from "@/assets/workflow-settlement-journey.svg";
-import workflowWalkthrough from "@/assets/workflow-walkthrough.svg";
 import { appMilestones, type Milestone } from "@/data/appMilestones";
+import { automationsMilestones } from "@/data/automationsMilestones";
 import { clipAssets, xplainedReels } from "@/data/clipAssets";
 import { promoVideoAssets } from "@/data/videoAssets";
 import { graphicsMilestones } from "@/data/graphicsStory";
@@ -67,27 +50,9 @@ export const projectShowcases: ProjectShowcase[] = [
     title: "Automations",
     eyebrow: "Make.com · n8n · Claude Code",
     cover: workflowVoiceAgent,
-    shots: [
-      { src: scnPortalDashboard, caption: "Buyer & homeowner portal · Softr + Airtable" },
-      { src: workflowVoiceAgent, caption: "AI lead qualifier + voice caller · Make + VAPI" },
-      { src: workflowInbox, caption: "Smart Inbox Manager · n8n + RAG" },
-      { src: workflowOpportunity, caption: "Opportunity Surfacer · n8n + Pinecone" },
-      { src: workflowMarketScraper, caption: "Website scraper & lead engine · Make + Apify" },
-      { src: scnSettlementLetter, caption: "Settlement letter dispatch · Make.com" },
-      { src: scnWtTrade, caption: "6 PM trade defect dispatch · Make.com" },
-      { src: workflowClaudeOps, caption: "Claude Code AI ops layer · 8 subagents" },
-      { src: workflowSettlement, caption: "Settlement journey · 14-scenario Make.com map" },
-      { src: workflowWalkthrough, caption: "Walkthrough booking flow · Make.com" },
-      { src: scnWtBooking, caption: "Walkthrough booking confirmation · auto email" },
-      { src: scnWt48h, caption: "48-hour walkthrough reminder · Make.com" },
-      { src: scnWt24h, caption: "24-hour walkthrough reminder · Make.com" },
-      { src: workflowHandover, caption: "Handover & defects flow · Make.com" },
-      { src: scnDefectNumbering, caption: "Defect auto-numbering · Airtable + Make" },
-      { src: scnDefectWebhook, caption: "Defect pass action · webhook router" },
-      { src: scnDefectUndo, caption: "Defect undo branch · error-safe rollback" },
-      { src: workflowClientPortal, caption: "Client portal data flow · Softr + Airtable" },
-      { src: scnPortalSignin, caption: "Portal sign-in · magic link" },
-    ],
+    milestones: automationsMilestones,
+    // The Automations page opens with src/data/automationsDemo.ts, not a collage.
+    shots: [],
   },
   {
     key: "motion",

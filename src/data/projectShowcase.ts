@@ -17,6 +17,7 @@ import workflowClientPortal from "@/assets/workflow-client-portal.svg";
 import workflowHandover from "@/assets/workflow-handover-defects.svg";
 import workflowSettlement from "@/assets/workflow-settlement-journey.svg";
 import workflowWalkthrough from "@/assets/workflow-walkthrough.svg";
+import { appMilestones, type Milestone } from "@/data/appMilestones";
 import { clipAssets, xplainedReels } from "@/data/clipAssets";
 import { promoVideoAssets } from "@/data/videoAssets";
 import { graphicDesignAssets } from "@/data/graphicAssets";
@@ -41,6 +42,8 @@ export interface ProjectShowcase {
   color: string;
   ink: string;
   shots: ProjectShot[];
+  /** When set, this design story replaces the plain "all samples" grid. */
+  milestones?: Milestone[];
 }
 
 export const projectShowcases: ProjectShowcase[] = [
@@ -52,14 +55,17 @@ export const projectShowcases: ProjectShowcase[] = [
     title: "Apps",
     eyebrow: "Laundrae · Android POS on Google Play",
     cover: "/assets/apps/laundrae-dashboard-2026.webp",
+    milestones: appMilestones,
     shots: [
       { src: "/assets/apps/laundrae-dashboard-2026.webp", caption: "Tablet dashboard · every load by stage" },
+      { src: "/assets/apps/history/7-process.webp", caption: "Machines · washers and dryers" },
+      { src: "/assets/apps/history/7-new-order.webp", caption: "New order · paid by GCash" },
+      { src: "/assets/apps/history/7-business.webp", caption: "Business · sales and staff" },
+      { src: "/assets/apps/history/7-shelves.webp", caption: "Pickup · tap a shelf to pack" },
+      { src: "/assets/apps/history/7-phone-process.webp", caption: "Phone · machines" },
+      { src: "/assets/apps/history/7-phone-business.webp", caption: "Phone · sales today" },
+      { src: "/assets/apps/history/7-ticket.webp", caption: "Claim ticket" },
       { src: "/assets/apps/laundrae-website.webp", caption: "laundrae.com · product & pricing site" },
-      { src: "/assets/apps/laundrae-new-order.webp", caption: "New Order · weight & auto-rate" },
-      { src: "/assets/apps/laundrae-process.webp", caption: "Process · machine queue" },
-      { src: "/assets/apps/laundrae-phone-process.webp", caption: "Phone layout · dryers" },
-      { src: "/assets/apps/laundrae-pickup.webp", caption: "Pickup · shelf lookup & QR release" },
-      { src: "/assets/graphics/laundrae-profit-screen-post.png", caption: "Owner profit view" },
     ],
   },
   {

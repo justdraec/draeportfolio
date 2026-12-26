@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import type { ProjectShowcase } from "@/data/projectShowcase";
+import MilestoneTimeline from "@/components/MilestoneTimeline";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 /** Final slots as [centre-x %, centre-y %, width in vw]. Slot 0 is the big centre image. */
@@ -70,7 +71,9 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
     const meta = (selector: string) => document.head.querySelector<HTMLMetaElement | HTMLLinkElement>(selector);
     const url = `https://drae.pro/projects/${project.key}`;
     const title = `${project.title} — ${project.eyebrow} | Drae Cabatit`;
-    const description = `${project.title} work by Drae Cabatit: ${project.eyebrow}. ${project.shots.length} real samples.`;
+    // The burst repeats some of the story's images, so count each file once.
+    const samples = new Set([...project.shots, ...(project.milestones ?? []).flatMap((m) => m.shots)].map((s) => s.src));
+    const description = `${project.title} work by Drae Cabatit: ${project.eyebrow}. ${samples.size} real samples.`;
     const edits: [HTMLMetaElement | HTMLLinkElement | null, "content" | "href", string][] = [
       [meta('meta[name="description"]'), "content", description],
       [meta('meta[property="og:title"]'), "content", title],
@@ -223,7 +226,7 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
           </figure>
         );
       })}
-        {all.length > shots.length && (
+        {(project.milestones || all.length > shots.length) && (
           <a
             href="#all-samples"
             onClick={(e) => {
@@ -232,11 +235,14 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
             }}
             className="absolute z-20 bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white/10 backdrop-blur px-4 py-2 font-mono text-[11px] uppercase tracking-[0.1em] hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EE59D]"
           >
-            All {all.length} samples ↓
+            {project.milestones ? "How I got here" : `All ${all.length} samples`} ↓
           </a>
         )}
       </div>
 
+      {project.milestones ? (
+        <MilestoneTimeline milestones={project.milestones} title={project.title} />
+      ) : (
       <section id="all-samples" aria-label={`All ${project.title} samples`} className="px-5 sm:px-10 pt-14 pb-20">
         <h2 className="font-display uppercase text-[28px] sm:text-[40px] leading-none">
           All {all.length} samples
@@ -270,6 +276,7 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
           ))}
         </ul>
       </section>
+      )}
     </div>
   );
 };

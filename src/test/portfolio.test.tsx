@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { appMilestones } from "@/data/appMilestones";
 import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
@@ -120,15 +122,44 @@ describe("drae.pro portfolio", () => {
 
     const page = screen.getByRole("dialog", { name: "Apps projects" });
     expect(within(page).getByRole("heading", { name: "Apps" })).toBeInTheDocument();
-    expect(within(page).getAllByRole("figure")).toHaveLength(7);
+    expect(within(page).getAllByRole("figure")).toHaveLength(9);
 
     // The centre image is the first shot; clicking a side image swaps it in
     expect(within(page).getByRole("img", { name: /Tablet dashboard/i })).toHaveClass("object-contain");
-    fireEvent.click(within(page).getByRole("button", { name: /Show Pickup · shelf lookup/i }));
-    expect(within(page).getByRole("img", { name: /Pickup · shelf lookup/i })).toHaveClass("object-contain");
+    fireEvent.click(within(page).getByRole("button", { name: /Show Pickup · tap a shelf/i }));
+    expect(within(page).getByRole("img", { name: /Pickup · tap a shelf/i })).toHaveClass("object-contain");
 
     fireEvent.click(within(page).getByRole("button", { name: /All projects/i }));
     expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("tells the Apps design story in 7 milestones, and Escape in the viewer keeps the page open", () => {
+    renderAt("/projects/apps");
+    const page = screen.getByRole("dialog", { name: "Apps projects" });
+    const story = within(page).getByRole("region", { name: "How Apps was designed" });
+    expect(within(story).getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual([
+      "First version",
+      "Moved to Android",
+      "Built around the day",
+      "Became Laundrae",
+      "Machines you can see",
+      "A cleaner look",
+      "On Google Play",
+    ]);
+
+    fireEvent.click(within(story).getByRole("button", { name: "Enlarge First dashboard, First version" }));
+    const next = within(story).getByRole("button", { name: "Next image", hidden: true });
+    fireEvent.click(next);
+    expect(within(story).getByRole("img", { name: "First website", hidden: true })).toBeInTheDocument();
+
+    fireEvent.keyDown(next, { key: "Escape" });
+    expect(within(story).queryByRole("button", { name: "Next image", hidden: true })).toBeNull();
+    expect(screen.getByRole("dialog", { name: "Apps projects" })).toBeInTheDocument();
+  });
+
+  it("every milestone image exists on disk", () => {
+    const files = appMilestones.flatMap((m) => m.shots.map((s) => s.src));
+    expect(files.filter((f) => !existsSync(`public${f}`))).toEqual([]);
   });
 
   it("opens a project page straight from its link, plays the centre video, and closes on Escape", () => {

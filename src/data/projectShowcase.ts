@@ -1,9 +1,8 @@
 import workflowVoiceAgent from "@/assets/workflow-voice-agent.png";
 import { appMilestones, type Milestone } from "@/data/appMilestones";
 import { automationsMilestones } from "@/data/automationsMilestones";
-import { clipAssets, xplainedReels } from "@/data/clipAssets";
-import { promoVideoAssets } from "@/data/videoAssets";
 import { graphicsMilestones } from "@/data/graphicsStory";
+import { motionChapters } from "@/data/motionStory";
 
 export interface ProjectShot {
   src: string;
@@ -62,22 +61,8 @@ export const projectShowcases: ProjectShowcase[] = [
     title: "Motion",
     eyebrow: "Promo ads · affiliate reels · GTA 6 Shorts",
     cover: "/assets/videos/laundrae-walkthrough-16x9-poster.webp",
-    // The collage shows the first 10, so they mix all three kinds of work; the grid below lists all.
-    shots: interleave<ProjectShot>(
-      [...promoVideoAssets]
-        .sort((a, b) => (a.format === b.format ? 0 : a.format === "16:9" ? -1 : 1))
-        .map((v) => ({ src: v.posterUrl ?? "", caption: `Laundrae · ${v.title}`, videoSrc: v.videoSources?.mp4 })),
-      xplainedReels.map((r) => ({
-        src: `/assets/videos/xplained/xplained-${r.slug}-poster.webp`,
-        caption: `Xplained affiliate reel · ${r.product}`,
-        videoSrc: `/assets/videos/xplained/xplained-${r.slug}.mp4`,
-      })),
-      clipAssets.map((c) => ({
-        src: `/assets/clips/clip-${c.slug}.webp`,
-        caption: `GTA 6 Short · "${c.hook}" · Foltyn campaign (Whop)${c.views ? ` · ${c.views}` : ""}`,
-        youtubeId: c.youtubeId,
-      })),
-    ),
+    // The Motion page shows these as a moving wall and chapters (src/data/motionStory.ts), not a collage.
+    shots: motionChapters.flatMap((c) => [...c.videos, ...(c.wide ?? [])]),
   },
   {
     key: "graphics",
@@ -92,13 +77,6 @@ export const projectShowcases: ProjectShowcase[] = [
     shots: [],
   },
 ];
-
-/** Takes one from each list in turn, so a mixed set leads. */
-function interleave<T>(...lists: T[][]): T[] {
-  const out: T[] = [];
-  for (let i = 0; i < Math.max(...lists.map((l) => l.length)); i++) lists.forEach((l) => l[i] && out.push(l[i]));
-  return out;
-}
 
 export const findProjectShowcase = (key: string | undefined) =>
   projectShowcases.find((p) => p.key === key);

@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { phoneDemo, tabletDemo } from "@/data/appDemo";
 import { appMilestones } from "@/data/appMilestones";
 import { graphicsMilestones, graphicsSlides } from "@/data/graphicsStory";
+import { motionLoops } from "@/data/motionStory";
 import { projectShowcases } from "@/data/projectShowcase";
 import { describe, it, expect, vi } from "vitest";
 import { act, render, screen, fireEvent, within } from "@testing-library/react";
@@ -142,19 +143,12 @@ describe("drae.pro portfolio", () => {
     expect(cards.map((c) => (c.parentElement as HTMLElement).style.getPropertyValue("--i"))).toEqual(["0", "1", "2", "3"]);
   });
 
-  it("opens a project's own page from the deck, swaps a side image into the centre, and closes", () => {
+  it("opens a project's own page from the deck, and closes", () => {
     renderAt();
     fireEvent.click(screen.getByRole("button", { name: "Open Automations projects" }));
 
     const page = screen.getByRole("dialog", { name: "Automations projects" });
     expect(within(page).getByRole("heading", { name: "Automations" })).toBeInTheDocument();
-    const [centre, side] = projectShowcases.find((p) => p.key === "automations")!.shots;
-
-    // The centre image is the first shot; clicking a side image swaps it in
-    expect(within(page).getByRole("img", { name: centre.caption })).toHaveClass("object-contain");
-    fireEvent.click(within(page).getByRole("button", { name: `Show ${side.caption}` }));
-    expect(within(page).getByRole("img", { name: side.caption })).toHaveClass("object-contain");
-
     fireEvent.click(within(page).getByRole("button", { name: /All projects/i }));
     expect(screen.queryByRole("dialog")).toBeNull();
   });
@@ -308,30 +302,73 @@ describe("drae.pro portfolio", () => {
     expect(files.filter((f) => !existsSync(`public${f}`))).toEqual([]);
   });
 
-  it("opens a project page straight from its link, plays the centre video, and closes on Escape", () => {
+  it("opens Motion straight from its link in its card's colour, with a silent wall that pauses", () => {
     renderAt("/projects/motion");
     const page = screen.getByRole("dialog", { name: "Motion projects" });
-    const video = page.querySelector("video");
-    expect(video).toHaveAttribute("src", "/assets/videos/laundrae-walkthrough-16x9.mp4");
+    expect(page).toHaveStyle({ backgroundColor: projectShowcases.find((p) => p.key === "motion")!.color });
+    expect(within(page).queryAllByRole("figure")).toHaveLength(0);
+
+    const wall = within(page).getByRole("img", { name: /ads and explainer videos/i });
+    const videos = [...wall.querySelectorAll("video")];
+    expect(videos.length).toBeGreaterThan(0);
+    // Silent, and nothing downloads until a video comes into view.
+    expect(videos.every((v) => v.muted && v.getAttribute("preload") === "none")).toBe(true);
+
+    fireEvent.click(within(page).getByRole("button", { name: "Pause" }));
+    expect(within(page).getByRole("button", { name: "Play" })).toBeInTheDocument();
 
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
-  it("lists every Motion sample below the collage, and plays a GTA 6 Short from YouTube in the centre", () => {
+  it("starts the Motion wall paused for people who ask for less movement", () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: query.includes("reduced-motion") }));
+    try {
+      renderAt("/projects/motion");
+      const page = screen.getByRole("dialog", { name: "Motion projects" });
+      expect(within(page).getByRole("button", { name: "Play" })).toBeInTheDocument();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("lists every Motion video by type of work and plays each kind in the full-size player", () => {
     renderAt("/projects/motion");
     const page = screen.getByRole("dialog", { name: "Motion projects" });
-    const grid = within(page).getByRole("region", { name: "All Motion samples" });
-    // 5 Laundrae ads + 10 Xplained reels + 20 clipping Shorts.
-    expect(within(grid).getAllByRole("button")).toHaveLength(35);
+    const samples = within(page).getByRole("region", { name: "All Motion samples" });
+    const count = (name: string) =>
+      within(within(samples).getByRole("region", { name })).getAllByRole("button", { name: /^Play / }).length;
+    expect(count("Ads for my own app")).toBe(14);
+    expect(count("Explainers that sell")).toBe(10);
+    expect(count("Gaming Shorts")).toBe(20);
+    // Only posters load until a video is opened.
+    expect(samples.querySelector("video, iframe")).toBeNull();
 
-    fireEvent.click(within(grid).getByRole("button", { name: /Xplained affiliate reel · Fast charger/ }));
-    expect(page.querySelector("video")).toHaveAttribute("src", "/assets/videos/xplained/xplained-fast-charger.mp4");
+    fireEvent.click(within(samples).getByRole("button", { name: "Play Fast charger" }));
+    expect(samples.querySelector("video")).toHaveAttribute("src", "/assets/videos/xplained/xplained-fast-charger.mp4");
+    fireEvent.click(within(samples).getByRole("button", { name: "Next video", hidden: true }));
+    expect(samples.querySelector("video")).not.toHaveAttribute("src", "/assets/videos/xplained/xplained-fast-charger.mp4");
 
-    fireEvent.click(within(grid).getByRole("button", { name: /His first GTA 6 cop chase/ }));
-    expect(page.querySelector("iframe")).toHaveAttribute(
+    // Escape closes the player and keeps the page open.
+    fireEvent.keyDown(within(samples).getByRole("button", { name: "Next video", hidden: true }), { key: "Escape" });
+    expect(samples.querySelector("video")).toBeNull();
+    expect(screen.getByRole("dialog", { name: "Motion projects" })).toBeInTheDocument();
+
+    fireEvent.click(within(samples).getByRole("button", { name: "Play His first GTA 6 cop chase" }));
+    expect(samples.querySelector("iframe")).toHaveAttribute(
       "src",
       expect.stringContaining("youtube-nocookie.com/embed/vYeg4bkpEyc"),
     );
+  });
+
+  it("every Motion video and poster exists on disk, and creators' footage stays on YouTube", () => {
+    const shots = projectShowcases.find((p) => p.key === "motion")!.shots;
+    const files = [
+      ...motionLoops.flatMap((l) => [l.src, l.poster]),
+      ...shots.flatMap((s) => [s.src, ...(s.videoSrc ? [s.videoSrc] : [])]),
+    ];
+    expect(files.filter((f) => !f || !existsSync(`public${f}`))).toEqual([]);
+    expect(shots.every((s) => Boolean(s.videoSrc) !== Boolean(s.youtubeId))).toBe(true);
+    expect(shots.filter((s) => s.src.includes("/clips/")).every((s) => s.youtubeId && !s.videoSrc)).toBe(true);
   });
 });

@@ -74,7 +74,7 @@ export const appMilestones: Milestone[] = [
     title: "Became Laundrae",
     line: "A new name, with a logo shaped like a claim ticket.",
     shots: [
-      shot("4-identity", 1440, 505, "Laundrae logo set"),
+      shot("4-logos", 1440, 332, "Laundrae logo set"),
       shot("4-icon", 640, 640, "App icon"),
       shot("4-today", 1424, 960, "Today with the new name"),
       shot("4-phone-today", 412, 860, "Today on a phone"),

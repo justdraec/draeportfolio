@@ -1,7 +1,9 @@
 import { existsSync } from "node:fs";
+import { phoneDemo, tabletDemo } from "@/data/appDemo";
 import { appMilestones } from "@/data/appMilestones";
-import { describe, it, expect } from "vitest";
-import { render, screen, fireEvent, within } from "@testing-library/react";
+import { projectShowcases } from "@/data/projectShowcase";
+import { describe, it, expect, vi } from "vitest";
+import { act, render, screen, fireEvent, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import Index from "@/pages/Index";
 
@@ -118,16 +120,16 @@ describe("drae.pro portfolio", () => {
 
   it("opens a project's own page from the deck, swaps a side image into the centre, and closes", () => {
     renderAt();
-    fireEvent.click(screen.getByRole("button", { name: "Open Apps projects" }));
+    fireEvent.click(screen.getByRole("button", { name: "Open Graphics projects" }));
 
-    const page = screen.getByRole("dialog", { name: "Apps projects" });
-    expect(within(page).getByRole("heading", { name: "Apps" })).toBeInTheDocument();
-    expect(within(page).getAllByRole("figure")).toHaveLength(9);
+    const page = screen.getByRole("dialog", { name: "Graphics projects" });
+    expect(within(page).getByRole("heading", { name: "Graphics" })).toBeInTheDocument();
+    const [centre, side] = projectShowcases.find((p) => p.key === "graphics")!.shots;
 
     // The centre image is the first shot; clicking a side image swaps it in
-    expect(within(page).getByRole("img", { name: /Tablet dashboard/i })).toHaveClass("object-contain");
-    fireEvent.click(within(page).getByRole("button", { name: /Show Pickup · tap a shelf/i }));
-    expect(within(page).getByRole("img", { name: /Pickup · tap a shelf/i })).toHaveClass("object-contain");
+    expect(within(page).getByRole("img", { name: centre.caption })).toHaveClass("object-contain");
+    fireEvent.click(within(page).getByRole("button", { name: `Show ${side.caption}` }));
+    expect(within(page).getByRole("img", { name: side.caption })).toHaveClass("object-contain");
 
     fireEvent.click(within(page).getByRole("button", { name: /All projects/i }));
     expect(screen.queryByRole("dialog")).toBeNull();
@@ -157,8 +159,41 @@ describe("drae.pro portfolio", () => {
     expect(screen.getByRole("dialog", { name: "Apps projects" })).toBeInTheDocument();
   });
 
-  it("every milestone image exists on disk", () => {
-    const files = appMilestones.flatMap((m) => m.shots.map((s) => s.src));
+  it("opens Apps with the versions flipping to today, then walks through the tabs until paused", async () => {
+    vi.useFakeTimers();
+    try {
+      renderAt("/projects/apps");
+      const page = screen.getByRole("dialog", { name: "Apps projects" });
+      const device = within(page).getByRole("img", { name: /Laundrae app, from its first version/i });
+      const label = () => device.firstElementChild?.textContent;
+      const wait = async (ms: number) => {
+        for (let t = 0; t < ms; t += 50) await act(async () => void vi.advanceTimersByTime(50));
+      };
+      expect(within(page).queryAllByRole("figure")).toHaveLength(0);
+      expect(label()).toBe("Oct 13");
+      await wait(3000);
+      expect(label()).toBe("Today");
+      await wait(1600);
+      expect(label()).toBe("Dashboard");
+      await wait(3300);
+      expect(label()).toBe("Business");
+
+      fireEvent.click(within(page).getByRole("button", { name: "Pause" }));
+      await wait(8000);
+      expect(label()).toBe("Business");
+      fireEvent.click(within(page).getByRole("button", { name: "Play" }));
+      await wait(3400);
+      expect(label()).toBe("Process");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("every milestone and demo image exists on disk", () => {
+    const files = [
+      ...appMilestones.flatMap((m) => m.shots.map((s) => s.src)),
+      ...[tabletDemo, phoneDemo].flatMap((d) => [...d.versions, ...d.tabs].map((s) => s.src)),
+    ];
     expect(files.filter((f) => !existsSync(`public${f}`))).toEqual([]);
   });
 

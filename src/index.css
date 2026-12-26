@@ -349,6 +349,44 @@ dialog.native-modal::backdrop {
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), width 0.6s ease, height 0.6s ease, margin 0.6s ease;
 }
 
+/* Apps opening: one device, versions flip past, then a tap dot walks through the app. */
+.evolve-hero { gap: clamp(18px, 2.6vh, 28px); }
+.evolve-headline { font-size: clamp(32px, min(5vw, 8.4vh), 76px); line-height: 0.95; letter-spacing: -0.02em; max-width: 17em; text-wrap: balance; }
+.evolve-device { position: relative; margin-top: 20px; background: #0b0f14; box-shadow: 0 40px 80px -30px rgba(4, 36, 31, 0.7); }
+.evolve-tablet { width: min(92vw, calc((100svh - 390px) * 1.78)); min-width: min(92vw, 480px); padding: clamp(6px, 0.9vw, 13px); border-radius: clamp(14px, 2.2vw, 30px); }
+.evolve-phone { width: clamp(200px, calc((100svh - 390px) * 0.5625), 330px); padding: 7px; border-radius: 30px; }
+.evolve-screen { position: relative; overflow: hidden; background: #fff; }
+.evolve-tablet .evolve-screen { aspect-ratio: 16 / 9; border-radius: clamp(9px, 1.4vw, 19px); }
+.evolve-phone .evolve-screen { aspect-ratio: 9 / 16; border-radius: 23px; }
+.evolve-screen img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: left top; }
+/* The dashboard shot is 3:2 with a wider menu; scaled down so its menu lines up with the other tabs. */
+.evolve-tablet .evolve-version:nth-child(7),
+.evolve-tablet .evolve-tab:nth-child(8) img { width: 93.5%; height: auto; bottom: auto; }
+.evolve-tablet .evolve-version:nth-child(7) { box-shadow: 0 0 0 100vmax #fff; }
+.evolve-label { position: absolute; z-index: 3; left: 50%; top: 0; transform: translate(-50%, -68%); min-width: 7em; padding: 10px 22px; border-radius: 999px; font-size: clamp(15px, 1.5vw, 21px); line-height: 1.2; text-align: center; white-space: nowrap; }
+.evolve-rise { animation: evolve-rise 3.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.evolve-drop { animation: evolve-drop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.evolve-tab { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
+.evolve-tab.is-last { opacity: 1; visibility: visible; z-index: 1; }
+.evolve-tab.is-on { opacity: 1; visibility: visible; z-index: 2; transition: opacity 0.45s ease; }
+.evolve-tab .evolve-menu { clip-path: inset(0 81.8% 0 0); }
+.evolve-tablet .evolve-page { clip-path: inset(0 0 0 18.2%); }
+.evolve-tab.is-on .evolve-page { animation: evolve-glide 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.evolve-tab.is-popup.is-on .evolve-page { animation-name: evolve-popup; }
+.evolve-tap { --size: clamp(20px, 2.6vw, 34px); position: absolute; z-index: 6; width: var(--size); height: var(--size); margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2); border-radius: 50%; background: rgba(0, 197, 173, 0.55); border: 2px solid #fff; box-shadow: 0 2px 10px rgba(4, 36, 31, 0.5); transition: left 0.75s cubic-bezier(0.45, 0, 0.2, 1), top 0.75s cubic-bezier(0.45, 0, 0.2, 1), opacity 0.3s, transform 0.16s; }
+.evolve-tap.is-hidden { opacity: 0; }
+.evolve-tap.is-pressing { transform: scale(0.62); background: #00c5ad; }
+@keyframes evolve-rise {
+  0% { transform: perspective(1600px) rotateX(38deg) scale(0.72); }
+  70% { transform: perspective(1600px) rotateX(9deg) scale(0.95); }
+  100% { transform: none; }
+}
+@keyframes evolve-drop { from { transform: translateY(102%); } to { transform: none; } }
+@keyframes evolve-glide { from { transform: translateX(3.5%); } to { transform: none; } }
+@keyframes evolve-popup { from { transform: scale(0.95); } to { transform: none; } }
+
 @media (prefers-reduced-motion: reduce) {
+  .evolve-tab.is-on, .evolve-tap { transition: none; }
+  .evolve-tab.is-on .evolve-page { animation: none; }
   .glass-card, .burst-shot-settled { transition: none; }
 }

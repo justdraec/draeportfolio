@@ -56,17 +56,8 @@ export const projectShowcases: ProjectShowcase[] = [
     eyebrow: "Laundrae · Android POS on Google Play",
     cover: "/assets/apps/laundrae-dashboard-2026.webp",
     milestones: appMilestones,
-    shots: [
-      { src: "/assets/apps/laundrae-dashboard-2026.webp", caption: "Tablet dashboard · every load by stage" },
-      { src: "/assets/apps/history/7-process.webp", caption: "Machines · washers and dryers" },
-      { src: "/assets/apps/history/7-new-order.webp", caption: "New order · paid by GCash" },
-      { src: "/assets/apps/history/7-business.webp", caption: "Business · sales and staff" },
-      { src: "/assets/apps/history/7-shelves.webp", caption: "Pickup · tap a shelf to pack" },
-      { src: "/assets/apps/history/7-phone-process.webp", caption: "Phone · machines" },
-      { src: "/assets/apps/history/7-phone-business.webp", caption: "Phone · sales today" },
-      { src: "/assets/apps/history/7-ticket.webp", caption: "Claim ticket" },
-      { src: "/assets/apps/laundrae-website.webp", caption: "laundrae.com · product & pricing site" },
-    ],
+    // The Apps page opens with src/data/appDemo.ts and then the milestones, not a collage.
+    shots: [],
   },
   {
     key: "automations",

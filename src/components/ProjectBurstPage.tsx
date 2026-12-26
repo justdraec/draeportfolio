@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import type { ProjectShowcase } from "@/data/projectShowcase";
+import { phoneDemo, tabletDemo } from "@/data/appDemo";
+import AppEvolveHero from "@/components/AppEvolveHero";
 import MilestoneTimeline from "@/components/MilestoneTimeline";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 
@@ -27,7 +29,8 @@ const useViewport = () => {
 /**
  * A project's own page (/projects/:key). A thin edge-on stack spins to face you, then bursts
  * into a full-screen collage (Webflow image-animation pin, first 5 s, spread wider). Click a side
- * image to swap it into the centre; videos play once they're in the centre.
+ * image to swap it into the centre; videos play once they're in the centre. Apps opens with the
+ * app evolving on one device instead.
  */
 const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
   const navigate = useNavigate();
@@ -37,7 +40,9 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
   const { w: vw, h: vh } = useViewport();
   const slots = phone ? SLOTS_PHONE : SLOTS_DESKTOP;
   const all = project.shots;
-  const shots = all.slice(0, slots.length);
+  // Apps opens with the evolving device, so it has no collage.
+  const evolves = project.key === "apps";
+  const shots = evolves ? [] : all.slice(0, slots.length);
 
   // order[slot] = index into all shots; order[0] is the big centre image. The grid below can
   // bring any shot into the centre, so the collage isn't limited to the first ten.
@@ -71,9 +76,8 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
     const meta = (selector: string) => document.head.querySelector<HTMLMetaElement | HTMLLinkElement>(selector);
     const url = `https://drae.pro/projects/${project.key}`;
     const title = `${project.title} — ${project.eyebrow} | Drae Cabatit`;
-    // The burst repeats some of the story's images, so count each file once.
-    const samples = new Set([...project.shots, ...(project.milestones ?? []).flatMap((m) => m.shots)].map((s) => s.src));
-    const description = `${project.title} work by Drae Cabatit: ${project.eyebrow}. ${samples.size} real samples.`;
+    const samples = project.milestones?.flatMap((m) => m.shots) ?? project.shots;
+    const description = `${project.title} work by Drae Cabatit: ${project.eyebrow}. ${samples.length} real samples.`;
     const edits: [HTMLMetaElement | HTMLLinkElement | null, "content" | "href", string][] = [
       [meta('meta[name="description"]'), "content", description],
       [meta('meta[property="og:title"]'), "content", title],
@@ -140,6 +144,9 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
     });
   };
 
+  const seeAll = () =>
+    document.getElementById("all-samples")?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+
   const showFromGrid = (shotIdx: number) => {
     bringToCentre(shotIdx);
     scrollerRef.current?.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
@@ -153,10 +160,10 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
       ref={scrollerRef}
       className="fixed inset-0 z-[100] bg-black text-white overflow-y-auto overflow-x-hidden overscroll-contain"
     >
-      <div className="relative h-[100svh] overflow-hidden">
-      <div className="absolute z-20 top-0 inset-x-0 flex justify-between items-start gap-4 px-5 sm:px-10 pt-5 sm:pt-6 pointer-events-none">
+      <div className={`relative ${evolves ? "" : "h-[100svh] overflow-hidden"}`}>
+      <div className={`absolute z-20 top-0 inset-x-0 flex justify-between items-start gap-4 px-5 sm:px-10 pt-5 sm:pt-6 pointer-events-none ${evolves ? "text-[#04241f]" : ""}`}>
         <div className="pointer-events-auto">
-          <h1 className="font-display uppercase leading-[0.95]" style={{ fontSize: "clamp(28px, 5vw, 64px)" }}>
+          <h1 className="font-display uppercase leading-[0.95]" style={{ fontSize: evolves ? "clamp(22px, 2vw, 28px)" : "clamp(28px, 5vw, 64px)" }}>
             {project.title}
           </h1>
         </div>
@@ -164,11 +171,23 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
           ref={backRef}
           type="button"
           onClick={close}
-          className="pointer-events-auto shrink-0 rounded-full bg-white text-black px-4 sm:px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.1em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EE59D]"
+          className={`pointer-events-auto shrink-0 rounded-full px-4 sm:px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.1em] focus-visible:outline-none focus-visible:ring-2 ${
+            evolves ? "bg-[#04241f] text-white focus-visible:ring-white" : "bg-white text-black focus-visible:ring-[#2EE59D]"
+          }`}
         >
           ← All projects
         </button>
       </div>
+
+      {evolves && (
+        <AppEvolveHero
+          key={phone ? "phone" : "tablet"}
+          demo={phone ? phoneDemo : tabletDemo}
+          device={phone ? "phone" : "tablet"}
+          reduceMotion={reduceMotion}
+          onSeeStory={seeAll}
+        />
+      )}
 
       {order.map((k, slot) => {
         const shot = all[k];
@@ -226,16 +245,16 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
           </figure>
         );
       })}
-        {(project.milestones || all.length > shots.length) && (
+        {!evolves && all.length > shots.length && (
           <a
             href="#all-samples"
             onClick={(e) => {
               e.preventDefault();
-              document.getElementById("all-samples")?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+              seeAll();
             }}
             className="absolute z-20 bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-white/10 backdrop-blur px-4 py-2 font-mono text-[11px] uppercase tracking-[0.1em] hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EE59D]"
           >
-            {project.milestones ? "How I got here" : `All ${all.length} samples`} ↓
+            All {all.length} samples ↓
           </a>
         )}
       </div>

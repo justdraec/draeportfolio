@@ -28,9 +28,9 @@ export const siteConfig = {
   hero: {
     headline: "HI, I'M DRAE",
     leftStatementLines: [
-      "A VIBE CODER & AI BUILDER",
-      "SHIPPING REAL APPS, OPS",
-      "& LAUNCH VIDEOS ⚡",
+      "A VIBE CODER & AI VIDEO",
+      "CREATOR SHIPPING REAL APPS,",
+      "AUTOMATIONS & VIRAL VIDEOS ⚡",
     ],
     /** Plain-words promise for clients who don't know the jargon. */
     valueLine: "I build apps and automations that save your team hours every week.",

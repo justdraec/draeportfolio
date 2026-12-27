@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import type { ProjectShowcase } from "@/data/projectShowcase";
 import { phoneDemo, tabletDemo } from "@/data/appDemo";
 import { graphicsSlides, solidOn } from "@/data/graphicsStory";
-import { motionChapters, motionLoops } from "@/data/motionStory";
+import { motionChapters, motionHits, motionLoops } from "@/data/motionStory";
 import AppEvolveHero from "@/components/AppEvolveHero";
 import AutomationsHero from "@/components/AutomationsHero";
 import GraphicsHero from "@/components/GraphicsHero";
@@ -153,7 +153,7 @@ const ProjectBurstPage = ({ project }: { project: ProjectShowcase }) => {
           />
         </div>
       )}
-      {wall && <MotionChapters chapters={motionChapters} />}
+      {wall && <MotionChapters hits={motionHits} chapters={motionChapters} />}
     </div>
   );
 };

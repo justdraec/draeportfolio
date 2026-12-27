@@ -1,13 +1,19 @@
 import { useEffect, useRef, useState } from "react";
-import type { MotionChapter } from "@/data/motionStory";
+import MotionFeature from "@/components/MotionFeature";
+import type { MotionChapter, MotionHit } from "@/data/motionStory";
 import type { ProjectShot } from "@/data/projectShowcase";
 import "./motion-page.css";
 
 const FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EE59D]";
 
-/** The videos by type of work. Nothing loads but posters until one is opened in the full-size player. */
-const MotionChapters = ({ chapters }: { chapters: MotionChapter[] }) => {
-  const all = chapters.flatMap((c) => [...c.videos, ...(c.wide ?? [])]);
+interface Props {
+  hits: MotionHit[];
+  chapters: MotionChapter[];
+}
+
+/** The biggest hits, then the videos by type of work. Full videos load only once opened in the player. */
+const MotionChapters = ({ hits, chapters }: Props) => {
+  const all = [...hits.map((h) => h.shot), ...chapters.flatMap((c) => [...c.videos, ...(c.wide ?? [])])];
   const [open, setOpen] = useState<number | null>(null);
   const playerRef = useRef<HTMLDialogElement>(null);
   const isOpen = open !== null;
@@ -54,6 +60,9 @@ const MotionChapters = ({ chapters }: { chapters: MotionChapter[] }) => {
 
   return (
     <section id="all-samples" aria-label="All Motion samples" className="mreel-chapters">
+      {hits.map((hit, i) => (
+        <MotionFeature key={hit.shot.src} hit={hit} second={i > 0} onPlay={() => setOpen(all.indexOf(hit.shot))} />
+      ))}
       {chapters.map((c) => (
         <section key={c.title} aria-label={c.title} className="mreel-chapter">
           <h2 className="font-display uppercase text-[28px] sm:text-[48px] leading-none">{c.title}</h2>

@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { phoneDemo, tabletDemo } from "@/data/appDemo";
 import { appMilestones } from "@/data/appMilestones";
 import { graphicsMilestones, graphicsSlides } from "@/data/graphicsStory";
-import { motionLoops } from "@/data/motionStory";
+import { motionHits, motionLoops } from "@/data/motionStory";
 import { projectShowcases } from "@/data/projectShowcase";
 import { describe, it, expect, vi } from "vitest";
 import { act, render, screen, fireEvent, within } from "@testing-library/react";
@@ -332,6 +332,24 @@ describe("drae.pro portfolio", () => {
     }
   });
 
+  it("shows the two 100K+ videos first on Motion, silent until watched with sound", () => {
+    renderAt("/projects/motion");
+    const samples = screen.getByRole("region", { name: "All Motion samples" });
+    const headings = within(samples).getAllByRole("heading", { level: 2 }).map((h) => h.textContent?.trim());
+    expect(headings.slice(0, 3)).toEqual(["2M views in 2 days", "115K views on WiFi", "Ads for my own app"]);
+
+    const loops = [...samples.querySelectorAll("video")];
+    expect(loops).toHaveLength(2);
+    expect(loops.every((v) => v.muted && v.getAttribute("preload") === "none")).toBe(true);
+
+    for (const [name, slug] of [["Duyan sa Bundok", "duyan-sa-bundok"], ["WiFi extender", "wifi-extender"]]) {
+      fireEvent.click(within(samples).getByRole("button", { name: `Watch with sound: ${name}` }));
+      expect(samples.querySelector("dialog video")).toHaveAttribute("src", `/assets/videos/xplained/xplained-${slug}.mp4`);
+      fireEvent.click(within(samples).getByRole("button", { name: "Close", hidden: true }));
+      expect(samples.querySelector("dialog")).toBeNull();
+    }
+  });
+
   it("lists every Motion video by type of work and plays each kind in the full-size player", () => {
     renderAt("/projects/motion");
     const page = screen.getByRole("dialog", { name: "Motion projects" });
@@ -339,19 +357,19 @@ describe("drae.pro portfolio", () => {
     const count = (name: string) =>
       within(within(samples).getByRole("region", { name })).getAllByRole("button", { name: /^Play / }).length;
     expect(count("Ads for my own app")).toBe(14);
-    expect(count("Explainers that sell")).toBe(10);
+    expect(count("Explainers that sell")).toBe(9);
     expect(count("Gaming Shorts")).toBe(20);
-    // Only posters load until a video is opened.
-    expect(samples.querySelector("video, iframe")).toBeNull();
+    // No full video loads until one is opened.
+    expect(samples.querySelector("dialog")).toBeNull();
 
     fireEvent.click(within(samples).getByRole("button", { name: "Play Fast charger" }));
-    expect(samples.querySelector("video")).toHaveAttribute("src", "/assets/videos/xplained/xplained-fast-charger.mp4");
+    expect(samples.querySelector("dialog video")).toHaveAttribute("src", "/assets/videos/xplained/xplained-fast-charger.mp4");
     fireEvent.click(within(samples).getByRole("button", { name: "Next video", hidden: true }));
-    expect(samples.querySelector("video")).not.toHaveAttribute("src", "/assets/videos/xplained/xplained-fast-charger.mp4");
+    expect(samples.querySelector("dialog video")).not.toHaveAttribute("src", "/assets/videos/xplained/xplained-fast-charger.mp4");
 
     // Escape closes the player and keeps the page open.
     fireEvent.keyDown(within(samples).getByRole("button", { name: "Next video", hidden: true }), { key: "Escape" });
-    expect(samples.querySelector("video")).toBeNull();
+    expect(samples.querySelector("dialog video")).toBeNull();
     expect(screen.getByRole("dialog", { name: "Motion projects" })).toBeInTheDocument();
 
     fireEvent.click(within(samples).getByRole("button", { name: "Play His first GTA 6 cop chase" }));
@@ -365,6 +383,7 @@ describe("drae.pro portfolio", () => {
     const shots = projectShowcases.find((p) => p.key === "motion")!.shots;
     const files = [
       ...motionLoops.flatMap((l) => [l.src, l.poster]),
+      ...motionHits.map((h) => h.loop),
       ...shots.flatMap((s) => [s.src, ...(s.videoSrc ? [s.videoSrc] : [])]),
     ];
     expect(files.filter((f) => !f || !existsSync(`public${f}`))).toEqual([]);

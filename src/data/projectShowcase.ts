@@ -2,7 +2,7 @@ import workflowVoiceAgent from "@/assets/workflow-voice-agent.png";
 import { appMilestones, type Milestone } from "@/data/appMilestones";
 import { automationsMilestones } from "@/data/automationsMilestones";
 import { graphicsMilestones } from "@/data/graphicsStory";
-import { motionChapters } from "@/data/motionStory";
+import { motionChapters, motionHits } from "@/data/motionStory";
 
 export interface ProjectShot {
   src: string;
@@ -62,7 +62,7 @@ export const projectShowcases: ProjectShowcase[] = [
     eyebrow: "Promo ads · affiliate reels · GTA 6 Shorts",
     cover: "/assets/videos/laundrae-walkthrough-16x9-poster.webp",
     // The Motion page shows these as a moving wall and chapters (src/data/motionStory.ts), not a collage.
-    shots: motionChapters.flatMap((c) => [...c.videos, ...(c.wide ?? [])]),
+    shots: [...motionHits.map((h) => h.shot), ...motionChapters.flatMap((c) => [...c.videos, ...(c.wide ?? [])])],
   },
   {
     key: "graphics",

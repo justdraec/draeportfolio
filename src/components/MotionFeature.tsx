@@ -4,13 +4,13 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 interface Props {
   hit: MotionHit;
-  /** The first hit is the big one; the next sits below it, smaller and mirrored. */
-  second?: boolean;
+  /** Puts the video on the right, so two big ones in a row alternate. */
+  flip?: boolean;
   onPlay: () => void;
 }
 
 /** One high-view video: a silent moment of it beside its numbers. */
-const MotionFeature = ({ hit, second = false, onPlay }: Props) => {
+const MotionFeature = ({ hit, flip = false, onPlay }: Props) => {
   const loopRef = useRef<HTMLVideoElement>(null);
   const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
 
@@ -33,7 +33,7 @@ const MotionFeature = ({ hit, second = false, onPlay }: Props) => {
   }, [reduceMotion]);
 
   return (
-    <section aria-label={hit.shot.caption} className={`mreel-hit ${second ? "is-second" : ""}`}>
+    <section aria-label={hit.shot.caption} className={`mreel-hit is-${hit.size} ${flip ? "is-flip" : ""}`}>
       <button type="button" aria-label={`Play ${hit.shot.caption}`} onClick={onPlay} className="mreel-thumb">
         <video ref={loopRef} src={hit.loop} poster={hit.shot.src} muted loop playsInline preload="none" tabIndex={-1} />
       </button>

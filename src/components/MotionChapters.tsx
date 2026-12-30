@@ -1,18 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 import MotionFeature from "@/components/MotionFeature";
-import type { MotionChapter, MotionHit } from "@/data/motionStory";
+import MotionGrowth from "@/components/MotionGrowth";
+import type { MotionChapter, MotionHit, MotionInsights } from "@/data/motionStory";
 import type { ProjectShot } from "@/data/projectShowcase";
 import "./motion-page.css";
 
 const FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2EE59D]";
 
 interface Props {
+  insights: MotionInsights;
   hits: MotionHit[];
   chapters: MotionChapter[];
 }
 
-/** The biggest hits, then the videos by type of work. Full videos load only once opened in the player. */
-const MotionChapters = ({ hits, chapters }: Props) => {
+/** The growth so far, the biggest hits, then the videos by type of work. Full videos load only once opened in the player. */
+const MotionChapters = ({ insights, hits, chapters }: Props) => {
   const all = [...hits.map((h) => h.shot), ...chapters.flatMap((c) => [...c.videos, ...(c.wide ?? [])])];
   const [open, setOpen] = useState<number | null>(null);
   const playerRef = useRef<HTMLDialogElement>(null);
@@ -45,6 +47,10 @@ const MotionChapters = ({ hits, chapters }: Props) => {
     if (e.key === "ArrowLeft") step(-1);
   };
 
+  const feature = (hit: MotionHit, flip = false) => (
+    <MotionFeature key={hit.shot.src} hit={hit} flip={flip} onPlay={() => setOpen(all.indexOf(hit.shot))} />
+  );
+
   const tile = (video: ProjectShot, wide = false) => (
     <li key={video.src}>
       <button
@@ -60,9 +66,9 @@ const MotionChapters = ({ hits, chapters }: Props) => {
 
   return (
     <section id="all-samples" aria-label="All Motion samples" className="mreel-chapters">
-      {hits.map((hit, i) => (
-        <MotionFeature key={hit.shot.src} hit={hit} second={i > 0} onPlay={() => setOpen(all.indexOf(hit.shot))} />
-      ))}
+      <MotionGrowth insights={insights} />
+      {hits.filter((h) => h.size === "big").map((hit, i) => feature(hit, i % 2 === 1))}
+      <div className="mreel-pair">{hits.filter((h) => h.size === "small").map((hit) => feature(hit))}</div>
       {chapters.map((c) => (
         <section key={c.title} aria-label={c.title} className="mreel-chapter">
           <h2 className="font-display uppercase text-[28px] sm:text-[48px] leading-none">{c.title}</h2>

@@ -332,22 +332,45 @@ describe("drae.pro portfolio", () => {
     }
   });
 
-  it("shows the two 100K+ videos first on Motion, silent until watched with sound", () => {
+  it("leads Motion with the growth so far and every 100K+ video, silent until watched with sound", () => {
     renderAt("/projects/motion");
     const samples = screen.getByRole("region", { name: "All Motion samples" });
     const headings = within(samples).getAllByRole("heading", { level: 2 }).map((h) => h.textContent?.trim());
-    expect(headings.slice(0, 3)).toEqual(["2M views in 2 days", "115K views on WiFi", "Ads for my own app"]);
+    expect(headings.slice(0, 6)).toEqual([
+      "5M views in 18 days",
+      "2.5M views in 5 days",
+      "2.1M views in 2 days",
+      "121K views",
+      "118K views",
+      "Ads for my own app",
+    ]);
+    expect(within(samples).getByRole("img", { name: /total views from 12 to 29 December, rising to 5M/i })).toBeInTheDocument();
 
     const loops = [...samples.querySelectorAll("video")];
-    expect(loops).toHaveLength(2);
+    expect(loops).toHaveLength(4);
     expect(loops.every((v) => v.muted && v.getAttribute("preload") === "none")).toBe(true);
 
-    for (const [name, slug] of [["Duyan sa Bundok", "duyan-sa-bundok"], ["WiFi extender", "wifi-extender"]]) {
+    for (const [name, slug] of [
+      ["Duyan sa Bundok", "duyan-sa-bundok"],
+      ["Kamang de-gulong", "kamang-de-gulong"],
+      ["Camping sa Puno", "camping-sa-puno"],
+      ["WiFi extender", "wifi-extender"],
+    ]) {
       fireEvent.click(within(samples).getByRole("button", { name: `Watch with sound: ${name}` }));
       expect(samples.querySelector("dialog video")).toHaveAttribute("src", `/assets/videos/xplained/xplained-${slug}.mp4`);
       fireEvent.click(within(samples).getByRole("button", { name: "Close", hidden: true }));
       expect(samples.querySelector("dialog")).toBeNull();
     }
+  });
+
+  it("shows a day's views when pointing at the Motion chart", () => {
+    renderAt("/projects/motion");
+    const chart = document.querySelector(".mreel-chart")!;
+    // jsdom has no PointerEvent, so a mouse event carries the position.
+    fireEvent(chart, new MouseEvent("pointermove", { bubbles: true, clientX: 0 }));
+    expect(chart).toHaveTextContent("484 total views");
+    fireEvent.pointerLeave(chart);
+    expect(chart).not.toHaveTextContent("484 total views");
   });
 
   it("lists every Motion video by type of work and plays each kind in the full-size player", () => {

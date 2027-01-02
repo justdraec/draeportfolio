@@ -336,18 +336,19 @@ describe("drae.pro portfolio", () => {
     renderAt("/projects/motion");
     const samples = screen.getByRole("region", { name: "All Motion samples" });
     const headings = within(samples).getAllByRole("heading", { level: 2 }).map((h) => h.textContent?.trim());
-    expect(headings.slice(0, 6)).toEqual([
-      "5M views in 18 days",
-      "2.5M views in 5 days",
-      "2.1M views in 2 days",
-      "121K views",
-      "118K views",
+    expect(headings.slice(0, 7)).toEqual([
+      "6.6M views in 21 days",
+      "3M views in 5 days",
+      "2.8M views in 8 days",
+      "267K views",
+      "119K views",
+      "115K views",
       "Ads for my own app",
     ]);
-    expect(within(samples).getByRole("img", { name: /total views from 12 to 29 December, rising to 5M/i })).toBeInTheDocument();
+    expect(within(samples).getByRole("img", { name: /total views from 12 December to 1 January, rising to 6\.6M/i })).toBeInTheDocument();
 
     const loops = [...samples.querySelectorAll("video")];
-    expect(loops).toHaveLength(4);
+    expect(loops).toHaveLength(5);
     expect(loops.every((v) => v.muted && v.getAttribute("preload") === "none")).toBe(true);
 
     for (const [name, slug] of [
@@ -355,6 +356,7 @@ describe("drae.pro portfolio", () => {
       ["Kamang de-gulong", "kamang-de-gulong"],
       ["Camping sa Puno", "camping-sa-puno"],
       ["WiFi extender", "wifi-extender"],
+      ["Fast charger", "fast-charger"],
     ]) {
       fireEvent.click(within(samples).getByRole("button", { name: `Watch with sound: ${name}` }));
       expect(samples.querySelector("dialog video")).toHaveAttribute("src", `/assets/videos/xplained/xplained-${slug}.mp4`);
@@ -380,15 +382,15 @@ describe("drae.pro portfolio", () => {
     const count = (name: string) =>
       within(within(samples).getByRole("region", { name })).getAllByRole("button", { name: /^Play / }).length;
     expect(count("Ads for my own app")).toBe(14);
-    expect(count("Explainers that sell")).toBe(9);
+    expect(count("Explainers that sell")).toBe(8);
     expect(count("Gaming Shorts")).toBe(20);
     // No full video loads until one is opened.
     expect(samples.querySelector("dialog")).toBeNull();
 
-    fireEvent.click(within(samples).getByRole("button", { name: "Play Fast charger" }));
-    expect(samples.querySelector("dialog video")).toHaveAttribute("src", "/assets/videos/xplained/xplained-fast-charger.mp4");
+    fireEvent.click(within(samples).getByRole("button", { name: "Play Power bank" }));
+    expect(samples.querySelector("dialog video")).toHaveAttribute("src", "/assets/videos/xplained/xplained-power-bank.mp4");
     fireEvent.click(within(samples).getByRole("button", { name: "Next video", hidden: true }));
-    expect(samples.querySelector("dialog video")).not.toHaveAttribute("src", "/assets/videos/xplained/xplained-fast-charger.mp4");
+    expect(samples.querySelector("dialog video")).not.toHaveAttribute("src", "/assets/videos/xplained/xplained-power-bank.mp4");
 
     // Escape closes the player and keeps the page open.
     fireEvent.keyDown(within(samples).getByRole("button", { name: "Next video", hidden: true }), { key: "Escape" });

@@ -27,10 +27,10 @@ export interface MotionHit {
 export interface MotionInsights {
   headline: string[];
   line: string;
-  /** Total views so far at the end of each day in December. */
-  days: { day: number; total: number }[];
+  /** Total views so far at the end of each day, dated like "12 Dec". */
+  days: { date: string; total: number }[];
   /** Videos marked on the chart, by the day they were posted. */
-  marks: { day: number; label: string }[];
+  marks: { date: string; label: string }[];
   stats: { value: string; label: string }[];
 }
 
@@ -58,82 +58,93 @@ const xplained = (slug: string, caption: string): ProjectShot => ({
 });
 
 /**
- * The Xplained page's own Facebook insights, read on 30 Dec 2026 (total views at the end of each day).
+ * The Xplained page's own Facebook insights, read on 2 Jan 2027 (total views at the end of each day).
  * Typed in by hand: update them, and the counts in motionHits, at the next big milestone.
  */
 export const motionInsights: MotionInsights = {
-  headline: ["5M views", "in 18 days"],
+  headline: ["6.6M views", "in 21 days"],
   line: "From my first post on 12 December. Every video made by me, with 3D and AI.",
   days: [
-    { day: 12, total: 484 },
-    { day: 13, total: 5342 },
-    { day: 14, total: 6531 },
-    { day: 15, total: 11583 },
-    { day: 16, total: 25916 },
-    { day: 17, total: 31557 },
-    { day: 18, total: 45308 },
-    { day: 19, total: 91869 },
-    { day: 20, total: 151483 },
-    { day: 21, total: 209692 },
-    { day: 22, total: 227210 },
-    { day: 23, total: 237380 },
-    { day: 24, total: 241995 },
-    { day: 25, total: 252701 },
-    { day: 26, total: 2178998 },
-    { day: 27, total: 2789900 },
-    { day: 28, total: 4363356 },
-    { day: 29, total: 5035401 },
+    { date: "12 Dec", total: 484 },
+    { date: "13 Dec", total: 5342 },
+    { date: "14 Dec", total: 6531 },
+    { date: "15 Dec", total: 11583 },
+    { date: "16 Dec", total: 25916 },
+    { date: "17 Dec", total: 31557 },
+    { date: "18 Dec", total: 45308 },
+    { date: "19 Dec", total: 91869 },
+    { date: "20 Dec", total: 151484 },
+    { date: "21 Dec", total: 209694 },
+    { date: "22 Dec", total: 227212 },
+    { date: "23 Dec", total: 237382 },
+    { date: "24 Dec", total: 241999 },
+    { date: "25 Dec", total: 252705 },
+    { date: "26 Dec", total: 2179271 },
+    { date: "27 Dec", total: 2790401 },
+    { date: "28 Dec", total: 4364707 },
+    { date: "29 Dec", total: 5039039 },
+    { date: "30 Dec", total: 5496554 },
+    { date: "31 Dec", total: 6299595 },
+    { date: "1 Jan", total: 6684262 },
   ],
   marks: [
-    { day: 25, label: "Hammock video" },
-    { day: 28, label: "Bed on wheels" },
+    { date: "25 Dec", label: "Hammock video" },
+    { date: "28 Dec", label: "Bed on wheels" },
   ],
   stats: [
-    { value: "1M", label: "views longer than a minute" },
+    { value: "1.2M", label: "views longer than a minute" },
     { value: "99%", label: "of views from people who didn’t follow me yet" },
-    { value: "16.7K", label: "followers" },
+    { value: "21K", label: "followers" },
   ],
 };
 
-/** The videos past 100K views, from the same insights. */
+/** The videos past 100K views, from the same insights, most viewed first. */
 export const motionHits: MotionHit[] = [
   {
     size: "big",
-    headline: ["2.5M views", "in 5 days"],
-    line: "You just wanted a nap in a hammock. A minute later you own a house, and a goat is asleep in your spot.",
-    stats: [
-      { value: "1.9M", label: "people reached" },
-      { value: "3.4K", label: "new followers" },
-    ],
-    shot: xplained("duyan-sa-bundok", "Duyan sa Bundok"),
-    loop: "/assets/videos/motion/loops/duyan-feature.mp4",
-  },
-  {
-    size: "big",
-    headline: ["2.1M views", "in 2 days"],
+    headline: ["3M views", "in 5 days"],
     line: "Put wheels on your bed and get to work without getting up. The goat drives. Too bad it’s Sunday.",
     stats: [
-      { value: "1.5M", label: "people reached" },
-      { value: "2.1K", label: "new followers" },
+      { value: "2.1M", label: "people reached" },
+      { value: "3K", label: "new followers" },
     ],
     shot: xplained("kamang-de-gulong", "Kamang de-gulong"),
     loop: "/assets/videos/motion/loops/kama-feature.mp4",
   },
   {
+    size: "big",
+    headline: ["2.8M views", "in 8 days"],
+    line: "You just wanted a nap in a hammock. A minute later you own a house, and a goat is asleep in your spot.",
+    stats: [
+      { value: "2.1M", label: "people reached" },
+      { value: "3.8K", label: "new followers" },
+    ],
+    shot: xplained("duyan-sa-bundok", "Duyan sa Bundok"),
+    loop: "/assets/videos/motion/loops/duyan-feature.mp4",
+  },
+  {
     size: "small",
-    headline: ["121K views"],
+    headline: ["267K views"],
     line: "A breath of fresh air turns into a whole bedroom up a tree.",
-    stats: [{ value: "102K", label: "people reached" }],
+    stats: [{ value: "229K", label: "people reached" }],
     shot: xplained("camping-sa-puno", "Camping sa Puno"),
     loop: "/assets/videos/motion/loops/camping-feature.mp4",
   },
   {
     size: "small",
-    headline: ["118K views"],
+    headline: ["119K views"],
     line: "Full bars in the living room, one bar in bed. Here’s why.",
     stats: [{ value: "109K", label: "people reached" }],
     shot: xplained("wifi-extender", "WiFi extender"),
     loop: "/assets/videos/motion/loops/wifi-feature.mp4",
+  },
+  {
+    size: "small",
+    headline: ["115K views"],
+    line: "Plugged in for ages, still at 35%. It’s not your battery.",
+    stats: [{ value: "105K", label: "people reached" }],
+    shot: xplained("fast-charger", "Fast charger"),
+    loop: "/assets/videos/motion/loops/charger-feature.mp4",
   },
 ];
 
@@ -163,9 +174,9 @@ export const motionChapters: MotionChapter[] = [
   {
     title: "Explainers that sell",
     line: "Xplained shows how a gadget works before you buy it, in Taglish.",
-    // The 3D power bank reel leads; the rest keep their order. The WiFi extender is shown big above.
+    // The 3D power bank reel leads; the rest keep their order. The 100K+ ones are shown above.
     videos: xplainedReels
-      .filter((r) => r.slug !== "wifi-extender")
+      .filter((r) => !["wifi-extender", "fast-charger"].includes(r.slug))
       .sort((a, b) => Number(b.slug === "power-bank") - Number(a.slug === "power-bank"))
       .map((r) => xplained(r.slug, r.product)),
   },

@@ -68,7 +68,7 @@ const MotionChapters = ({ insights, hits, chapters }: Props) => {
     <section id="all-samples" aria-label="All Motion samples" className="mreel-chapters">
       <MotionGrowth insights={insights} />
       {hits.filter((h) => h.size === "big").map((hit, i) => feature(hit, i % 2 === 1))}
-      <div className="mreel-pair">{hits.filter((h) => h.size === "small").map((hit) => feature(hit))}</div>
+      <div className="mreel-trio">{hits.filter((h) => h.size === "small").map((hit) => feature(hit))}</div>
       {chapters.map((c) => (
         <section key={c.title} aria-label={c.title} className="mreel-chapter">
           <h2 className="font-display uppercase text-[28px] sm:text-[48px] leading-none">{c.title}</h2>
